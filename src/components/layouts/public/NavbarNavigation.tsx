@@ -42,28 +42,54 @@ export default function NavbarNavigation({
                   "rounded-xl px-5",
                   "whitespace-nowrap",
                   "text-base lg:text-[17px]",
-                  "font-semibold tracking-tight leading-6",
-                  "transition-colors duration-200",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/30",
+                  "font-semibold tracking-tight",
+                  "transition-all duration-300",
+                  "focus-visible:outline-none",
+                  "focus-visible:ring-2 focus-visible:ring-primary/30",
+
                   active
-                    ? "text-emerald-600"
-                    : "text-slate-700 hover:text-emerald-600"
+                    ? "text-secondary"
+                    : "text-foreground hover:text-secondary"
                 )}
               >
                 {item.label}
+
+                {/* Active Indicator */}
+                <span
+                  className={cn(
+                    "absolute bottom-2 left-1/2 h-0.5 -translate-x-1/2 rounded-full bg-secondary transition-all duration-300",
+                    active
+                      ? "w-8 opacity-100"
+                      : "w-0 opacity-0 group-hover:w-6 group-hover:opacity-100"
+                  )}
+                />
               </Link>
-              
             </li>
           );
         })}
+
         <li className="mt-3 lg:mt-0 lg:ml-3">
-    <Link
-      href="/contact"
-      className="inline-flex h-11 items-center justify-center rounded-xl bg-emerald-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
-    >
-      Get Started
-    </Link>
-  </li>
+          <Link
+            href="/contact"
+            className="
+              inline-flex h-11 items-center justify-center
+              rounded-xl
+              bg-secondary
+              px-6
+              text-sm
+              font-semibold
+              text-secondary-foreground
+              shadow-lg
+              shadow-secondary/20
+              transition-all
+              duration-300
+              hover:-translate-y-0.5
+              hover:bg-secondary/90
+            "
+          >
+            Get Started
+          </Link>
+        </li>
       </ul>
     </nav>
   );

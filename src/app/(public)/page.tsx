@@ -15,7 +15,7 @@ export default function HomePage() {
       <HeroSection />
       <TrustedBySection />
       <ServicesSection />
-      <OurJourneySection />
+      {/* <OurJourneySection /> */}
       <FeaturedProjectsSection />
       <TestimonialsSection />
       <LatestBlogSection />

@@ -1,15 +1,15 @@
 "use client";
 
-import Link from "next/link";
-
 import MobileNavigation from "./MobileNavigation";
 import NavbarBrand from "./NavbarBrand";
 import NavbarNavigation from "./NavbarNavigation";
 
+import { Container } from "@/components/shared/container";
+
 export default function PublicNavbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-18 lg:px-8 xl:px-10">
+      <Container className="flex h-16 items-center justify-between lg:h-18">
         {/* Brand */}
         <NavbarBrand />
 
@@ -21,11 +21,9 @@ export default function PublicNavbar() {
           <NavbarNavigation />
         </nav>
 
-        
-
         {/* Mobile Navigation */}
         <MobileNavigation />
-      </div>
+      </Container>
     </header>
   );
 }
