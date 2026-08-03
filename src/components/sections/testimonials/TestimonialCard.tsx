@@ -1,10 +1,11 @@
-"use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
+  Building2,
+  Globe,
   Quote,
   Star,
 } from "lucide-react";
@@ -24,6 +25,7 @@ export default function TestimonialCard({
   const left = testimonial.clients[0];
   const right = testimonial.clients[1];
 
+
   const renderStars = (rating: number) =>
     Array.from({ length: rating }).map((_, index) => (
       <Star
@@ -40,10 +42,9 @@ export default function TestimonialCard({
       className={`
         grid
         lg:grid-cols-[300px_1fr]
-        ${
-          !isLast
-            ? "border-b lg:border-b-0 lg:border-r border-primary/10"
-            : ""
+        ${!isLast
+          ? "border-b lg:border-b-0 lg:border-r border-primary/10"
+          : ""
         }
       `}
     >
@@ -90,19 +91,50 @@ export default function TestimonialCard({
 
       {/* ================= CONTENT ================= */}
 
-      <div className="flex flex-col p-8 lg:p-10">
+      <div className="flex flex-col p-8 lg:p-4">
 
         {/* Top */}
 
         <div className="flex items-center justify-between gap-4">
 
-          <Image
-            src={person.companyLogo}
-            alt={person.company}
-            width={60}
-            height={26}
-            className="h-8 w-auto object-contain"
-          />
+       
+            <div className=" 
+              flex
+              items-center
+              gap-2
+
+              rounded-full
+
+              border
+              border-primary/10
+
+              bg-secondary/10
+
+              px-3
+              py-2
+            ">
+              <Building2 className="h-3.5 w-3.5 text-secondary" />
+              <span className="text-xs font-medium text-secondary">
+                {person.company}
+              </span>
+            </div>
+         
+          {/* {person.companyLogo ? (
+            <Image
+              src={person.companyLogo}
+              alt={person.company}
+              width={30}
+              height={14}
+              className="h-8 w-auto object-contain"
+            />
+          ) : (
+            <div className="flex h-8 items-center gap-1 rounded-md bg-muted px-2">
+              <Building2 className="h-3.5 w-3.5 text-muted-foreground" />
+              <span className="text-xs text-muted-foreground">
+                {person.company}
+              </span>
+            </div>
+          )} */}
 
           <div
             className="
@@ -121,17 +153,22 @@ export default function TestimonialCard({
               py-2
             "
           >
-            <Image
+            {/* <Image
               src={person.countryFlag}
               alt={person.country}
-              width={20}
-              height={20}
+              width={12}
+              height={12}
               className="rounded-full"
-            />
+            /> */}
 
-            <span className="text-sm text-secondary">
-              {person.country}
-            </span>
+           
+              <Globe className="h-3.5 w-3.5 text-secondary shrink-0" />
+              <span className="text-xs font-medium text-secondary">
+                {person.country}
+              </span>
+            
+
+          
 
           </div>
 
@@ -150,8 +187,8 @@ export default function TestimonialCard({
             mt-8
 
             flex
-            h-14
-            w-14
+            h-10
+            w-10
 
             items-center
             justify-center
@@ -165,13 +202,13 @@ export default function TestimonialCard({
         >
           <Quote className="size-7" />
         </div>
-                {/* Review */}
+        {/* Review */}
 
         <p
           className="
-            mt-6
-            text-[17px]
-            leading-9
+            mt-4
+            text-[14px]
+            leading-6
             text-muted-foreground
           "
         >
@@ -180,7 +217,7 @@ export default function TestimonialCard({
 
         {/* Bottom */}
 
-        <div className="mt-auto pt-10">
+        <div className="mt-auto pt-4">
 
           <div className="border-t border-primary/10 pt-8">
 
@@ -226,8 +263,8 @@ export default function TestimonialCard({
 
                   bg-secondary
 
-                  px-7
-                  py-4
+                  px-4
+                  py-2
 
                   font-semibold
 
@@ -248,8 +285,8 @@ export default function TestimonialCard({
                 <span
                   className="
                     flex
-                    h-9
-                    w-9
+                    h-4
+                    w-4
                     items-center
                     justify-center
 
@@ -278,7 +315,7 @@ export default function TestimonialCard({
 
     </div>
   );
-    return (
+  return (
     <motion.article
       whileHover={{ y: -6 }}
       transition={{ duration: 0.35 }}

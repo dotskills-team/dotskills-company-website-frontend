@@ -36,7 +36,7 @@ const socialLinks = [
 
 export default function PublicFooter() {
   return (
-    <footer className="border-t border-slate-200 bg-slate-50">
+    <footer className="border-t border-border bg-primary text-primary-foreground">
       <Container className="py-16">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
           {/* Company Information */}
@@ -44,19 +44,19 @@ export default function PublicFooter() {
             <div>
               <Link
                 href="/"
-                className="text-3xl font-bold text-primary"
+                className="text-3xl font-bold text-primary-foreground"
               >
-                dotSkills
+                DotSkills
               </Link>
 
-              <p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground">
-                dotSkills is a modern Learning Management System designed
+              <p className="mt-4 max-w-md text-sm leading-7 text-primary-foreground/80">
+                DotSkills is a modern Learning Management System designed
                 to help students, instructors and organizations build
                 future-ready skills through quality education.
               </p>
             </div>
 
-            <div className="space-y-4 text-sm text-muted-foreground">
+            <div className="space-y-4 text-sm text-primary-foreground/80">
               <div className="flex items-center gap-3">
                 <MapPin className="size-5 text-secondary" />
                 <span>Dhaka, Bangladesh</span>
@@ -68,7 +68,8 @@ export default function PublicFooter() {
                   href="mailto:hello@dotskills.com"
                   className="transition-colors hover:text-secondary"
                 >
-                  hello@dotskills.com
+                  dotskills.official@gmail.com
+
                 </a>
               </div>
 
@@ -95,7 +96,7 @@ export default function PublicFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={item.label}
-                    className="rounded-lg border border-border bg-card p-2 transition-all hover:border-secondary hover:bg-secondary hover:text-secondary-foreground"
+                    className="rounded-lg border border-primary-foreground/10 bg-primary-foreground/5 p-2 text-primary-foreground/80 transition-all duration-300 hover:border-secondary hover:bg-secondary hover:text-secondary-foreground"
                   >
                     <Icon className="size-5" />
                   </Link>
@@ -109,10 +110,12 @@ export default function PublicFooter() {
         </div>
 
         {/* Bottom */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-sm text-muted-foreground md:flex-row">
-          <p>© {new Date().getFullYear()} dotSkills. All rights reserved.</p>
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-primary-foreground/10 pt-6 text-sm text-primary-foreground/70 md:flex-row">
+          <p>
+            © {new Date().getFullYear()} DotSkills. All rights reserved.
+          </p>
 
-          <p>Built with ❤️ using Next.js & Tailwind CSS.</p>
+          {/* <p>Built with ❤️ using Next.js & Tailwind CSS.</p> */}
         </div>
       </Container>
     </footer>

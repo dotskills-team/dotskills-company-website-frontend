@@ -37,12 +37,7 @@ export default function TestimonialsSection() {
 
           <div className="absolute -right-24 top-1/3 h-80 w-80 rounded-full bg-secondary/5 blur-[120px]" />
         </div>
-
-        <div className="container mx-auto  px-4">
-
-          {/* Heading */}
-
-          <motion.div
+<motion.div
             initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -70,6 +65,11 @@ export default function TestimonialsSection() {
 
          
           </motion.div>
+        <div className="container mx-auto  px-4">
+
+          {/* Heading */}
+
+          
 
           {/* Carousel */}
 
@@ -81,27 +81,7 @@ export default function TestimonialsSection() {
             }}
             className="w-full"
           >
-            <CarouselContent className="-ml-6">
-
-              {testimonials.map((testimonial) => (
-                <CarouselItem
-                  key={testimonial.id}
-                  className="
-                  pl-6
-                  basis-full
-                "
-                >
-                  <TestimonialCard
-                    testimonial={testimonial}
-                  />
-                </CarouselItem>
-              ))}
-
-            </CarouselContent>
-
-            {/* Navigation */}
-
-            <div className="mt-12 flex items-center justify-center gap-4">
+             <div className="mb-8 flex items-center justify-end gap-4">
 
               <CarouselPrevious
                 className="
@@ -158,6 +138,25 @@ export default function TestimonialsSection() {
               />
 
             </div>
+            <CarouselContent className="-ml-6">
+
+              {testimonials.map((testimonial) => (
+                <CarouselItem
+                  key={testimonial.id}
+                  className="
+                  pl-6
+                  basis-full
+                "
+                >
+                  <TestimonialCard testimonial={testimonial} />
+                </CarouselItem>
+              ))}
+
+            </CarouselContent>
+
+            {/* Navigation */}
+
+           
 
           </Carousel>
 

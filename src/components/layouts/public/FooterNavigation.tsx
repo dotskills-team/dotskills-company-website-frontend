@@ -7,7 +7,7 @@ export default function FooterNavigation() {
     <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
       {FOOTER_NAVIGATION.map((section) => (
         <div key={section.title}>
-          <h3 className="mb-5 text-lg font-semibold text-slate-900">
+          <h3 className="mb-5 text-lg font-semibold text-primary-foreground">
             {section.title}
           </h3>
 
@@ -16,7 +16,7 @@ export default function FooterNavigation() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm text-slate-600 transition-colors hover:text-emerald-600"
+                  className="text-sm text-primary-foreground/75 transition-colors duration-300 hover:text-secondary"
                 >
                   {link.label}
                 </Link>

@@ -13,6 +13,9 @@ import {
 } from "@/components/ui/carousel";
 import { services } from "../services/services.data";
 import ServiceCard from "../services/ServiceCard";
+import { Container } from "@/components/shared/container";
+// import { services } from "../services/services.data";
+// import ServiceCard from "../services/ServiceCard";
 
 // import ServiceCard from "./ServiceCard";
 // import { services } from "./services.data";
@@ -35,7 +38,7 @@ export default function ServicesSection() {
         <div className="absolute -right-20 top-1/3 h-80 w-80 rounded-full bg-secondary/5 blur-3xl" />
       </div>
 
-      <div className="container mx-auto max-w-7xl px-4">
+      <Container>
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -70,24 +73,8 @@ export default function ServicesSection() {
             }}
             className="w-full px-2 md:px-4"
           >
-         <CarouselContent className="-ml-4 cursor-grab active:cursor-grabbing">
-  {services.map((service, index) => (
-    <CarouselItem
-      key={index}
-      className="
-        pl-4
-        basis-full
-        sm:basis-1/2
-        xl:basis-1/3
-      "
-    >
-                <ServiceCard service={service} />
-              </CarouselItem>
-            ))}
-            </CarouselContent>
-
-            {/* Navigation */}
-            <div className="mt-12 flex items-center justify-center gap-4">
+              {/* Navigation */}
+            <div className="mb-8 flex items-center justify-end gap-4">
               <CarouselPrevious
                 className="
                   static
@@ -128,9 +115,26 @@ export default function ServicesSection() {
                 "
               />
             </div>
+            <CarouselContent className="-ml-4 cursor-grab active:cursor-grabbing">
+              {services.map((service, index) => (
+                <CarouselItem
+                  key={index}
+                  className="
+        pl-4
+        basis-full
+        sm:basis-1/2
+        xl:basis-1/3
+      "
+                >
+                  <ServiceCard service={service} />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+
+          
           </Carousel>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
