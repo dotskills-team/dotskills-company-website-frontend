@@ -26,7 +26,7 @@ export default function BlogCard({
       className="
         group
         overflow-hidden
-        rounded-[30px]
+        rounded-xl
         border
         border-primary/10
       
@@ -36,13 +36,14 @@ export default function BlogCard({
         hover:border-secondary/40
         hover:shadow-2xl
         hover:shadow-secondary/10
+        h-full
       "
     >
       {/* ================================================= */}
       {/* Image */}
       {/* ================================================= */}
 
-      <div className="relative aspect-[16/10] overflow-hidden">
+      <div className="relative aspect-16/10 overflow-hidden">
 
         <Image
           src={blog.image}
@@ -122,7 +123,7 @@ export default function BlogCard({
       {/* Content */}
       {/* ================================================= */}
 
-      <div className="flex min-h-[320px] flex-col p-7">
+      <div className="flex min-h-80 flex-col p-7">
 
         {/* Meta */}
 
@@ -178,7 +179,7 @@ export default function BlogCard({
 
         {/* CTA */}
 
-        <div className="mt-auto pt-8">
+        <div className="mt-auto pt-8 ">
 
           <Link
             href={blog.href}
