@@ -1,20 +1,29 @@
+import { ServicesHero } from "@/components/services/ServicesHero";
+import { ServicesGrid } from "@/components/services/ServicesGrid";
+import { TechnologyGrid } from "@/components/services/TechnologyGrid";
+import { FeaturesSection } from "@/components/services/FeaturesSection";
+import { ProcessSection } from "@/components/services/ProcessSection";
+import { WhyChooseUs } from "@/components/services/WhyChooseUs";
+import { IndustriesSection } from "@/components/services/IndustriesSection";
+import { CaseStudies } from "@/components/services/CaseStudies";
+import { StatsSection } from "@/components/services/StatsSection";
+import { FAQSection } from "@/components/services/FAQSection";
+import { ServiceCTA } from "@/components/services/ServiceCTA";
+
 export default function ServicesPage() {
   return (
-    <main className="container mx-auto px-4 py-20">
-      <div className="max-w-4xl">
-        <span className="text-sm font-semibold uppercase tracking-widest text-emerald-600">
-          Services
-        </span>
-
-        <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
-          End-to-End Software Development Services
-        </h1>
-
-        <p className="mt-6 text-lg leading-8 text-slate-600">
-          From UI/UX design to enterprise web applications, mobile apps,
-          backend APIs, cloud deployment and ongoing maintenance.
-        </p>
-      </div>
+    <main className="overflow-hidden">
+      <ServicesHero />
+      <ServicesGrid />
+      <TechnologyGrid />
+      <FeaturesSection />
+      <ProcessSection />
+      <WhyChooseUs />
+      <IndustriesSection />
+      <CaseStudies />
+      <StatsSection />
+      <FAQSection />
+      <ServiceCTA />
     </main>
   );
 }
