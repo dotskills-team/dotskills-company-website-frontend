@@ -387,20 +387,7 @@ export const technologies: TechnologyWithIcon[] = [
       "TypeScript ORM for working with relational databases.",
   },
 
-  // {
-  //   name: "AWS",
-  //   category: "Cloud",
-  //   icon: SiAWs,
-  //   description:
-  //     "Comprehensive cloud platform providing scalable infrastructure and managed services.",
-  // },
-  // {
-  //   name: "Microsoft Azure",
-  //   category: "Cloud",
-  //   icon: SiMicrosoftazure,
-  //   description:
-  //     "Microsoft cloud platform for enterprise applications and infrastructure.",
-  // },
+
   {
     name: "Google Cloud",
     category: "Cloud",
