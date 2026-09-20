@@ -1,21 +1,95 @@
+
 import type { FAQItem } from "@/data/types";
 import { faqs as defaultFaqs } from "@/data/faqs";
 
-export function FAQSection({ items = defaultFaqs }: { items?: FAQItem[] }) {
+interface FAQSectionProps {
+  items?: FAQItem[];
+}
+
+export function FAQSection({
+  items = defaultFaqs,
+}: FAQSectionProps) {
   return (
-    <section className="bg-background py-20 sm:py-24">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-secondary">FAQ</p>
-          <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Frequently Asked Questions</h2>
+    <section className="bg-background py-16 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-secondary">
+            FAQ
+          </p>
+
+          <h2
+            className="
+              mt-3
+              text-3xl font-bold tracking-tight
+              text-foreground
+              sm:text-4xl
+              lg:text-5xl
+          "
+          >
+            Frequently Asked Questions
+          </h2>
+
+          <p
+            className="
+              mx-auto mt-5
+              max-w-2xl
+              text-base font-medium leading-7
+              text-muted-foreground
+              sm:text-lg sm:leading-8
+              lg:text-xl lg:leading-8
+          "
+          >
+            Find clear answers to common questions about our services,
+            development process, technology, pricing, and how we work with
+            businesses to build reliable digital products.
+          </p>
         </div>
-        <div className="mt-10 divide-y rounded-2xl border bg-card px-6">
+
+        {/* FAQ List */}
+        <div className="mx-auto mt-12 overflow-hidden rounded-2xl border border-border bg-card sm:mt-14">
           {items.map((item) => (
-            <details key={item.question} className="group py-5">
-              <summary className="cursor-pointer list-none pr-8 font-medium outline-none marker:hidden focus-visible:ring-2 focus-visible:ring-ring">
+            <details
+              key={item.question}
+              className="group border-b border-border last:border-b-0"
+            >
+              <summary
+                className="
+                  cursor-pointer
+                  list-none
+                  px-5 py-5
+                  pr-12
+                  text-base font-semibold
+                  leading-6
+                  text-card-foreground
+                  outline-none
+                  transition-colors
+                  hover:text-secondary
+                  focus-visible:ring-2
+                  focus-visible:ring-inset
+                  focus-visible:ring-ring
+                  sm:px-6 sm:py-6
+                  sm:text-lg
+                  sm:leading-7
+                  [&::-webkit-details-marker]:hidden
+                "
+              >
                 {item.question}
               </summary>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.answer}</p>
+
+              <div className="px-5 pb-6 sm:px-6">
+                <p
+                  className="
+                    max-w-3xl
+                    text-sm font-medium
+                    leading-7
+                    text-muted-foreground
+                    sm:text-base sm:leading-7
+                  "
+                >
+                  {item.answer}
+                </p>
+              </div>
             </details>
           ))}
         </div>
@@ -23,3 +97,4 @@ export function FAQSection({ items = defaultFaqs }: { items?: FAQItem[] }) {
     </section>
   );
 }
+

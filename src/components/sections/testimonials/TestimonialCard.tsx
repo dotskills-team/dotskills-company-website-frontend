@@ -1,4 +1,6 @@
 
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -25,58 +27,91 @@ export default function TestimonialCard({
   const left = testimonial.clients[0];
   const right = testimonial.clients[1];
 
-
   const renderStars = (rating: number) =>
     Array.from({ length: rating }).map((_, index) => (
       <Star
         key={index}
-        className="size-5 fill-secondary text-secondary"
+        className="size-4 fill-secondary text-secondary sm:size-5"
       />
     ));
 
   const renderPerson = (
     person: TestimonialClient,
-    isLast = false
+    isLast = false,
   ) => (
     <div
       className={`
         grid
-        lg:grid-cols-[300px_1fr]
-        ${!isLast
-          ? "border-b lg:border-b-0 lg:border-r border-primary/10"
-          : ""
+        min-w-0
+        grid-cols-1
+
+        sm:grid-cols-[190px_minmax(0,1fr)]
+
+        lg:grid-cols-[220px_minmax(0,1fr)]
+
+        xl:grid-cols-[280px_minmax(0,1fr)]
+
+        ${
+          !isLast
+            ? "border-b border-primary/10 xl:border-b-0 xl:border-r"
+            : ""
         }
       `}
     >
-      {/* ================= IMAGE ================= */}
+      {/* =====================================================
+          IMAGE
+      ===================================================== */}
+      <div
+        className="
+          relative
+          min-w-0
+          overflow-hidden
 
-      <div className="relative h-[140px] overflow-hidden lg:h-full">
+          aspect-[16/10]
 
+          sm:aspect-auto
+          sm:min-h-[390px]
+
+          lg:min-h-[400px]
+
+          xl:min-h-[440px]
+        "
+      >
         <Image
           src={person.image}
           alt={person.name}
           fill
+          sizes="
+            (max-width: 639px) 100vw,
+            (max-width: 1279px) 190px,
+            280px
+          "
           className="
             object-cover
+            object-center
             transition-transform
             duration-700
-            group-hover:scale-105
+            group-hover:scale-[1.04]
           "
         />
 
+        {/* Image overlay */}
         <div
           className="
+            pointer-events-none
             absolute
             inset-0
             bg-gradient-to-t
-            from-black/30
-            via-black/10
+            from-black/35
+            via-black/5
             to-transparent
           "
         />
 
+        {/* Hover overlay */}
         <div
           className="
+            pointer-events-none
             absolute
             inset-0
             bg-secondary/10
@@ -86,188 +121,256 @@ export default function TestimonialCard({
             group-hover:opacity-100
           "
         />
-
       </div>
 
-      {/* ================= CONTENT ================= */}
+      {/* =====================================================
+          CONTENT
+      ===================================================== */}
+      <div
+        className="
+          flex
+          min-w-0
+          flex-col
 
-      <div className="flex flex-col p-8 lg:p-4">
+          p-5
 
-        {/* Top */}
+          min-[375px]:p-6
 
-        <div className="flex items-center justify-between gap-4">
+          sm:p-6
 
-       
-            <div className=" 
-              flex
-              items-center
-              gap-2
+          md:p-7
 
-              rounded-full
+          lg:p-7
 
-              border
-              border-primary/10
-
-              bg-secondary/10
-
-              px-3
-              py-2
-            ">
-              <Building2 className="h-3.5 w-3.5 text-secondary" />
-              <span className="text-xs font-medium text-secondary">
-                {person.company}
-              </span>
-            </div>
-         
-          {/* {person.companyLogo ? (
-            <Image
-              src={person.companyLogo}
-              alt={person.company}
-              width={30}
-              height={14}
-              className="h-8 w-auto object-contain"
-            />
-          ) : (
-            <div className="flex h-8 items-center gap-1 rounded-md bg-muted px-2">
-              <Building2 className="h-3.5 w-3.5 text-muted-foreground" />
-              <span className="text-xs text-muted-foreground">
-                {person.company}
-              </span>
-            </div>
-          )} */}
-
+          xl:p-8
+        "
+      >
+        {/* =================================================
+            TOP META
+        ================================================= */}
+        <div
+          className="
+            flex
+            min-w-0
+            flex-wrap
+            items-center
+            justify-between
+            gap-2.5
+          "
+        >
+          {/* Company */}
           <div
             className="
-              flex
+              inline-flex
+              min-w-0
+              max-w-full
               items-center
-              gap-2
+              gap-1.5
 
               rounded-full
-
               border
               border-primary/10
-
               bg-secondary/10
 
-              px-3
-              py-2
+              px-2.5
+              py-1.5
+
+              sm:px-3
+              sm:py-2
             "
           >
-            {/* <Image
-              src={person.countryFlag}
-              alt={person.country}
-              width={12}
-              height={12}
-              className="rounded-full"
-            /> */}
+            <Building2 className="size-3.5 shrink-0 text-secondary" />
 
-           
-              <Globe className="h-3.5 w-3.5 text-secondary shrink-0" />
-              <span className="text-xs font-medium text-secondary">
-                {person.country}
-              </span>
-            
+            <span
+              className="
+                truncate
+                text-[10px]
+                font-medium
+                text-secondary
 
-          
-
+                sm:text-xs
+              "
+            >
+              {person.company}
+            </span>
           </div>
 
+          {/* Country */}
+          <div
+            className="
+              inline-flex
+              min-w-0
+              max-w-full
+              items-center
+              gap-1.5
+
+              rounded-full
+              border
+              border-primary/10
+              bg-secondary/10
+
+              px-2.5
+              py-1.5
+
+              sm:px-3
+              sm:py-2
+            "
+          >
+            <Globe className="size-3.5 shrink-0 text-secondary" />
+
+            <span
+              className="
+                truncate
+                text-[10px]
+                font-medium
+                text-secondary
+
+                sm:text-xs
+              "
+            >
+              {person.country}
+            </span>
+          </div>
         </div>
 
-        {/* Rating */}
-
-        <div className="mt-8 flex gap-1">
+        {/* =================================================
+            RATING
+        ================================================= */}
+        <div className="mt-5 flex items-center gap-1 sm:mt-6">
           {renderStars(person.rating)}
         </div>
 
-        {/* Quote */}
-
+        {/* =================================================
+            QUOTE ICON
+        ================================================= */}
         <div
           className="
-            mt-8
-
+            mt-5
             flex
-            h-10
-            w-10
-
+            size-9
+            shrink-0
             items-center
             justify-center
 
-            rounded-2xl
-
+            rounded-xl
             bg-secondary/10
-
             text-secondary
+
+            sm:mt-6
+            sm:size-10
+            sm:rounded-2xl
           "
         >
-          <Quote className="size-7" />
+          <Quote className="size-5 sm:size-6" />
         </div>
-        {/* Review */}
 
+        {/* =================================================
+            REVIEW
+        ================================================= */}
         <p
           className="
             mt-4
-            text-[14px]
-            leading-6
+            min-w-0
+
+            text-[13px]
+            leading-[1.7]
             text-muted-foreground
+
+            sm:text-sm
+            sm:leading-6
+
+            lg:text-[14px]
           "
         >
           {person.review}
         </p>
 
-        {/* Bottom */}
+        {/* =================================================
+            BOTTOM
+        ================================================= */}
+        <div className="mt-7 pt-5 sm:mt-auto sm:pt-8">
+          <div
+            className="
+              border-t
+              border-primary/10
+              pt-5
 
-        <div className="mt-auto pt-4">
+              sm:pt-6
+            "
+          >
+            <div
+              className="
+                flex
+                min-w-0
+                flex-col
+                gap-5
 
-          <div className="border-t border-primary/10 pt-8">
+                sm:gap-6
+              "
+            >
+              {/* Client information */}
+              <div className="min-w-0">
+                <h3
+                  className="
+                    break-words
+                    text-xl
+                    font-bold
+                    tracking-tight
+                    text-foreground
 
-            <div className="flex flex-col gap-6">
-
-              {/* Client */}
-
-              <div>
-
-                <h3 className="text-2xl font-bold tracking-tight text-foreground">
+                    sm:text-2xl
+                  "
+                >
                   {person.name}
                 </h3>
 
-                <p className="mt-2 text-base text-muted-foreground">
+                <p
+                  className="
+                    mt-1.5
+                    flex
+                    flex-wrap
+                    items-center
+                    gap-x-2
+                    gap-y-1
 
-                  {person.designation}
+                    text-sm
+                    leading-6
+                    text-muted-foreground
 
-                  <span className="mx-2 text-primary/40">
-                    •
-                  </span>
+                    sm:mt-2
+                    sm:text-base
+                  "
+                >
+                  <span>{person.designation}</span>
+
+                  <span className="text-primary/40">•</span>
 
                   <span className="font-semibold text-secondary">
                     {person.company}
                   </span>
-
                 </p>
-
               </div>
 
               {/* CTA */}
-
               <Link
                 href={person.projectUrl}
                 className="
                   group/button
-
                   inline-flex
                   w-fit
+                  max-w-full
+                  shrink-0
                   items-center
-                  gap-3
+                  gap-2.5
 
                   rounded-full
-
                   bg-secondary
 
                   px-4
                   py-2
 
+                  text-sm
                   font-semibold
-
                   text-secondary-foreground
 
                   shadow-lg
@@ -276,22 +379,26 @@ export default function TestimonialCard({
                   transition-all
                   duration-300
 
-                  hover:scale-105
+                  hover:scale-[1.02]
                   hover:shadow-secondary/40
+
+                  focus-visible:outline-none
+                  focus-visible:ring-2
+                  focus-visible:ring-secondary
+                  focus-visible:ring-offset-2
                 "
               >
-                View Project
+                <span>View Project</span>
 
                 <span
                   className="
                     flex
-                    h-4
-                    w-4
+                    size-5
+                    shrink-0
                     items-center
                     justify-center
 
                     rounded-full
-
                     bg-white/20
 
                     transition-transform
@@ -300,49 +407,67 @@ export default function TestimonialCard({
                     group-hover/button:rotate-45
                   "
                 >
-                  <ArrowUpRight className="size-4" />
+                  <ArrowUpRight className="size-3.5" />
                 </span>
-
               </Link>
-
             </div>
-
           </div>
-
         </div>
-
       </div>
-
     </div>
   );
+
   return (
     <motion.article
-      whileHover={{ y: -6 }}
+      whileHover={{ y: -4 }}
       transition={{ duration: 0.35 }}
       className="
         group
+        w-full
+        min-w-0
         overflow-hidden
-        rounded-[36px]
+
+        rounded-2xl
         border
         border-primary/10
+
         bg-card
         shadow-sm
+
         transition-all
         duration-500
+
         hover:border-secondary/30
         hover:shadow-2xl
         hover:shadow-secondary/10
+
+        sm:rounded-3xl
+
+        xl:rounded-[36px]
       "
     >
-      <div className="grid lg:grid-cols-2">
+      {/* =====================================================
+          RESPONSIVE LAYOUT
 
+          Mobile:
+          Person 1
+          Person 2
+
+          Tablet / 1024 / 1040:
+          Person 1
+          Person 2
+
+          XL+:
+          Person 1 | Person 2
+      ===================================================== */}
+      <div className="grid w-full min-w-0 grid-cols-1 xl:grid-cols-2">
         {/* Left Testimonial */}
         {renderPerson(left)}
 
         {/* Right Testimonial */}
         {renderPerson(right, true)}
-
       </div>
     </motion.article>
   );
 }
+

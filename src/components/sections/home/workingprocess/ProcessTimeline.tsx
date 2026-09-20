@@ -1,232 +1,362 @@
 "use client";
 
 import { Container } from "@/components/shared/container";
-import StepCard from "./StepCard";
 import { processSteps } from "./process.data";
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 
 export default function ProcessTimeline() {
-    return (
-        <section className="py-15 lg:py-18">
+  return (
+    <section className="relative overflow-hidden bg-background py-24 sm:py-32 lg:py-40">
+      {/* =========================================================
+          BACKGROUND
+      ========================================================= */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute left-1/2 top-[-180px] h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-secondary/[0.06] blur-[130px]" />
 
-            <Container>
+        <div className="absolute -left-40 top-1/2 h-96 w-96 rounded-full bg-primary/[0.04] blur-[130px]" />
 
-                {/* ================= HEADER ================= */}
+        <div className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-secondary/[0.05] blur-[130px]" />
+      </div>
 
-              <div className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute left-1/2 top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-secondary/5 blur-[120px]" />
+      <Container>
+        {/* =========================================================
+            HEADER
+        ========================================================= */}
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="grid gap-10 lg:grid-cols-[1fr_0.75fr] lg:items-end"
+        >
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-secondary">
+              How We Work
+            </p>
 
-          <div className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-primary/5 blur-[120px]" />
-
-          <div className="absolute -right-24 top-1/3 h-80 w-80 rounded-full bg-secondary/5 blur-[120px]" />
-        </div>
-                  <motion.div
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: .6 }}
-            className="mx-auto mb-16 max-w-3xl text-center"
-          >
-           
-
-            <h2
-              className="
-              mt-6
-              text-4xl
-              font-black
-              tracking-tight
-              text-foreground
-              sm:text-5xl
-              lg:text-6xl
-            "
-            >
-             How We
-              <span className="bg-gradient-to-r from-secondary to-primary bg-clip-text px-3 text-transparent">
-                 Build Your Project
+            <h2 className="mt-5 max-w-4xl text-4xl font-black leading-[0.95] tracking-[-0.05em] text-foreground sm:text-5xl lg:text-7xl">
+              How We
+              <span className="block bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
+                Build Your Project
               </span>
             </h2>
+          </div>
 
-         
-          </motion.div>
+          <p className="max-w-md text-base leading-7 text-muted-foreground lg:ml-auto lg:text-lg">
+            A clear, collaborative process that transforms an idea into a
+            reliable, scalable, and meaningful digital product.
+          </p>
+        </motion.div>
 
-                {/* ================================================= */}
-                {/* Desktop */}
-                <div className="hidden lg:block">
-                    <div className="space-y-28">
-                        {/* ================= TOP ROW ================= */}
+        {/* =========================================================
+            DESKTOP TIMELINE
+        ========================================================= */}
+     {/* =========================================================
+    DESKTOP TIMELINE
+========================================================= */}
+<div className="relative mt-16 hidden lg:block">
+  {/* Center Timeline */}
+  <div className="absolute bottom-0 left-1/2 top-0 w-px -translate-x-1/2 bg-border" />
 
-                        <div className="relative">
-                            <div className="grid grid-cols-3 gap-x-10">
-                                {processSteps.slice(0, 3).map((step) => (
-                                    <div
-                                        key={step.id}
-                                        className="flex flex-col items-center"
-                                    >
-                                        <StepCard
-                                            number={step.id}
-                                            title={step.title}
-                                            description={step.description}
-                                        />
+  <div>
+    {processSteps.map((step, index) => {
+      const isLeft = index % 2 === 0;
 
-                                        {/* Vertical Line */}
-                                        <div className="h-8 w-[3px] bg-secondary" />
+      return (
+        <motion.div
+          key={step.id}
+          initial={{
+            opacity: 0,
+            y: 25,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{
+            once: true,
+            margin: "-60px",
+          }}
+          transition={{
+            duration: 0.55,
+            delay: index * 0.06,
+          }}
+          className="group relative grid min-h-[255px] grid-cols-[1fr_92px_1fr] items-center"
+        >
+          {/* LEFT */}
+          <div className="pr-12">
+            {isLeft && (
+              <ProcessContent
+                step={step}
+                index={index}
+                align="right"
+              />
+            )}
+          </div>
 
-                                        {/* Number */}
-                                        <div className="z-20 flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-sm font-bold text-white shadow-lg">
-                                            {step.id}
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
+          {/* CENTER */}
+          <div className="relative z-20 flex items-center justify-center">
+            <div
+              className="
+                relative
+                flex
+                size-[76px]
+                items-center
+                justify-center
+                rounded-full
+                border
+                border-border
+                bg-background
+                shadow-sm
+                transition-all
+                duration-500
+                group-hover:border-secondary
+                group-hover:shadow-lg
+                group-hover:shadow-secondary/10
+              "
+            >
+              {/* Inner ring */}
+              <div
+                className="
+                  absolute
+                  inset-2
+                  rounded-full
+                  border
+                  border-border
+                  transition-all
+                  duration-500
+                  group-hover:scale-110
+                  group-hover:border-secondary/40
+                "
+              />
 
-                            {/* Horizontal Line */}
-                            <div className="absolute left-[16.6%] right-[16.6%] bottom-2 h-[3px] bg-secondary" />
+              <span
+                className="
+                  relative
+                  z-10
+                  text-base
+                  font-black
+                  tracking-[-0.03em]
+                  transition-colors
+                  duration-300
+                  group-hover:text-secondary
+                "
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
 
-                            {/* Right Vertical Connector */}
-                            <div
-                                className="
-                                    absolute
-                                    bottom-[-112px]
-                                    right-[calc(16.6%-14px)]
-                                    h-28
-                                    w-[3px]
-                                    -translate-x-1/2
-                                    bg-secondary
-                                "
-                            />
-                        </div>
+              {/* Active dot */}
+              <span
+                className="
+                  absolute
+                  -right-1
+                  top-1/2
+                  size-2
+                  -translate-y-1/2
+                  rounded-full
+                  bg-secondary
+                  opacity-0
+                  shadow-lg
+                  shadow-secondary/30
+                  transition-all
+                  duration-500
+                  group-hover:opacity-100
+                "
+              />
+            </div>
+          </div>
 
-                        {/* ================= BOTTOM ROW ================= */}
+          {/* RIGHT */}
+          <div className="pl-12">
+            {!isLeft && (
+              <ProcessContent
+                step={step}
+                index={index}
+                align="left"
+              />
+            )}
+          </div>
+        </motion.div>
+      );
+    })}
+  </div>
+</div>
 
-                        <div className="relative">
-                            <div className="grid grid-cols-3 gap-x-10">
-                                {[...processSteps.slice(3, 6)].reverse().map((step) => (
-                                    <div
-                                        key={step.id}
-                                        className="flex flex-col items-center"
-                                    >
-                                        <StepCard
-                                            number={step.id}
-                                            title={step.title}
-                                            description={step.description}
-                                        />
+        {/* =========================================================
+            TABLET + MOBILE TIMELINE
+        ========================================================= */}
+        <div className="relative mt-20 lg:hidden">
+          {/* Timeline Line */}
+          <div className="absolute bottom-0 left-[22px] top-0 w-px bg-border sm:left-[27px]" />
 
-                                        {/* Vertical Line */}
-                                        <div className="h-8 w-[3px] bg-secondary" />
-
-                                        {/* Number */}
-                                        <div className="z-20 flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-sm font-bold text-white shadow-lg">
-                                            {step.id}
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-
-                            {/* Horizontal Line */}
-                            <div className="absolute left-[16.6%] right-[16.6%] bottom-5 h-[3px] bg-secondary" />
-                        </div>
-                    </div>
-                </div>
-                {/* ================================================= */}
-
-
-
-                {/* ================================================= */}
-                {/* Tablet */}
-                {/* ================================================= */}
-
-                <div className="hidden md:block lg:hidden">
-
-                    {/* PART 5 */}
-                    <div className="grid grid-cols-2 gap-8">
-
-                        {processSteps.map((step, index) => (
-
-                            <div
-                                key={step.id}
-                                className="flex flex-col items-center"
-                            >
-
-                                <StepCard
-                                    number={step.id}
-                                    title={step.title}
-                                    description={step.description}
-                                />
-
-                                {index !== processSteps.length - 1 && (
-
-                                    <>
-                                        {/* Vertical */}
-                                        <div className="h-8 w-[3px] bg-secondary" />
-
-                                        {/* Number */}
-                                        <div className="z-10 flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-sm font-bold text-white shadow-lg">
-                                            {step.id}
-                                        </div>
-
-                                        {/* Connector */}
-                                        <div className="h-8 w-[3px] bg-secondary" />
-                                    </>
-
-                                )}
-
-                            </div>
-
-                        ))}
-
-                    </div>
-
-                </div>
-
-                {/* ================================================= */}
-                {/* Mobile */}
-                {/* ================================================= */}
-
-                <div className="md:hidden">
-
-                    {/* PART 6 */}
-                    <div className="space-y-8">
-
-                        {processSteps.map((step, index) => (
-
-                            <div
-                                key={step.id}
-                                className="flex flex-col items-center"
-                            >
-
-                                <StepCard
-                                    number={step.id}
-                                    title={step.title}
-                                    description={step.description}
-                                />
-
-                                {index !== processSteps.length - 1 && (
-
-                                    <>
-                                        {/* Vertical */}
-                                        <div className="h-6 w-[3px] bg-secondary" />
-
-                                        {/* Number */}
-                                        <div className="z-10 flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-sm font-bold text-white shadow-lg">
-                                            {step.id}
-                                        </div>
-
-                                        {/* Vertical */}
-                                        <div className="h-6 w-[3px] bg-secondary" />
-                                    </>
-
-                                )}
-
-                            </div>
-
-                        ))}
-
-                    </div>
-
+          <div className="space-y-12 sm:space-y-16">
+            {processSteps.map((step, index) => (
+              <motion.div
+                key={step.id}
+                initial={{
+                  opacity: 0,
+                  x: -25,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  x: 0,
+                }}
+                viewport={{
+                  once: true,
+                  margin: "-60px",
+                }}
+                transition={{
+                  duration: 0.55,
+                  delay: index * 0.06,
+                }}
+                className="group relative pl-16 sm:pl-[76px]"
+              >
+                {/* Number */}
+                <div className="absolute left-0 top-0 z-20 flex size-[45px] items-center justify-center rounded-full border border-border bg-background text-sm font-black shadow-sm transition-all duration-500 group-hover:border-secondary group-hover:bg-secondary group-hover:text-secondary-foreground group-hover:shadow-lg group-hover:shadow-secondary/10 sm:size-[55px]">
+                  {String(index + 1).padStart(2, "0")}
                 </div>
 
-            </Container>
+                <ProcessContent
+                  step={step}
+                  index={index}
+                  align="left"
+                />
+              </motion.div>
+            ))}
+          </div>
+        </div>
 
-        </section>
-    );
+        {/* =========================================================
+            BOTTOM STATEMENT
+        ========================================================= */}
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: 25,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{
+            once: true,
+          }}
+          transition={{
+            duration: 0.6,
+          }}
+          className="mt-20 border-t border-border pt-8 lg:mt-24"
+        >
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-xl text-sm leading-6 text-muted-foreground">
+              Every stage is designed to keep communication clear, decisions
+              intentional, and progress measurable.
+            </p>
+
+            <div className="flex items-center gap-3 text-sm font-semibold">
+              <span className="size-2 rounded-full bg-secondary" />
+              From idea to launch
+            </div>
+          </div>
+        </motion.div>
+      </Container>
+    </section>
+  );
 }
+
+/* =========================================================
+   PROCESS CONTENT
+========================================================= */
+
+function ProcessContent({
+  step,
+  index,
+  align,
+}: {
+  step: {
+    id: number;
+    title: string;
+    description: string;
+  };
+  index: number;
+  align: "left" | "right";
+}) {
+  const isRight = align === "right";
+
+  return (
+    <div
+      className={`
+        group/content
+        max-w-xl
+        ${isRight ? "ml-auto text-right" : "text-left"}
+      `}
+    >
+      {/* Step Label */}
+      <div
+        className={`
+          mb-4 flex items-center gap-3 text-xs font-bold uppercase
+          tracking-[0.2em] text-secondary
+          ${isRight ? "justify-end" : "justify-start"}
+        `}
+      >
+        {!isRight && <span className="h-px w-8 bg-secondary/40" />}
+
+        <span>
+          Step {String(index + 1).padStart(2, "0")}
+        </span>
+
+        {isRight && <span className="h-px w-8 bg-secondary/40" />}
+      </div>
+
+      {/* Title */}
+      <h3
+        className="
+          text-3xl
+          font-bold
+          tracking-[-0.04em]
+          text-foreground
+          transition-transform
+          duration-500
+          group-hover/content:translate-x-1
+          sm:text-4xl
+        "
+      >
+        {step.title}
+      </h3>
+
+      {/* Description */}
+      <p className="mt-4 text-sm leading-7 text-muted-foreground sm:text-base">
+        {step.description}
+      </p>
+
+      {/* Arrow */}
+      <div
+        className={`
+          mt-7 flex
+          ${isRight ? "justify-end" : "justify-start"}
+        `}
+      >
+        <div
+          className="
+            flex
+            size-11
+            items-center
+            justify-center
+            rounded-full
+            border
+            border-border
+            transition-all
+            duration-500
+            group-hover/content:-rotate-45
+            group-hover/content:border-secondary
+            group-hover/content:bg-secondary
+            group-hover/content:text-secondary-foreground
+          "
+        >
+          <ArrowUpRight className="size-4" />
+        </div>
+      </div>
+    </div>
+  );
+}
+

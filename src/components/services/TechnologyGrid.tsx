@@ -15,103 +15,66 @@ export function TechnologyGrid({
     );
 
   return (
-    <section className="bg-background py-20 sm:py-24 lg:py-28">
+    <section className="border-y border-border bg-muted/30 py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
-            Technology
-          </p>
 
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            Technologies We Work With
-          </h2>
+        {/* Header */}
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-secondary">
+              Technology
+            </p>
 
-          <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
-            We use modern, reliable technologies to build scalable and
-            high-performance digital products.
-          </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              Technologies We Work With
+            </h2>
+
+            <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
+              Modern and reliable technologies selected according to
+              project requirements, scalability, and performance.
+            </p>
+          </div>
+
+          <div className="shrink-0 text-sm text-muted-foreground">
+            {items.length} Technologies
+          </div>
         </div>
 
-        {/* Technology Grid */}
-        <div className="mt-12 grid grid-cols-2 gap-4 sm:mt-14 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
-          {items.map((tech) => {
-            const Icon = tech.icon;
+        {/* Technology List */}
+        <div className="mt-8 overflow-hidden rounded-xl border border-border bg-card">
+          <div className="grid grid-cols-2 divide-x divide-y divide-border sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            {items.map((tech) => {
+              const Icon = tech.icon;
 
-            return (
-              <div
-                key={tech.name}
-                className="
-                  group relative overflow-hidden rounded-2xl
-                  border border-border
-                  bg-card p-5
-                  shadow-sm
-                  transition-all duration-300
-                  hover:-translate-y-1
-                  hover:border-primary/30
-                  hover:shadow-md
-                "
-              >
-                {/* Subtle Hover Glow */}
+              return (
                 <div
-                  className="
-                    pointer-events-none absolute
-                    -right-10 -top-10 size-24
-                    rounded-full
-                    bg-primary/10
-                    opacity-0 blur-2xl
-                    transition-opacity duration-300
-                    group-hover:opacity-100
-                  "
-                />
-
-                {/* Icon */}
-                <div
-                  className="
-                    relative flex size-12 items-center justify-center
-                    rounded-xl
-                    border border-border
-                    bg-muted/60
-                    text-primary
-                    transition-all duration-300
-                    group-hover:border-primary/20
-                    group-hover:bg-primary/10
-                  "
+                  key={tech.name}
+                  className="group flex items-center gap-3 px-4 py-4 transition-colors hover:bg-muted/50 sm:px-5"
                 >
-                  <Icon
-                    className="
-                      size-6
-                      transition-transform duration-300
-                      group-hover:scale-110
-                    "
-                    strokeWidth={1.8}
-                  />
+                  {/* Icon */}
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary/10 text-secondary">
+                    <Icon
+                      className="size-4.5"
+                      strokeWidth={1.8}
+                    />
+                  </div>
+
+                  {/* Name + Category */}
+                  <div className="min-w-0">
+                    <h3 className="truncate text-sm font-semibold text-foreground">
+                      {tech.name}
+                    </h3>
+
+                    <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                      {tech.category}
+                    </p>
+                  </div>
                 </div>
-
-                {/* Content */}
-                <div className="relative mt-4">
-                  <h3 className="line-clamp-1 text-sm font-semibold text-foreground sm:text-base">
-                    {tech.name}
-                  </h3>
-
-                  <p className="mt-1 text-xs font-medium text-muted-foreground">
-                    {tech.category}
-                  </p>
-                </div>
-
-                {/* Bottom Accent */}
-                <div
-                  className="
-                    mt-4 h-px w-0
-                    bg-primary/60
-                    transition-all duration-300
-                    group-hover:w-full
-                  "
-                />
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
+
       </div>
     </section>
   );

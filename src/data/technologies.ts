@@ -101,9 +101,9 @@ import {
 
 import type { Technology } from "./types";
 
-export type TechnologyWithIcon = Technology & {
-  icon: IconType | LucideIcon;
-};
+export type TechnologyWithIcon = Omit<Technology, "icon"> & {
+    icon: IconType | LucideIcon;
+  };
 
 export const technologies: TechnologyWithIcon[] = [
   {

@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
   ChevronRight,
   Code2,
+  LayoutGrid,
   MessageSquare,
   Sparkles,
 } from "lucide-react";
@@ -16,6 +18,8 @@ import {
   aboutStats,
   aboutValues,
 } from "@/data/about";
+import { OurTeam } from "@/components/sections/aboutUs/OurTeam"
+import WhatWeValue from "@/components/sections/aboutUs/WhatWeValue";
 
 export const metadata: Metadata = {
   title: "About Us | Your Company",
@@ -27,399 +31,525 @@ export default function AboutPage() {
   return (
     <main className="overflow-hidden">
       {/* Hero */}
-      <section className="relative border-b bg-background">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute right-[-10rem] top-[-8rem] h-80 w-80 rounded-full bg-primary/10 blur-3xl" />
-          <div className="absolute bottom-[-10rem] left-[-8rem] h-80 w-80 rounded-full bg-secondary/10 blur-3xl" />
-        </div>
+      <section className="relative overflow-hidden border-b border-border bg-background">
+  {/* =========================================================
+      BACKGROUND
+  ========================================================== */}
+  <div className="pointer-events-none absolute inset-0">
+    {/* Grid */}
+    <div
+      className="absolute inset-0 opacity-[0.035]"
+      style={{
+        backgroundImage:
+          "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
+        backgroundSize: "72px 72px",
+      }}
+    />
 
-        <div className="mx-auto grid max-w-7xl gap-14 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-8 lg:py-32">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground shadow-sm">
-              <Sparkles className="size-4 text-secondary" />
-              Building technology for ambitious businesses
-            </div>
+    {/* Glows */}
+    <div className="absolute -right-32 -top-32 size-[420px] rounded-full bg-primary/10 blur-3xl" />
+    <div className="absolute -bottom-40 -left-32 size-[420px] rounded-full bg-secondary/10 blur-3xl" />
+  </div>
 
-            <h1 className="mt-6 max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              We build digital products that{" "}
-              <span className="text-primary">move businesses forward.</span>
-            </h1>
+  <div className="relative mx-auto grid max-w-7xl gap-16 px-4 py-24 sm:px-6 sm:py-32 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:px-8 lg:py-36">
+    {/* =====================================================
+        CONTENT
+    ====================================================== */}
+    <div>
+      {/* Eyebrow */}
+      <div className="flex items-center gap-4">
+        <span className="h-px w-10 bg-secondary" />
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
-              We are a software development team focused on creating modern,
-              scalable, secure, and meaningful digital experiences for
-              businesses of all sizes.
-            </p>
+        <p className="text-xs font-bold uppercase tracking-[0.28em] text-secondary">
+          Digital Product Studio
+        </p>
+      </div>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/contact"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
-              >
-                Start a Project
-                <ArrowRight className="size-4" />
-              </Link>
+      {/* Heading */}
+      <h1 className="mt-7 max-w-4xl text-5xl font-bold leading-[0.9] tracking-[-0.055em] sm:text-6xl lg:text-7xl xl:text-8xl">
+        We build
+        <span className="block text-muted-foreground">
+          digital products
+        </span>
+        <span className="block">
+          that move
+          <span className="text-primary"> businesses.</span>
+        </span>
+      </h1>
 
-              <Link
-                href="/services"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border bg-background px-6 text-sm font-semibold transition hover:bg-muted"
-              >
-                Explore Services
-                <ChevronRight className="size-4" />
-              </Link>
+      {/* Description */}
+      <p className="mt-8 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
+        We combine strategy, design, engineering, and technology to create
+        scalable digital products that solve real business problems.
+      </p>
+
+      {/* Actions */}
+      <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+        <Link
+          href="/contact"
+          className="group inline-flex h-12 items-center justify-center gap-3 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/20"
+        >
+          Start a Project
+
+          <span className="flex size-7 items-center justify-center rounded-full bg-primary-foreground/10">
+            <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </span>
+        </Link>
+
+        <Link
+          href="/services"
+          className="group inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-background px-7 text-sm font-semibold transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:text-secondary"
+        >
+          Explore Services
+
+          <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+        </Link>
+      </div>
+
+      {/* Small credibility line */}
+      <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-muted-foreground">
+        <span className="flex items-center gap-2">
+          <span className="size-1.5 rounded-full bg-secondary" />
+          Business-first
+        </span>
+
+        <span className="flex items-center gap-2">
+          <span className="size-1.5 rounded-full bg-secondary" />
+          Scalable by design
+        </span>
+
+        <span className="flex items-center gap-2">
+          <span className="size-1.5 rounded-full bg-secondary" />
+          Built for growth
+        </span>
+      </div>
+    </div>
+
+    {/* =====================================================
+        HERO VISUAL
+    ====================================================== */}
+    <div className="relative mx-auto w-full max-w-2xl lg:pl-8">
+      {/* Main visual area */}
+      <div className="relative aspect-square">
+        {/* Outer Ring */}
+        <div className="absolute inset-[7%] rounded-full border border-border" />
+
+        {/* Secondary Ring */}
+        <div className="absolute inset-[18%] rounded-full border border-dashed border-border" />
+
+        {/* Rotating-style decorative ring */}
+        <div className="absolute inset-[28%] rounded-full border border-secondary/20" />
+
+        {/* =================================================
+            CONNECTING LINES
+        ================================================== */}
+
+        {/* Horizontal */}
+        <div className="absolute left-[15%] right-[15%] top-1/2 h-px bg-border" />
+
+        {/* Vertical */}
+        <div className="absolute bottom-[15%] left-1/2 top-[15%] w-px bg-border" />
+
+        {/* Diagonal 1 */}
+        <div className="absolute left-[27%] top-[27%] h-px w-[46%] rotate-45 bg-border" />
+
+        {/* Diagonal 2 */}
+        <div className="absolute left-[27%] top-[73%] h-px w-[46%] -rotate-45 bg-border" />
+
+        {/* =================================================
+            CENTRAL PRODUCT NODE
+        ================================================== */}
+        <div className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
+          <div className="relative flex size-36 items-center justify-center rounded-full border border-secondary/30 bg-background shadow-2xl shadow-secondary/10 sm:size-44">
+            {/* Glow */}
+            <div className="absolute inset-3 rounded-full bg-secondary/5 blur-xl" />
+
+            {/* Inner */}
+            <div className="relative flex size-24 flex-col items-center justify-center rounded-full border border-border bg-card shadow-sm sm:size-28">
+              <Code2 className="size-6 text-secondary" />
+
+              <span className="mt-2 text-xs font-bold uppercase tracking-[0.16em]">
+                Product
+              </span>
             </div>
           </div>
+        </div>
 
-          {/* Hero visual */}
-          <div className="relative mx-auto w-full max-w-xl">
-            <div className="relative rounded-3xl border bg-card p-5 shadow-2xl shadow-primary/5 sm:p-7">
-              <div className="rounded-2xl border bg-muted/40 p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
-                      Our Approach
-                    </p>
-                    <h2 className="mt-2 text-xl font-semibold">
-                      Ideas into products
-                    </h2>
-                  </div>
+        {/* =================================================
+            TOP NODE — STRATEGY
+        ================================================== */}
+        <div className="absolute left-1/2 top-[2%] z-10 -translate-x-1/2">
+          <div className="group rounded-2xl border border-border bg-card px-5 py-4 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-secondary/40">
+            <div className="flex items-center gap-3">
+              <div className="flex size-9 items-center justify-center rounded-xl bg-secondary/10 text-secondary">
+                <Sparkles className="size-4" />
+              </div>
 
-                  <div className="flex size-11 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                    <Code2 className="size-5" />
-                  </div>
+              <div>
+                <p className="text-xs text-muted-foreground">
+                  01
+                </p>
+
+                <p className="text-sm font-semibold">
+                  Strategy
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* =================================================
+            RIGHT NODE — ENGINEERING
+        ================================================== */}
+        <div className="absolute right-[1%] top-1/2 z-10 -translate-y-1/2">
+          <div className="group rounded-2xl border border-border bg-card px-5 py-4 shadow-lg transition-all duration-300 hover:translate-x-1 hover:border-primary/40">
+            <div className="flex items-center gap-3">
+              <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <Code2 className="size-4" />
+              </div>
+
+              <div>
+                <p className="text-xs text-muted-foreground">
+                  02
+                </p>
+
+                <p className="text-sm font-semibold">
+                  Engineering
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* =================================================
+            BOTTOM NODE — SCALE
+        ================================================== */}
+        <div className="absolute bottom-[2%] left-1/2 z-10 -translate-x-1/2">
+          <div className="group rounded-2xl border border-border bg-card px-5 py-4 shadow-lg transition-all duration-300 hover:translate-y-1 hover:border-secondary/40">
+            <div className="flex items-center gap-3">
+              <div className="flex size-9 items-center justify-center rounded-xl bg-secondary/10 text-secondary">
+                <ArrowUpRight className="size-4" />
+              </div>
+
+              <div>
+                <p className="text-xs text-muted-foreground">
+                  03
+                </p>
+
+                <p className="text-sm font-semibold">
+                  Scale
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* =================================================
+            LEFT NODE — DESIGN
+        ================================================== */}
+        <div className="absolute left-[1%] top-1/2 z-10 -translate-y-1/2">
+          <div className="group rounded-2xl border border-border bg-card px-5 py-4 shadow-lg transition-all duration-300 hover:-translate-x-1 hover:border-primary/40">
+            <div className="flex items-center gap-3">
+              <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <LayoutGrid className="size-4" />
+              </div>
+
+              <div>
+                <p className="text-xs text-muted-foreground">
+                  04
+                </p>
+
+                <p className="text-sm font-semibold">
+                  Design
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* =================================================
+            FLOATING STATUS
+        ================================================== */}
+        <div className="absolute bottom-[17%] right-[8%] z-20 hidden sm:block">
+          <div className="flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 shadow-xl">
+            <div className="relative flex size-8 items-center justify-center rounded-full bg-secondary/10 text-secondary">
+              <span className="absolute size-2 animate-ping rounded-full bg-secondary/60" />
+              <span className="relative size-2 rounded-full bg-secondary" />
+            </div>
+
+            <div>
+              <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                System Status
+              </p>
+
+              <p className="text-xs font-semibold">
+                Built for growth
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* =================================================
+            SMALL DECORATIVE DOTS
+        ================================================== */}
+        <div className="absolute left-[18%] top-[18%] size-2 rounded-full bg-secondary" />
+        <div className="absolute right-[18%] top-[18%] size-2 rounded-full bg-primary" />
+        <div className="absolute bottom-[18%] left-[18%] size-2 rounded-full bg-primary" />
+        <div className="absolute bottom-[18%] right-[18%] size-2 rounded-full bg-secondary" />
+      </div>
+
+      {/* Bottom Caption */}
+      <div className="mt-4 flex items-center justify-between border-t border-border pt-4 text-xs text-muted-foreground">
+        <span>From idea to scalable product</span>
+
+        <span className="font-medium">
+          DotSkills
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+      <OurTeam />
+
+      <WhatWeValue />
+
+
+{/* =========================================================
+    VALUES
+========================================================= */}
+<section className="relative overflow-hidden bg-background py-24 sm:py-32 lg:py-40">
+  <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    {/* Header */}
+    <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.28em] text-secondary">
+          What We Believe
+        </p>
+
+        <h2 className="mt-5 max-w-xl text-4xl font-bold leading-[0.95] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
+          Principles that
+          <span className="block text-muted-foreground">
+            shape everything.
+          </span>
+        </h2>
+      </div>
+
+      <p className="max-w-xl text-base leading-7 text-muted-foreground lg:ml-auto lg:text-lg">
+        Great products are not only defined by what they do. They are defined
+        by the thinking, discipline, and values behind every decision.
+      </p>
+    </div>
+
+    {/* Values */}
+    <div className="mt-20 border-t border-border">
+      {aboutValues.map((value, index) => {
+        const Icon = value.icon;
+
+        return (
+          <div
+            key={value.title}
+            className="group relative border-b border-border"
+          >
+            <div className="grid min-h-[190px] items-center gap-8 py-10 transition-all duration-500 lg:grid-cols-[120px_1fr_auto] lg:py-12">
+              {/* Number */}
+              <div className="relative">
+                <span className="text-6xl font-bold tracking-[-0.06em] text-muted-foreground/20 transition-all duration-500 group-hover:text-secondary/20 sm:text-7xl">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+
+              {/* Content */}
+              <div className="flex items-start gap-5">
+                <div className="mt-1 hidden size-12 shrink-0 items-center justify-center rounded-full border border-border transition-all duration-500 group-hover:border-secondary group-hover:bg-secondary group-hover:text-secondary-foreground sm:flex">
+                  <Icon className="size-5" />
                 </div>
 
-                <div className="mt-8 space-y-4">
-                  {[
-                    "Business-first thinking",
-                    "Modern technology",
-                    "Scalable architecture",
-                    "Long-term partnership",
-                  ].map((item, index) => (
-                    <div
-                      key={item}
-                      className="flex items-center gap-3 rounded-xl border bg-background p-4"
-                    >
-                      <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-secondary/10 text-secondary">
-                        <span className="text-xs font-bold">
-                          0{index + 1}
-                        </span>
-                      </div>
-                      <span className="text-sm font-medium">{item}</span>
-                      <CheckCircle2 className="ml-auto size-4 text-secondary" />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="absolute -bottom-5 -left-5 hidden rounded-2xl border bg-card px-5 py-4 shadow-xl sm:block">
-              <p className="text-xs text-muted-foreground">Focused on</p>
-              <p className="mt-1 font-semibold">Quality & Innovation</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="border-b bg-muted/30">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y px-4 sm:px-6 md:grid-cols-4 md:divide-y-0 lg:px-8">
-          {aboutStats.map((stat) => (
-            <div
-              key={stat.label}
-              className="px-4 py-8 text-center sm:px-6 sm:py-10"
-            >
-              <div className="text-3xl font-bold tracking-tight sm:text-4xl">
-                {stat.value}
-              </div>
-              <p className="mt-2 text-xs text-muted-foreground sm:text-sm">
-                {stat.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Who We Are */}
-      <section className="bg-background py-20 sm:py-24 lg:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-secondary">
-              Who We Are
-            </p>
-
-            <h2 className="mt-3 max-w-xl text-3xl font-bold tracking-tight sm:text-4xl">
-              Technology should solve problems, not create more of them.
-            </h2>
-          </div>
-
-          <div className="space-y-5 text-base leading-8 text-muted-foreground">
-            <p>
-              We are a technology-focused software development company helping
-              organizations transform ideas into reliable digital products.
-            </p>
-
-            <p>
-              Our team combines product thinking, thoughtful design, and
-              modern engineering practices to create solutions that are easy
-              to use today and ready to scale tomorrow.
-            </p>
-
-            <p>
-              From an early-stage idea to a complex business platform, we work
-              closely with our clients throughout the product lifecycle.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Mission / Vision */}
-      <section className="bg-muted/40 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-secondary">
-              Our Purpose
-            </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-              Built around meaningful outcomes
-            </h2>
-          </div>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            <div className="rounded-2xl border bg-background p-7 sm:p-9">
-              <div className="flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                <Code2 className="size-5" />
-              </div>
-
-              <h3 className="mt-6 text-2xl font-semibold">Our Mission</h3>
-
-              <p className="mt-4 leading-7 text-muted-foreground">
-                To help businesses use technology effectively by creating
-                reliable, accessible, scalable, and thoughtfully engineered
-                digital products.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border bg-primary p-7 text-primary-foreground shadow-xl shadow-primary/10 sm:p-9">
-              <div className="flex size-12 items-center justify-center rounded-xl bg-white/10">
-                <Sparkles className="size-5" />
-              </div>
-
-              <h3 className="mt-6 text-2xl font-semibold">Our Vision</h3>
-
-              <p className="mt-4 leading-7 text-primary-foreground/75">
-                To become a trusted technology partner for businesses that
-                want to build, improve, and scale exceptional digital
-                experiences.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Values */}
-      <section className="bg-background py-20 sm:py-24 lg:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-secondary">
-              What We Believe
-            </p>
-
-            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-              Principles behind our work
-            </h2>
-
-            <p className="mt-4 leading-7 text-muted-foreground">
-              The way we work matters just as much as what we build.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {aboutValues.map((value) => {
-              const Icon = value.icon;
-
-              return (
-                <div
-                  key={value.title}
-                  className="group rounded-2xl border bg-card p-6 transition duration-300 hover:-translate-y-1 hover:border-secondary/50 hover:shadow-lg hover:shadow-primary/5"
-                >
-                  <div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
-                    <Icon className="size-5" />
-                  </div>
-
-                  <h3 className="mt-5 text-lg font-semibold">
+                <div>
+                  <h3 className="text-2xl font-semibold tracking-[-0.025em] transition-transform duration-500 group-hover:translate-x-2 sm:text-3xl lg:text-4xl">
                     {value.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
                     {value.description}
                   </p>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+              </div>
 
-      {/* Expertise */}
-      <section className="bg-muted/40 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-secondary">
-                Our Expertise
-              </p>
-
-              <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-                From ideas to scalable digital products
-              </h2>
+              {/* Arrow */}
+              <div className="flex size-14 shrink-0 items-center justify-center rounded-full border border-border transition-all duration-500 group-hover:-rotate-45 group-hover:border-secondary group-hover:bg-secondary group-hover:text-secondary-foreground">
+                <ArrowRight className="size-5" />
+              </div>
             </div>
 
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-            >
-              View all services
-              <ArrowRight className="size-4" />
-            </Link>
+            {/* Hover accent */}
+            <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-secondary transition-all duration-700 group-hover:w-full" />
           </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {aboutExpertise.map((item) => {
-              const Icon = item.icon;
 
-              return (
-                <div
-                  key={item.title}
-                  className="group rounded-2xl border bg-background p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
-                >
-                  <Icon className="size-7 text-primary" />
+{/* =========================================================
+    EXPERTISE
+========================================================= */}
+<section className="relative overflow-hidden bg-muted/30 py-24 sm:py-32 lg:py-40">
+  <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    {/* Header */}
+    <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <div className="max-w-3xl">
+        <p className="text-xs font-bold uppercase tracking-[0.28em] text-secondary">
+          Our Expertise
+        </p>
 
-                  <h3 className="mt-6 text-lg font-semibold">
-                    {item.title}
-                  </h3>
+        <h2 className="mt-5 text-4xl font-bold leading-[0.95] tracking-[-0.05em] sm:text-5xl lg:text-7xl">
+          We turn complex ideas
+          <span className="block text-muted-foreground">
+            into simple products.
+          </span>
+        </h2>
+      </div>
 
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                    {item.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <Link
+        href="/services"
+        className="group inline-flex w-fit items-center gap-3 border-b border-foreground pb-2 text-sm font-semibold"
+      >
+        Explore our capabilities
+        <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+      </Link>
+    </div>
 
-      {/* Process */}
-      <section className="bg-background py-20 sm:py-24 lg:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-secondary">
-              How We Work
-            </p>
+    {/* Bento Expertise */}
+    <div className="mt-20 grid gap-4 lg:grid-cols-12">
+      {aboutExpertise.map((item, index) => {
+        const Icon = item.icon;
 
-            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-              A clear process from idea to launch
-            </h2>
-          </div>
+        const isLarge = index === 0;
+        const isWide = index === 3;
 
-          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {aboutProcess.map((item) => (
-              <div
-                key={item.step}
-                className="relative rounded-2xl border bg-card p-6"
+        return (
+          <div
+            key={item.title}
+            className={`
+              group relative overflow-hidden rounded-[2rem] border border-border
+              bg-background p-7 transition-all duration-500
+              hover:-translate-y-1 hover:border-secondary/40
+              hover:shadow-2xl hover:shadow-secondary/5
+              sm:p-9
+              ${
+                isLarge
+                  ? "min-h-[380px] lg:col-span-7"
+                  : isWide
+                    ? "min-h-[280px] lg:col-span-7"
+                    : "min-h-[280px] lg:col-span-5"
+              }
+            `}
+          >
+            {/* Background number */}
+            <span className="pointer-events-none absolute -right-4 -top-10 text-[160px] font-black leading-none tracking-[-0.08em] text-muted-foreground/[0.045] transition-transform duration-700 group-hover:scale-110">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+
+            {/* Icon */}
+            <div className="relative flex size-14 items-center justify-center rounded-2xl bg-secondary/10 text-secondary transition-all duration-500 group-hover:scale-110 group-hover:bg-secondary group-hover:text-secondary-foreground">
+              <Icon className="size-6" />
+            </div>
+
+            {/* Content */}
+            <div className="relative mt-14 max-w-xl">
+              <h3
+                className={`
+                  font-semibold tracking-[-0.035em]
+                  ${isLarge ? "text-3xl sm:text-4xl" : "text-2xl sm:text-3xl"}
+                `}
               >
-                <span className="text-sm font-bold text-secondary">
+                {item.title}
+              </h3>
+
+              <p className="mt-4 max-w-lg text-sm leading-7 text-muted-foreground sm:text-base">
+                {item.description}
+              </p>
+            </div>
+
+            {/* Bottom arrow */}
+            <div className="absolute bottom-7 right-7 flex size-11 items-center justify-center rounded-full border border-border transition-all duration-500 group-hover:-rotate-45 group-hover:border-secondary group-hover:bg-secondary group-hover:text-secondary-foreground">
+              <ArrowUpRight className="size-4" />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+
+{/* =========================================================
+    PROCESS
+========================================================= */}
+<section className="relative overflow-hidden bg-background py-24 sm:py-32 lg:py-40">
+  <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    {/* Header */}
+    <div className="grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-end">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.28em] text-secondary">
+          How We Work
+        </p>
+
+        <h2 className="mt-5 max-w-3xl text-4xl font-bold leading-[0.95] tracking-[-0.05em] sm:text-5xl lg:text-7xl">
+          A better process
+          <span className="block text-muted-foreground">
+            creates better products.
+          </span>
+        </h2>
+      </div>
+
+      <p className="max-w-md text-base leading-7 text-muted-foreground lg:ml-auto lg:text-lg">
+        From the first conversation to the final launch, we keep the process
+        focused, transparent, and intentional.
+      </p>
+    </div>
+
+    {/* Timeline */}
+    <div className="relative mt-24">
+      {/* Desktop line */}
+      <div className="absolute left-[42px] top-0 hidden h-full w-px bg-border lg:block" />
+
+      <div className="space-y-0">
+        {aboutProcess.map((item, index) => (
+          <div
+            key={item.step}
+            className="group relative border-b border-border py-10 lg:py-14"
+          >
+            <div className="grid gap-8 lg:grid-cols-[86px_280px_1fr_auto] lg:items-center">
+              {/* Step */}
+              <div className="relative z-10 flex size-[86px] items-center justify-center rounded-full border border-border bg-background transition-all duration-500 group-hover:border-secondary group-hover:bg-secondary group-hover:text-secondary-foreground">
+                <span className="text-sm font-bold tracking-wider">
                   {item.step}
                 </span>
-
-                <h3 className="mt-4 text-xl font-semibold">{item.title}</h3>
-
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                  {item.description}
-                </p>
               </div>
-            ))}
+
+              {/* Title */}
+              <h3 className="text-2xl font-semibold tracking-[-0.03em] transition-transform duration-500 group-hover:translate-x-2 sm:text-3xl">
+                {item.title}
+              </h3>
+
+              {/* Description */}
+              <p className="max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
+                {item.description}
+              </p>
+
+              {/* Arrow */}
+              <div className="flex size-12 items-center justify-center rounded-full border border-border transition-all duration-500 group-hover:-rotate-45 group-hover:border-secondary group-hover:bg-secondary group-hover:text-secondary-foreground">
+                <ArrowUpRight className="size-5" />
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* Industries */}
-      <section className="bg-muted/40 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-secondary">
-              Industries
-            </p>
-
-            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-              Technology across industries
-            </h2>
-
-            <p className="mt-4 leading-7 text-muted-foreground">
-              We adapt our technology and product approach to the unique
-              requirements of different industries.
-            </p>
-          </div>
-
-          <div className="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {aboutIndustries.map((industry) => {
-              const Icon = industry.icon;
-
-              return (
-                <div
-                  key={industry.title}
-                  className="flex items-center gap-3 rounded-xl border bg-background p-4 transition hover:-translate-y-0.5 hover:border-secondary/50"
-                >
-                  <Icon className="size-5 shrink-0 text-primary" />
-                  <span className="text-sm font-medium">
-                    {industry.title}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="relative overflow-hidden bg-primary">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute right-0 top-0 h-72 w-72 rounded-full bg-secondary blur-3xl" />
-          <div className="absolute bottom-0 left-0 h-72 w-72 rounded-full bg-white blur-3xl" />
-        </div>
-
-        <div className="relative mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 sm:py-24 lg:px-8">
-          <div className="mx-auto flex size-12 items-center justify-center rounded-xl bg-white/10 text-white">
-            <MessageSquare className="size-5" />
-          </div>
-
-          <h2 className="mx-auto mt-6 max-w-3xl text-3xl font-bold tracking-tight text-primary-foreground sm:text-4xl lg:text-5xl">
-            Have an idea? Let&apos;s build it together.
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-primary-foreground/75 sm:text-lg">
-            Tell us what you are building, what you want to improve, or what
-            challenge you are trying to solve.
-          </p>
-
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link
-              href="/contact"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-background px-6 text-sm font-semibold text-foreground transition hover:bg-background/90"
-            >
-              Start a Conversation
-              <ArrowRight className="size-4" />
-            </Link>
-
-            <Link
-              href="/services"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-primary-foreground/20 bg-primary-foreground/5 px-6 text-sm font-semibold text-primary-foreground transition hover:bg-primary-foreground/10"
-            >
-              Explore Services
-            </Link>
-          </div>
-        </div>
-      </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
     </main>
   );
 }

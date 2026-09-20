@@ -1,243 +1,355 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Code2,
+  Layers3,
+  MousePointer2,
+  Sparkles,
+} from "lucide-react";
 
 import { Container } from "@/components/shared/container";
-import Image from "next/image";
-import { TypeAnimation } from "react-type-animation";
 import RotatingText from "@/components/animation/rotatingText";
 
 export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden">
-      {/* Background Glow */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-secondary/10 blur-[140px]" />
+    <section className="relative isolate overflow-hidden bg-background">
+      {/* =========================================================
+          BACKGROUND
+      ========================================================= */}
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        {/* Editorial grid */}
+        <div
+          className="
+            absolute inset-0 opacity-[0.035]
+            [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)]
+            [background-size:72px_72px]
+          "
+        />
 
-        <div className="absolute right-0 top-0 h-[520px] w-[520px] rounded-full bg-secondary/5 blur-[180px]" />
+        {/* Accent glow */}
+        <div className="absolute -left-40 top-20 h-[500px] w-[500px] rounded-full bg-secondary/10 blur-[150px]" />
+        <div className="absolute right-[-180px] top-[-120px] h-[600px] w-[600px] rounded-full bg-secondary/5 blur-[180px]" />
 
-        <div className="absolute bottom-0 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-primary/10 blur-[150px]" />
+        {/* Vertical guide */}
+        <div className="absolute left-1/2 top-0 hidden h-full w-px bg-border/40 lg:block" />
       </div>
 
-      <Container className="relative flex min-h-[92vh] items-center py-20 lg:py-0">
-        <div className="grid w-full items-center gap-16 xl:gap-24 lg:grid-cols-2">
-          {/* ================= LEFT CONTENT ================= */}
+      <Container className="relative">
+        <div className="grid min-h-[92vh] items-center gap-16 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:py-16 xl:gap-28">
+          {/* =====================================================
+              LEFT — EDITORIAL CONTENT
+          ===================================================== */}
+          <div className="relative z-10 max-w-4xl">
+            {/* Eyebrow */}
+            <div className="mb-8 flex items-center gap-4 sm:mb-10">
+              <span className="h-px w-10 bg-secondary sm:w-14" />
 
-         <div className="max-w-3xl">
-  {/* Heading */}
- <h1
-  className="
-    text-4xl
-    font-black
-    leading-[1.09]
-    tracking-[-0.03em]
-    text-foreground
+              <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-secondary sm:text-xs">
+                Digital Product Studio
+              </p>
+            </div>
 
-    sm:text-5xl
-    md:text-6xl
-    lg:text-7xl
-    xl:text-8xl
-    2xl:text-[96px]
-  "
->
-    Innovative
+            {/* Main Heading */}
+            <h1
+              className="
+                text-5xl
+                font-black
+                leading-[0.92]
+                tracking-[-0.055em]
+                text-foreground
 
-  <div className="mt-2 sm:mt-3">
-    <RotatingText />
-  </div>
+                sm:text-6xl
+                md:text-7xl
+                lg:text-[78px]
+                xl:text-[92px]
+                2xl:text-[104px]
+              "
+            >
+              We build
+              <span className="mt-2 block sm:mt-3">
+                <RotatingText />
+              </span>
 
-    <span className="mt-2 block sm:mt-3">
-      for ambitious
-    </span>
+              <span className="mt-2 block text-muted-foreground sm:mt-3">
+                for ambitious
+              </span>
 
-    <span className="mt-2 block sm:mt-3">
-      businesses
-    </span>
-  </h1>
+              <span className="mt-2 block sm:mt-3">
+                businesses.
+              </span>
+            </h1>
 
-  {/* Description */}
-  <p
-    className="
-      mt-6
-      max-w-2xl
-      text-base
-      leading-7
-      text-muted-foreground
+            {/* Description */}
+            <p
+              className="
+                mt-8
+                max-w-2xl
+                text-base
+                leading-7
+                text-muted-foreground
 
-      sm:mt-7
-      sm:text-lg
-      sm:leading-8
+                sm:mt-9
+                sm:text-lg
+                sm:leading-8
 
-      lg:mt-8
-      lg:text-xl
-      lg:leading-9
-    "
-  >
-    We build premium websites, scalable web applications,
-    SaaS platforms, ERP systems and digital products that
-    help businesses grow faster with modern technology.
-  </p>
+                lg:mt-10
+                lg:text-xl
+                lg:leading-9
+              "
+            >
+              We transform complex business ideas into scalable digital
+              products — from high-performance websites and web applications
+              to SaaS platforms, ERP systems, and custom software.
+            </p>
 
-  {/* CTA */}
-  <div
-    className="
-      mt-8
-      flex
-      flex-wrap
-      items-center
-      gap-4
+            {/* CTA */}
+            <div className="mt-9 flex flex-wrap items-center gap-5 sm:mt-11 sm:gap-7">
+              <Link
+                href="/contact"
+                className="
+                  group
+                  inline-flex
+                  items-center
+                  gap-3
+                  rounded-full
+                  bg-secondary
+                  px-6
+                  py-3.5
+                  text-sm
+                  font-semibold
+                  text-secondary-foreground
+                  transition-all
+                  duration-300
+                  hover:-translate-y-1
+                  hover:bg-secondary/90
+                  hover:shadow-xl
+                  hover:shadow-secondary/20
 
-      sm:mt-10
-      sm:gap-5
+                  sm:px-7
+                  sm:py-4
+                  sm:text-base
+                "
+              >
+                Start a Project
 
-      lg:mt-12
-      lg:gap-6
-    "
-  >
-    <Link
-      href="/contact"
-      className="
-        inline-flex
-        items-center
-        gap-2.5
-        rounded-full
-        bg-secondary
-        px-6
-        py-3
-        text-sm
-        font-semibold
-        text-secondary-foreground
-        shadow-lg
-        shadow-secondary/20
-        transition-all
-        duration-300
-        hover:-translate-y-1
-        hover:bg-secondary/90
+                <span className="flex size-7 items-center justify-center rounded-full bg-secondary-foreground/10 transition-transform duration-300 group-hover:translate-x-1">
+                  <ArrowRight className="size-4" />
+                </span>
+              </Link>
 
-        sm:px-7
-        sm:py-3.5
-        sm:text-base
+              <Link
+                href="/our-work"
+                className="
+                  group
+                  inline-flex
+                  items-center
+                  gap-2
+                  text-sm
+                  font-semibold
+                  text-foreground
+                  transition-colors
+                  hover:text-secondary
+                  sm:text-base
+                "
+              >
+                Explore our work
+                <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </Link>
+            </div>
 
-        lg:px-8
-        lg:py-4
-      "
-    >
-      Start Project
-      <ArrowRight className="size-4 sm:size-5" />
-    </Link>
+            {/* Bottom metadata */}
+            <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-border pt-6 sm:mt-16">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                  Focus
+                </p>
 
-    <Link
-      href="/services"
-      className="
-        inline-flex
-        items-center
-        gap-2.5
-        text-sm
-        font-semibold
-        text-foreground
-        transition-colors
-        hover:text-secondary
+                <p className="mt-1.5 text-sm font-medium text-foreground">
+                  Strategy · Design · Engineering
+                </p>
+              </div>
 
-        sm:text-base
-      "
-    >
-      View Services
-      <ArrowRight className="size-4 sm:size-5" />
-    </Link>
-  </div>
-</div>
-          {/* ================= RIGHT CONTENT ================= */}
+              <div className="hidden h-8 w-px bg-border sm:block" />
 
-           <div className="relative hidden h-[720px] items-center justify-center lg:flex">
-            <div className="absolute h-[520px] w-[520px] rounded-full bg-secondary/10 blur-[140px]" />
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                  Approach
+                </p>
 
-            <div className="absolute h-[520px] w-[520px] rounded-full border border-secondary/15" />
+                <p className="mt-1.5 text-sm font-medium text-foreground">
+                  Think deeply. Build simply.
+                </p>
+              </div>
+            </div>
+          </div>
 
-            <div className="absolute h-[420px] w-[420px] rounded-full border border-border/60" />
+          {/* =====================================================
+              RIGHT — DIGITAL SYSTEM VISUAL
+          ===================================================== */}
+          <div className="relative hidden h-[650px] items-center justify-center lg:flex">
+            {/* Large architectural circle */}
+            <div className="absolute size-[520px] rounded-full border border-border/70" />
 
-            <div className="relative z-20 flex h-[420px] w-[320px] rotate-12 items-center justify-center rounded-[42px] border border-border/70 bg-card/50 shadow-[0_30px_80px_rgba(0,0,0,0.15)] backdrop-blur-3xl transition-transform duration-500 hover:rotate-6 hover:scale-105">
-              <div className="absolute inset-6 rounded-[32px] bg-gradient-to-br from-secondary via-secondary to-primary opacity-95" />
+            <div className="absolute size-[430px] rounded-full border border-secondary/20" />
 
-              <div className="absolute inset-0 rounded-[42px] bg-secondary/20 blur-3xl" />
+            <div className="absolute size-[340px] rounded-full border border-dashed border-border/70" />
 
-              <div className="absolute -right-8 top-10 h-20 w-20 rounded-full border border-border bg-card/70 backdrop-blur-xl" />
+            {/* Center glow */}
+            <div className="absolute size-[260px] rounded-full bg-secondary/10 blur-[90px]" />
 
-              <div className="absolute -left-6 bottom-12 h-14 w-14 rounded-full bg-secondary/40 blur-xl" />
+            {/* Connecting lines */}
+            <div className="absolute h-px w-[470px] rotate-[-25deg] bg-border/70" />
+            <div className="absolute h-px w-[470px] rotate-[25deg] bg-border/70" />
 
-              <div className="absolute left-10 top-10 h-24 w-px bg-border" />
+            <div className="absolute h-[470px] w-px rotate-[25deg] bg-border/50" />
+            <div className="absolute h-[470px] w-px rotate-[-25deg] bg-border/50" />
 
-              <div className="absolute bottom-12 right-12 h-20 w-px bg-border" />
+            {/* =================================================
+                CENTER NODE
+            ================================================= */}
+            <div className="relative z-20 flex size-[210px] items-center justify-center rounded-full border border-secondary/30 bg-background shadow-[0_25px_80px_rgba(0,0,0,0.12)]">
+              <div className="absolute inset-4 rounded-full border border-border/80" />
 
-              <div className="relative z-10 text-center text-white">
-                <h3 className="text-5xl font-black">AI</h3>
+              <div className="relative flex flex-col items-center text-center">
+                <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground shadow-lg shadow-secondary/20">
+                  <Sparkles className="size-5" />
+                </div>
 
-                <p className="mt-3 text-sm font-medium uppercase tracking-[0.35em] text-white/80">
-                  Software
+                <p className="text-2xl font-black tracking-[-0.04em]">
+                  DotSkills
+                </p>
+
+                <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.25em] text-muted-foreground">
+                  Digital Systems
                 </p>
               </div>
             </div>
 
-            <div className="absolute left-2 top-24 rounded-3xl border border-border bg-card/70 px-6 py-5 shadow-xl backdrop-blur-xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-secondary">
-                Performance
+            {/* =================================================
+                TOP — STRATEGY
+            ================================================= */}
+            <div className="absolute left-1/2 top-2 -translate-x-1/2">
+              <SystemNode
+                icon={<MousePointer2 className="size-4" />}
+                number="01"
+                title="Strategy"
+              />
+            </div>
+
+            {/* =================================================
+                RIGHT — ENGINEERING
+            ================================================= */}
+            <div className="absolute right-0 top-1/2 -translate-y-1/2">
+              <SystemNode
+                icon={<Code2 className="size-4" />}
+                number="02"
+                title="Engineering"
+              />
+            </div>
+
+            {/* =================================================
+                BOTTOM — SCALE
+            ================================================= */}
+            <div className="absolute bottom-2 left-1/2 -translate-x-1/2">
+              <SystemNode
+                icon={<Layers3 className="size-4" />}
+                number="03"
+                title="Scale"
+              />
+            </div>
+
+            {/* =================================================
+                LEFT — DESIGN
+            ================================================= */}
+            <div className="absolute left-0 top-1/2 -translate-y-1/2">
+              <SystemNode
+                icon={<Sparkles className="size-4" />}
+                number="04"
+                title="Design"
+              />
+            </div>
+
+            {/* Floating coordinates */}
+            <div className="absolute right-8 top-16">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                23.8103° N
               </p>
-
-              <h3 className="mt-2 text-3xl font-bold text-foreground">
-                +240%
-              </h3>
-
-              <p className="mt-2 text-sm text-muted-foreground">
-                Business Growth
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                90.4125° E
               </p>
             </div>
 
-            <div className="absolute bottom-24 right-0 rounded-3xl border border-border bg-card/70 px-6 py-5 shadow-xl backdrop-blur-xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-secondary">
-                Clients
+            {/* System label */}
+            <div className="absolute bottom-20 right-4 border-l border-secondary pl-4">
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-secondary">
+                System / 001
               </p>
 
-              <h3 className="mt-2 text-3xl font-bold text-foreground">
-                500+
-              </h3>
-
-              <p className="mt-2 text-sm text-muted-foreground">
-                Worldwide
+              <p className="mt-1 text-xs text-muted-foreground">
+                From idea to impact
               </p>
             </div>
 
-            <div className="absolute right-14 top-10 rounded-2xl border border-border bg-card/60 px-5 py-4 backdrop-blur-xl">
-              <p className="text-xs uppercase tracking-[0.25em] text-secondary">
-                Success
-              </p>
-
-              <h3 className="mt-2 text-2xl font-bold text-foreground">
-                99%
-              </h3>
-            </div>
-
-            <div className="absolute right-12 top-24 grid grid-cols-4 gap-3">
-              {Array.from({ length: 16 }).map((_, index) => (
+            {/* Decorative dots */}
+            <div className="absolute left-14 top-20 grid grid-cols-5 gap-2 opacity-60">
+              {Array.from({ length: 25 }).map((_, index) => (
                 <span
                   key={index}
-                  className="h-1.5 w-1.5 rounded-full bg-secondary/60"
+                  className="size-1 rounded-full bg-secondary"
                 />
               ))}
             </div>
-            <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center">
-            <span className="animate-gradient mt-2 block bg-gradient-to-r from-secondary via-secondary to-primary bg-clip-text text-transparent">
-
-                Scroll
-              </span>
-
-              <div className="flex h-14 w-8 justify-center rounded-full border border-border">
-                <span className="mt-2 h-3 w-1 animate-bounce rounded-full bg-secondary" />
-              </div>
-            </div>
-          </div>  
-          
+          </div>
         </div>
       </Container>
+
+      {/* =========================================================
+          SCROLL INDICATOR
+      ========================================================= */}
+      <div className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center lg:flex">
+        <span className="mb-3 text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+          Scroll
+        </span>
+
+        <div className="flex h-12 w-7 justify-center rounded-full border border-border">
+          <span className="mt-2 h-2.5 w-1 animate-bounce rounded-full bg-secondary" />
+        </div>
+      </div>
     </section>
+  );
+}
+
+/* =============================================================
+   SYSTEM NODE
+============================================================= */
+
+function SystemNode({
+  icon,
+  number,
+  title,
+}: {
+  icon: React.ReactNode;
+  number: string;
+  title: string;
+}) {
+  return (
+    <div className="group flex items-center gap-3">
+      <div className="flex size-11 items-center justify-center rounded-full border border-border bg-background transition-all duration-300 group-hover:border-secondary group-hover:bg-secondary group-hover:text-secondary-foreground">
+        {icon}
+      </div>
+
+      <div className="whitespace-nowrap">
+        <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-secondary">
+          {number}
+        </p>
+
+        <p className="mt-0.5 text-sm font-semibold text-foreground">
+          {title}
+        </p>
+      </div>
+    </div>
   );
 }

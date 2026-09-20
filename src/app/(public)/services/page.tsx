@@ -17,13 +17,10 @@ export default function ServicesPage() {
       <ServicesGrid />
       <TechnologyGrid />
       <FeaturesSection />
-      <ProcessSection />
+      {/* <ProcessSection /> */}
       <WhyChooseUs />
       <IndustriesSection />
-      <CaseStudies />
-      <StatsSection />
       <FAQSection />
-      <ServiceCTA />
     </main>
   );
 }
