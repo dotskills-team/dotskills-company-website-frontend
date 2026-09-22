@@ -45,14 +45,14 @@ export default function FeaturedPostCard({ post }: { post: BlogPost }) {
         </div>
 
         <div className="relative order-1 aspect-4/3 overflow-hidden md:order-2 md:aspect-auto">
-          <Image
+          {/* <Image
             src={post.coverImage}
             alt={post.title}
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             priority
-          />
+          /> */}
           <div className="absolute inset-0 bg-linear-to-t from-primary/70 via-transparent to-transparent md:bg-linear-to-l" />
         </div>
       </div>

@@ -6,6 +6,7 @@ import FeaturedPostCard from "@/components/sections/blog/FeaturedPostCard";
 import BlogListingGrid from "@/components/sections/blog/BlogListingGrid";
 import BlogNewsletterCTA from "@/components/sections/blog/BlogNewsletterCTA";
 import { getAllPosts, getFeaturedPost } from "@/lib/blog";
+import { getCategories } from "@/lib/blog.js";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -13,21 +14,27 @@ export const metadata: Metadata = {
     "Engineering write-ups, product thinking, and lessons from ERP, SaaS, and AI projects built by dotSkills.",
 };
 
-export default function BlogPage() {
-  const posts = getAllPosts();
-  const featured = getFeaturedPost();
-  const rest = posts.filter((post) => post.id !== featured?.id);
+export default async function BlogPage() {
+  const posts = await getAllPosts();
+  const featured = await getFeaturedPost();
+  const categories = await getCategories();   // ← যোগ করুন
+
+  const rest = featured
+    ? posts.filter((post) => post.id !== featured.id)
+    : posts;
 
   return (
     <>
       <BlogPageHero postCount={posts.length} />
 
       <Container className="pb-20 lg:pb-28">
-        {featured && <div className="mb-16">
-          <FeaturedPostCard post={featured} />
-        </div>}
+        {featured && (
+          <div className="mb-16">
+            <FeaturedPostCard post={featured} />
+          </div>
+        )}
 
-        <BlogListingGrid posts={rest} />
+        <BlogListingGrid posts={rest} categories={categories} />   {/* ← pass করুন */}
       </Container>
 
       <BlogNewsletterCTA />

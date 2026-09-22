@@ -26,7 +26,7 @@ export default function AdminGuard({
     }
 
     if (!isAuthenticated || !user) {
-      router.replace("/login");
+      router.replace("/");
     }
   }, [
     isAuthenticated,

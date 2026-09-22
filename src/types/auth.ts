@@ -1,23 +1,25 @@
-export type UserRole = "user" | "admin";
-
-export type UserStatus = "active" | "inactive";
-
-export interface AuthUser {
+export interface User {
   id: string;
   name: string;
   email: string;
-  role: UserRole;
-  status: UserStatus;
-  lastLoginAt?: string;
-  createdAt?: string;
+  role: string;
+
 }
 
 export interface AuthResponse {
   success: boolean;
   message: string;
   data: {
-    user: AuthUser;
+    user: User;
     accessToken: string;
+  };
+}
+
+export interface MeResponse {
+  success: boolean;
+  message: string;
+  data: {
+    user: User;
   };
 }
 
@@ -29,21 +31,13 @@ export interface RefreshResponse {
   };
 }
 
-export interface MeResponse {
-  success: boolean;
-  message: string;
-  data: {
-    user: AuthUser;
-  };
-}
-
-export interface RegisterInput {
-  name: string;
+export interface LoginInput {
   email: string;
   password: string;
 }
 
-export interface LoginInput {
+export interface RegisterInput {
+  name: string;
   email: string;
   password: string;
 }

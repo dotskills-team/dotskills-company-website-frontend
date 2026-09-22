@@ -27,3 +27,68 @@ export interface BlogPost {
   featured?: boolean;
   content: ContentBlock[];
 }
+
+
+
+export interface Author {
+  name: string;
+  role: string;
+  initials: string;
+  bio: string;
+}
+
+export interface BlogPost {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  tags: string[];
+  coverImage: string;
+  author: Author;
+  publishedAt: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface BlogPostListResponse {
+  success: boolean;
+  statusCode: number;
+  message: string;
+  data: BlogPost[];
+  meta: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+}
+
+export interface BlogPostSingleResponse {
+  success: boolean;
+  statusCode: number;
+  message: string;
+  data: BlogPost;
+}
+
+export interface BlogPostFilters {
+  page?: number;
+  limit?: number;
+  category?: string;
+  tag?: string;
+  search?: string;
+  sort?: string;
+}
+
+export interface CreateBlogPostInput {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  tags: string[];
+  coverImage: string;
+  author: Author;
+  publishedAt: string;
+}
+
+export type UpdateBlogPostInput = Partial<CreateBlogPostInput>;

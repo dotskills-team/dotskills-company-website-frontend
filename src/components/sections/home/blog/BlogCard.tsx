@@ -45,7 +45,7 @@ export default function BlogCard({
 
       <div className="relative aspect-16/10 overflow-hidden">
 
-        <Image
+        {/* <Image
           src={blog.image}
           alt={blog.title}
           fill
@@ -55,7 +55,7 @@ export default function BlogCard({
             duration-700
             group-hover:scale-110
           "
-        />
+        /> */}
 
         {/* Overlay */}
 

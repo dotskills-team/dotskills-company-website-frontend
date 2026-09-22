@@ -1,39 +1,121 @@
-import { blogPosts } from "@/data/blog-posts.data";
 import type { BlogPost } from "@/types/blog";
 import type { Blog } from "@/components/sections/home/blog/blog.data";
 
-export function getAllPosts(): BlogPost[] {
-  return [...blogPosts].sort(
-    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
+
+interface ApiListResponse<T> {
+  success: boolean;
+  message: string;
+  data: T[];
+  meta?: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+}
+
+interface ApiSingleResponse<T> {
+  success: boolean;
+  message: string;
+  data: T;
+}
+
+/* ──────────────────────────── QUERIES ──────────────────────────── */
+
+export async function getAllPosts(): Promise<BlogPost[]> {
+  try {
+    const res = await fetch(`${API_URL}/posts?limit=100`, {
+      next: { revalidate: 60 },
+    });
+
+    if (!res.ok) {
+      console.error("Failed to fetch posts:", res.status);
+      return [];
+    }
+
+    const json = (await res.json()) as ApiListResponse<BlogPost>;
+    return json.data ?? [];
+  } catch (err) {
+    console.error("Error fetching blog posts:", err);
+    return [];
+  }
+}
+
+export async function getFeaturedPost(): Promise<BlogPost | undefined> {
+  const posts = await getAllPosts();
+  if (posts.length === 0) return undefined;
+
+  // Backend এ `featured` field না থাকলে প্রথম post return করুন
+  // অথবা চাইলে backend এ featured field যোগ করুন
+  const featured = posts.find(
+    (p) => (p as BlogPost & { featured?: boolean }).featured === true,
   );
+  return featured ?? posts[0];
 }
 
-export function getFeaturedPost(): BlogPost | undefined {
-  return getAllPosts().find((post) => post.featured) ?? getAllPosts()[0];
+export async function getPostBySlug(
+  slug: string,
+): Promise<BlogPost | undefined> {
+  try {
+    const res = await fetch(`${API_URL}/posts/slug/${slug}`, {
+      next: { revalidate: 60 },
+    });
+
+    if (!res.ok) {
+      if (res.status === 404) return undefined;
+      console.error("Failed to fetch post:", res.status);
+      return undefined;
+    }
+
+    const json = (await res.json()) as ApiSingleResponse<BlogPost>;
+    return json.data;
+  } catch (err) {
+    console.error("Error fetching blog post:", err);
+    return undefined;
+  }
 }
 
-export function getPostBySlug(slug: string): BlogPost | undefined {
-  return blogPosts.find((post) => post.slug === slug);
+export async function getCategories(): Promise<string[]> {
+  try {
+    const posts = await getAllPosts();
+    const categories = Array.from(new Set(posts.map((p) => p.category)));
+    return ["All", ...categories];
+  } catch (err) {
+    console.error("Error fetching categories:", err);
+    return ["All"];
+  }
 }
 
-export function getCategories(): string[] {
-  const set = new Set(blogPosts.map((post) => post.category));
-  return ["All", ...Array.from(set)];
+export async function getRelatedPosts(
+  post: BlogPost,
+  limit = 3,
+): Promise<BlogPost[]> {
+  try {
+    // একই category এর posts খুঁজুন
+    const res = await fetch(
+      `${API_URL}/posts?category=${encodeURIComponent(post.category)}&limit=${limit + 1}`,
+      { next: { revalidate: 60 } },
+    );
+
+    if (!res.ok) return [];
+
+    const json = (await res.json()) as ApiListResponse<BlogPost>;
+    const posts = json.data ?? [];
+
+    // নিজের post বাদ দিন
+    return posts.filter((p) => p.id !== post.id).slice(0, limit);
+  } catch (err) {
+    console.error("Error fetching related posts:", err);
+    return [];
+  }
 }
 
-export function getRelatedPosts(post: BlogPost, limit = 3): BlogPost[] {
-  return getAllPosts()
-    .filter((p) => p.id !== post.id)
-    .sort((a, b) => {
-      const aScore = a.category === post.category ? 1 : 0;
-      const bScore = b.category === post.category ? 1 : 0;
-      return bScore - aScore;
-    })
-    .slice(0, limit);
-}
+/* ──────────────────────────── HELPERS ──────────────────────────── */
 
-export function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", {
+export function formatDate(date: string | Date): string {
+  return new Date(date).toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
     year: "numeric",
@@ -47,12 +129,6 @@ export function slugifyHeading(text: string): string {
     .replace(/(^-|-$)/g, "");
 }
 
-/**
- * Adapts a rich BlogPost into the flat `Blog` shape the homepage's
- * BlogCard/BlogSection already expect, so the full blog system and the
- * homepage teaser carousel render from one canonical dataset instead of
- * two copies that could drift apart.
- */
 export function toBlogCardData(post: BlogPost): Blog {
   return {
     id: Number(post.id),
@@ -63,7 +139,7 @@ export function toBlogCardData(post: BlogPost): Blog {
     category: post.category,
     author: post.author.name,
     publishedAt: formatDate(post.publishedAt),
-    readingTime: `${post.readTime} min read`,
-    featured: post.featured,
+    readingTime: `5 min read`, // Backend এ `readTime` field না থাকলে default
+    featured: false, // Backend এ `featured` field না থাকলে default
   };
 }
