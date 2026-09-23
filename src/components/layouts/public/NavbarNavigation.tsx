@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -17,8 +18,11 @@ export default function NavbarNavigation({
 }: NavbarNavigationProps) {
   const pathname = usePathname();
 
-  const isActive = (href: string) => {
-    if (href === "/") return pathname === "/";
+  const isActive = (href: string): boolean => {
+    if (href === "/") {
+      return pathname === "/";
+    }
+
     return pathname.startsWith(href);
   };
 
@@ -32,11 +36,18 @@ export default function NavbarNavigation({
           const active = isActive(item.href);
 
           return (
-            <li key={item.href} className="w-full lg:w-auto">
+            <li
+              key={item.href}
+              className="w-full lg:w-auto"
+            >
               <Link
                 href={item.href}
-                onClick={onNavigate}
-                aria-current={active ? "page" : undefined}
+                {...(onNavigate
+                  ? { onClick: onNavigate }
+                  : {})}
+                {...(active
+                  ? { "aria-current": "page" as const }
+                  : {})}
                 className={cn(
                   "group relative inline-flex h-12 items-center justify-center",
                   "rounded-xl px-5",
@@ -46,21 +57,21 @@ export default function NavbarNavigation({
                   "transition-all duration-300",
                   "focus-visible:outline-none",
                   "focus-visible:ring-2 focus-visible:ring-primary/30",
-
                   active
                     ? "text-secondary"
-                    : "text-foreground hover:text-secondary"
+                    : "text-foreground hover:text-secondary",
                 )}
               >
                 {item.label}
 
                 {/* Active Indicator */}
                 <span
+                  aria-hidden="true"
                   className={cn(
                     "absolute bottom-2 left-1/2 h-0.5 -translate-x-1/2 rounded-full bg-secondary transition-all duration-300",
                     active
                       ? "w-8 opacity-100"
-                      : "w-0 opacity-0 group-hover:w-6 group-hover:opacity-100"
+                      : "w-0 opacity-0 group-hover:w-6 group-hover:opacity-100",
                   )}
                 />
               </Link>
@@ -71,21 +82,21 @@ export default function NavbarNavigation({
         <li className="mt-3 lg:mt-0 lg:ml-3">
           <Link
             href="/contact"
-            className="
-              inline-flex h-11 items-center justify-center
-              rounded-xl
-              bg-secondary
-              px-6
-              text-sm
-              font-semibold
-              text-secondary-foreground
-              shadow-lg
-              shadow-secondary/20
-              transition-all
-              duration-300
-              hover:-translate-y-0.5
-              hover:bg-secondary/90
-            "
+            className={cn(
+              "inline-flex h-11 items-center justify-center",
+              "rounded-xl",
+              "bg-secondary",
+              "px-6",
+              "text-sm",
+              "font-semibold",
+              "text-secondary-foreground",
+              "shadow-lg shadow-secondary/20",
+              "transition-all duration-300",
+              "hover:-translate-y-0.5",
+              "hover:bg-secondary/90",
+              "focus-visible:outline-none",
+              "focus-visible:ring-2 focus-visible:ring-secondary/30",
+            )}
           >
             Get Started
           </Link>
@@ -94,3 +105,4 @@ export default function NavbarNavigation({
     </nav>
   );
 }
+

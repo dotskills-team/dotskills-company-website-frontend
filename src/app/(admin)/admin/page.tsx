@@ -1,16 +1,14 @@
 
 "use client";
 
-import { useAuth } from "../../../providers/auth-provider.js";
-
-// import { useAuth } from "@/providers/auth-provider";
+import Link from "next/link";
+import { useAuth } from "../../../providers/auth-provider";
 
 export default function AdminDashboardPage() {
   const {
     user,
     isAuthenticated,
     isLoading,
-    logout,
   } = useAuth();
 
   if (isLoading) {
@@ -41,10 +39,6 @@ export default function AdminDashboardPage() {
 
   return (
     <main className="min-h-screen bg-slate-50">
-      {/* Header */}
-   
-
-      {/* Dashboard */}
       <section className="mx-auto max-w-7xl px-6 py-8">
         {/* Welcome */}
         <div className="mb-8">
@@ -159,11 +153,6 @@ export default function AdminDashboardPage() {
               label="Role"
               value={user.role}
             />
-
-            <InfoItem
-              label="Status"
-              value={user.status}
-            />
           </div>
         </div>
       </section>
@@ -211,7 +200,7 @@ function ManagementCard({
   href,
 }: ManagementCardProps) {
   return (
-    <a
+    <Link
       href={href}
       className="group rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
     >
@@ -230,7 +219,7 @@ function ManagementCard({
           →
         </span>
       </div>
-    </a>
+    </Link>
   );
 }
 

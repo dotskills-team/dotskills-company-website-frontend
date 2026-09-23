@@ -3,7 +3,7 @@ import type {
   Service,
   ServicesResponse,
   UpdateServiceInput,
-} from "../../types/service.js";
+} from "../../types/service";
 
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL ??

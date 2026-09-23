@@ -1,9 +1,18 @@
+
 import Image from "next/image";
 
 import type { ContentBlock } from "@/types/blog";
 import { slugifyHeading } from "@/lib/blog";
 
-function CodeBlock({ code, language }: { code: string; language?: string }) {
+interface CodeBlockProps {
+  code: string;
+  language?: string | undefined;
+}
+
+function CodeBlock({
+  code,
+  language,
+}: CodeBlockProps) {
   return (
     <div className="my-8 overflow-hidden rounded-2xl bg-primary">
       {language && (
@@ -11,6 +20,7 @@ function CodeBlock({ code, language }: { code: string; language?: string }) {
           {language}
         </div>
       )}
+
       <pre className="overflow-x-auto p-5 text-[13px] leading-relaxed text-secondary/90">
         <code>{code}</code>
       </pre>
@@ -18,16 +28,24 @@ function CodeBlock({ code, language }: { code: string; language?: string }) {
   );
 }
 
-export default function ArticleContent({ content }: { content: ContentBlock[] }) {
+interface ArticleContentProps {
+  content: ContentBlock[];
+}
+
+export default function ArticleContent({
+  content,
+}: ArticleContentProps) {
   let paragraphIndex = 0;
 
   return (
-    <div className=" text-[17px] leading-[1.8] text-foreground/85">
+    <div className="text-[17px] leading-[1.8] text-foreground/85">
       {content.map((block, index) => {
         switch (block.type) {
           case "paragraph": {
             const isFirst = paragraphIndex === 0;
+
             paragraphIndex += 1;
+
             return (
               <p
                 key={index}
@@ -44,13 +62,17 @@ export default function ArticleContent({ content }: { content: ContentBlock[] })
 
           case "heading": {
             const id = slugifyHeading(block.text);
-            const Tag = block.level === 3 ? "h3" : "h2";
+            const Tag =
+              block.level === 3 ? "h3" : "h2";
+
             return (
               <Tag
                 key={index}
                 id={id}
                 className={`scroll-mt-28 font-black tracking-[-0.01em] text-foreground ${
-                  block.level === 3 ? "mb-4 mt-10 text-xl" : "mb-5 mt-14 text-2xl md:text-[28px]"
+                  block.level === 3
+                    ? "mb-4 mt-10 text-xl"
+                    : "mb-5 mt-14 text-2xl md:text-[28px]"
                 }`}
               >
                 {block.text}
@@ -65,6 +87,7 @@ export default function ArticleContent({ content }: { content: ContentBlock[] })
                 className="my-8 border-l-2 border-secondary pl-6 text-xl font-semibold leading-snug text-foreground"
               >
                 &ldquo;{block.text}&rdquo;
+
                 {block.cite && (
                   <cite className="mt-3 block text-sm font-normal not-italic text-muted-foreground">
                     — {block.cite}
@@ -74,35 +97,68 @@ export default function ArticleContent({ content }: { content: ContentBlock[] })
             );
 
           case "code":
-            return <CodeBlock key={index} code={block.code} language={block.language} />;
+            return (
+              <CodeBlock
+                key={index}
+                code={block.code}
+                {...(block.language
+                  ? { language: block.language }
+                  : {})}
+              />
+            );
 
           case "list": {
-            const ListTag = block.ordered ? "ol" : "ul";
+            const ListTag = block.ordered
+              ? "ol"
+              : "ul";
+
             return (
               <ListTag
                 key={index}
                 className={`mb-6 ml-1 space-y-2.5 ${
-                  block.ordered ? "list-decimal pl-5" : "list-none"
+                  block.ordered
+                    ? "list-decimal pl-5"
+                    : "list-none"
                 }`}
               >
-                {block.items.map((item, itemIndex) => (
-                  <li key={itemIndex} className={block.ordered ? "" : "relative pl-6"}>
-                    {!block.ordered && (
-                      <span className="absolute left-0 top-[0.65em] h-1.5 w-1.5 rounded-full bg-secondary" />
-                    )}
-                    {item}
-                  </li>
-                ))}
+                {block.items.map(
+                  (item, itemIndex) => (
+                    <li
+                      key={itemIndex}
+                      className={
+                        block.ordered
+                          ? ""
+                          : "relative pl-6"
+                      }
+                    >
+                      {!block.ordered && (
+                        <span className="absolute left-0 top-[0.65em] h-1.5 w-1.5 rounded-full bg-secondary" />
+                      )}
+
+                      {item}
+                    </li>
+                  ),
+                )}
               </ListTag>
             );
           }
 
           case "image":
             return (
-              <figure key={index} className="my-8">
+              <figure
+                key={index}
+                className="my-8"
+              >
                 <div className="relative aspect-video w-full overflow-hidden rounded-2xl">
-                  <Image src={block.src} alt={block.alt} fill sizes="68ch" className="object-cover" />
+                  <Image
+                    src={block.src}
+                    alt={block.alt}
+                    fill
+                    sizes="68ch"
+                    className="object-cover"
+                  />
                 </div>
+
                 {block.caption && (
                   <figcaption className="mt-3 text-center text-sm text-muted-foreground">
                     {block.caption}
@@ -118,3 +174,4 @@ export default function ArticleContent({ content }: { content: ContentBlock[] })
     </div>
   );
 }
+

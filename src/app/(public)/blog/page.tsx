@@ -6,7 +6,7 @@ import FeaturedPostCard from "@/components/sections/blog/FeaturedPostCard";
 import BlogListingGrid from "@/components/sections/blog/BlogListingGrid";
 import BlogNewsletterCTA from "@/components/sections/blog/BlogNewsletterCTA";
 import { getAllPosts, getFeaturedPost } from "@/lib/blog";
-import { getCategories } from "@/lib/blog.js";
+import { getCategories } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Blog",

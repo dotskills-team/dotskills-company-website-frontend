@@ -1,9 +1,11 @@
+
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { useAuth } from "../../../providers/auth-provider";
-// import { useAuth } from "@/providers/auth-provider";
+
+import { useAuth } from "@/providers/auth-provider";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -17,7 +19,7 @@ export default function RegisterPage() {
 
   const handleSubmit = async (
     event: FormEvent<HTMLFormElement>,
-  ) => {
+  ): Promise<void> => {
     event.preventDefault();
 
     setError("");
@@ -36,7 +38,7 @@ export default function RegisterPage() {
       }
 
       router.replace("/");
-    } catch (error) {
+    } catch (error: unknown) {
       setError(
         error instanceof Error
           ? error.message
@@ -59,9 +61,9 @@ export default function RegisterPage() {
             id="name"
             type="text"
             value={name}
-            onChange={(event) =>
-              setName(event.target.value)
-            }
+            onChange={(event) => {
+              setName(event.target.value);
+            }}
             autoComplete="name"
             required
           />
@@ -74,9 +76,9 @@ export default function RegisterPage() {
             id="email"
             type="email"
             value={email}
-            onChange={(event) =>
-              setEmail(event.target.value)
-            }
+            onChange={(event) => {
+              setEmail(event.target.value);
+            }}
             autoComplete="email"
             required
           />
@@ -89,9 +91,9 @@ export default function RegisterPage() {
             id="password"
             type="password"
             value={password}
-            onChange={(event) =>
-              setPassword(event.target.value)
-            }
+            onChange={(event) => {
+              setPassword(event.target.value);
+            }}
             autoComplete="new-password"
             minLength={8}
             required
@@ -112,3 +114,4 @@ export default function RegisterPage() {
     </main>
   );
 }
+

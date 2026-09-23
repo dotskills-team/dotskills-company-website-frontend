@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -17,27 +18,20 @@ import {
   refresh as refreshRequest,
   register as registerRequest,
 } from "../lib/api/auth";
-// import {
-//   getMe,
-//   login as loginRequest,
-//   logout as logoutRequest,
-//   refresh as refreshRequest,
-//   register as registerRequest,
-// } from "../lib/api/auth";
 
 import type {
-  AuthUser,
   LoginInput,
   RegisterInput,
+  User,
 } from "../types/auth";
 
 interface AuthContextValue {
-  user: AuthUser | null;
+  user: User | null;
   accessToken: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  login: (input: LoginInput) => Promise<AuthUser>;
-  register: (input: RegisterInput) => Promise<AuthUser>;
+  login: (input: LoginInput) => Promise<User>;
+  register: (input: RegisterInput) => Promise<User>;
   logout: () => Promise<void>;
   refreshSession: () => Promise<string | null>;
 }
@@ -51,13 +45,13 @@ interface AuthProviderProps {
 }
 
 export function AuthProvider({ children }: AuthProviderProps) {
-  const [user, setUser] = useState<AuthUser | null>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  // ✅ Access token set helper — state + localStorage sync
   const persistAccessToken = useCallback((token: string | null) => {
     setAccessToken(token);
+
     if (typeof window !== "undefined") {
       if (token) {
         localStorage.setItem(ACCESS_TOKEN_KEY, token);
@@ -71,13 +65,15 @@ export function AuthProvider({ children }: AuthProviderProps) {
     try {
       const response = await refreshRequest();
 
-      persistAccessToken(response.data.accessToken);
+      const token = response.data.accessToken;
 
-      const meResponse = await getMe(response.data.accessToken);
+      persistAccessToken(token);
+
+      const meResponse = await getMe(token);
 
       setUser(meResponse.data.user);
 
-      return response.data.accessToken;
+      return token;
     } catch {
       persistAccessToken(null);
       setUser(null);
@@ -90,7 +86,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
     async (input: LoginInput) => {
       const response = await loginRequest(input);
 
-      persistAccessToken(response.data.accessToken);
+      const token = response.data.accessToken;
+
+      persistAccessToken(token);
       setUser(response.data.user);
 
       return response.data.user;
@@ -102,7 +100,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
     async (input: RegisterInput) => {
       const response = await registerRequest(input);
 
-      persistAccessToken(response.data.accessToken);
+      const token = response.data.accessToken;
+
+      persistAccessToken(token);
       setUser(response.data.user);
 
       return response.data.user;
@@ -150,7 +150,11 @@ export function AuthProvider({ children }: AuthProviderProps) {
     ],
   );
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+    </AuthContext.Provider>
+  );
 }
 
 export function useAuth(): AuthContextValue {
@@ -162,3 +166,4 @@ export function useAuth(): AuthContextValue {
 
   return context;
 }
+

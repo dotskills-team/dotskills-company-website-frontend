@@ -1,6 +1,6 @@
-import { BlogPostForm } from '@/components/admin/blogs/BlogPostForm.js';
-import { blogApi } from '@/lib/api/blog.api.js';
-import { ApiError } from '@/lib/api/client.js';
+import { BlogPostForm } from '@/components/admin/blogs/BlogPostForm';
+import { blogApi } from '@/lib/api/blog.api';
+import { ApiError } from '@/lib/api/client';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 // import { blogApi } from '@/lib/api/blog.api';

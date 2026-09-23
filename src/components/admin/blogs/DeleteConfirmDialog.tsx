@@ -2,8 +2,8 @@
 
 import { useEffect } from 'react';
 import { toast } from 'sonner';
-import { useDeleteBlogPost } from '../../../lib/queries/blog.queries.js';
-import { Spinner } from '../../../components/ui/spinner.js';
+import { useDeleteBlogPost } from '../../../lib/queries/blog.queries';
+import { Spinner } from '../../../components/ui/spinner';
 // import { useDeleteBlogPost } from '@/lib/query/blog.queries';
 // import { Spinner } from '@/components/ui/spinner';
 

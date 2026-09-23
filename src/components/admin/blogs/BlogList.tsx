@@ -2,9 +2,9 @@
 
 import { useState, useCallback } from 'react';
 // import { useBlogPosts } from '@/lib/query/blog.queries';
-import { BlogCard } from './BlogCard.js';
-import { BlogFilters } from './BlogFilters.js';
-import { useBlogPosts } from '@/lib/queries/blog.queries.js';
+import { BlogCard } from './BlogCard';
+import { BlogFilters } from './BlogFilters';
+import { useBlogPosts } from '@/lib/queries/blog.queries';
 
 const CATEGORIES = ['ERP', 'Web Development', 'Mobile', 'AI', 'Cloud', 'Security'];
 const PAGE_SIZE = 9;

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-import { Container } from "@/components/shared/container";
+// import { Container } from "@/components/shared/container";
+import { Container } from "../../../components/shared/container";
 
 export default function BlogNotFound() {
   return (

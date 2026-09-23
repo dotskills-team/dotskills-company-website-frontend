@@ -1,4 +1,4 @@
-import { Service } from "./ServiceCard";
+import type { Service } from "./ServiceCard";
 
 export const services: Service[] = [
   {

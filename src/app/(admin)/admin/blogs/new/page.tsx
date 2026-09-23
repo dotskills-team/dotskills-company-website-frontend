@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { BlogPostForm } from '../../../../../components/admin/blogs/BlogPostForm.js';
+import { BlogPostForm } from '../../../../../components/admin/blogs/BlogPostForm';
 
 export const metadata: Metadata = {
   title: 'New Blog Post — Admin',

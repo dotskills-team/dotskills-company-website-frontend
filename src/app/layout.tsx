@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { AuthProvider } from "@/providers/auth-provider.js";
-import { QueryProvider } from "@/providers/query-provider.js";
+import { AuthProvider } from "@/providers/auth-provider";
+import { QueryProvider } from "@/providers/query-provider";
 
 import "./globals.css";
 

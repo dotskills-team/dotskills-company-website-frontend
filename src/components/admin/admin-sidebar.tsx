@@ -17,8 +17,8 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useState } from "react";
-import { useAuth } from "../../providers/auth-provider";
-// import { useAuth } from "@/providers/auth-provider";
+
+import { useAuth } from "@/providers/auth-provider";
 
 const navigationItems = [
   {
@@ -76,12 +76,26 @@ export default function AdminSidebar({
   const { user, logout } = useAuth();
   const [collapsed, setCollapsed] = useState(false);
 
-  const isActive = (href: string) => {
+  const isActive = (href: string): boolean => {
     if (href === "/admin") {
       return pathname === "/admin";
     }
 
     return pathname.startsWith(href);
+  };
+
+  const handleMobileClose = (): void => {
+    onMobileClose?.();
+  };
+
+  const getUserInitials = (name: string): string => {
+    return name
+      .trim()
+      .split(/\s+/)
+      .map((part: string) => part[0] ?? "")
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
   };
 
   return (
@@ -91,7 +105,7 @@ export default function AdminSidebar({
         <button
           type="button"
           aria-label="Close sidebar"
-          onClick={onMobileClose}
+          onClick={handleMobileClose}
           className="fixed inset-0 z-40 bg-black/30 lg:hidden"
         />
       )}
@@ -103,14 +117,20 @@ export default function AdminSidebar({
           transition-all duration-200
           lg:static lg:z-auto
           ${collapsed ? "w-[76px]" : "w-[260px]"}
-          ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
+          ${
+            mobileOpen
+              ? "translate-x-0"
+              : "-translate-x-full lg:translate-x-0"
+          }
         `}
       >
         {/* Brand */}
         <div className="flex h-16 shrink-0 items-center border-b border-slate-200 px-4">
           <Link
             href="/admin"
-            onClick={onMobileClose}
+            {...(onMobileClose
+              ? { onClick: handleMobileClose }
+              : {})}
             className="flex min-w-0 items-center gap-3"
           >
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white">
@@ -152,7 +172,9 @@ export default function AdminSidebar({
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={onMobileClose}
+                  {...(onMobileClose
+                    ? { onClick: handleMobileClose }
+                    : {})}
                   title={collapsed ? item.label : undefined}
                   className={`
                     group flex items-center gap-3 rounded-lg px-3 py-2.5
@@ -188,12 +210,7 @@ export default function AdminSidebar({
           {!collapsed && user && (
             <div className="mb-2 flex items-center gap-3 rounded-lg bg-slate-50 px-3 py-2.5">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-semibold text-slate-700">
-                {user.name
-                  .split(" ")
-                  .map((part) => part[0])
-                  .join("")
-                  .slice(0, 2)
-                  .toUpperCase()}
+                {getUserInitials(user.name)}
               </div>
 
               <div className="min-w-0">
@@ -208,6 +225,7 @@ export default function AdminSidebar({
             </div>
           )}
 
+          {/* Logout */}
           <button
             type="button"
             onClick={() => void logout()}

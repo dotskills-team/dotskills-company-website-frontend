@@ -1,3 +1,4 @@
+
 import type {
   AuthResponse,
   LoginInput,
@@ -6,7 +7,9 @@ import type {
   RegisterInput,
 } from "../../types/auth";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ??
+  "http://localhost:4000/api/v1";
 
 interface ApiErrorResponse {
   success?: boolean;
@@ -35,13 +38,17 @@ const request = async <T>(
   return data;
 };
 
-export const register = (input: RegisterInput): Promise<AuthResponse> =>
+export const register = (
+  input: RegisterInput,
+): Promise<AuthResponse> =>
   request<AuthResponse>("/auth/register", {
     method: "POST",
     body: JSON.stringify(input),
   });
 
-export const login = (input: LoginInput): Promise<AuthResponse> =>
+export const login = (
+  input: LoginInput,
+): Promise<AuthResponse> =>
   request<AuthResponse>("/auth/login", {
     method: "POST",
     body: JSON.stringify(input),
@@ -52,30 +59,23 @@ export const refresh = (): Promise<RefreshResponse> =>
     method: "POST",
   });
 
-// export const logout = (): Promise<void> =>
-//   request<void>("/auth/logout", {
-//     method: "POST",
-//   });
-
 export const logout = async (): Promise<void> => {
-  await request<void>('/auth/logout', { method: 'POST' });
-  
-  // ✅ Local access token clear
-  if (typeof window !== 'undefined') {
-    localStorage.removeItem('accessToken');
+  await request<void>("/auth/logout", {
+    method: "POST",
+  });
+
+  if (typeof window !== "undefined") {
+    localStorage.removeItem("accessToken");
   }
 };
 
-
-
-
-
-
-
-export const getMe = (accessToken: string): Promise<MeResponse> =>
+export const getMe = (
+  accessToken: string,
+): Promise<MeResponse> =>
   request<MeResponse>("/auth/me", {
     method: "GET",
     headers: {
       Authorization: `Bearer ${accessToken}`,
     },
   });
+

@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter } from "next/navigation.js";
+import { useRouter } from "next/navigation";
 
-import { useAuth } from "@/providers/auth-provider.js";
+import { useAuth } from "@/providers/auth-provider";
 
 interface AdminGuardProps {
   children: React.ReactNode;

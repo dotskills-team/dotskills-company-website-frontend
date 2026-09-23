@@ -1,8 +1,8 @@
 "use client";
 
-import { useAdminServices, useDeleteService } from "@/lib/queries/services.js";
-import { useAuth } from "@/providers/auth-provider.js";
-import Link from "next/link.js";
+import { useAdminServices, useDeleteService } from "@/lib/queries/services";
+import { useAuth } from "@/providers/auth-provider";
+import Link from "next/link";
 
 // import {
 //   useAdminServices,

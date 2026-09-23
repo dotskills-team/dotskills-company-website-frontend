@@ -8,7 +8,7 @@ import { BlogPreviewModal } from './BlogPreviewModal';
 import { Spinner } from '@/components/ui/spinner';
 import { useDebounce } from '@/hooks/useDebounce';
 import type { BlogPost } from '@/types/blog';
-import { useBlogPosts } from '@/lib/queries/blog.queries.js';
+import { useBlogPosts } from '@/lib/queries/blog.queries';
 
 const PAGE_SIZE = 10;
 

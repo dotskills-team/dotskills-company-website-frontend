@@ -60,12 +60,13 @@
 
 
 
+
 "use client";
 
 import { useMemo } from "react";
 
 interface TableOfContentsProps {
-  content?: string;   // ← String accept করুন
+  content?: string;
 }
 
 interface Heading {
@@ -74,41 +75,66 @@ interface Heading {
   level: number;
 }
 
-export default function TableOfContents({ content }: TableOfContentsProps) {
+export default function TableOfContents({
+  content,
+}: TableOfContentsProps) {
   const headings = useMemo<Heading[]>(() => {
-    if (!content || typeof content !== "string") return [];
+    if (!content || typeof content !== "string") {
+      return [];
+    }
 
-    // Markdown headings parse: ## Heading, ### Heading
     const lines = content.split("\n");
     const result: Heading[] = [];
 
     for (const line of lines) {
       const match = line.match(/^(#{2,4})\s+(.+)$/);
-      if (match) {
-        const level = match[1].length;
-        const text = match[2].trim();
-        const id = text
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/(^-|-$)/g, "");
-        result.push({ id, text, level });
+
+      if (!match) {
+        continue;
       }
+
+      const hashes = match[1];
+      const headingText = match[2];
+
+      if (!hashes || !headingText) {
+        continue;
+      }
+
+      const level = hashes.length;
+      const text = headingText.trim();
+
+      const id = text
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
+
+      result.push({
+        id,
+        text,
+        level,
+      });
     }
 
     return result;
   }, [content]);
 
-  // Content বা headings না থাকলে render হবে না
-  if (headings.length === 0) return null;
+  if (headings.length === 0) {
+    return null;
+  }
 
   return (
     <nav className="sticky top-24 space-y-1 text-sm">
-      <p className="mb-3 font-semibold text-foreground">On this page</p>
+      <p className="mb-3 font-semibold text-foreground">
+        On this page
+      </p>
+
       <ul className="space-y-2 border-l border-border">
         {headings.map((heading) => (
           <li
             key={heading.id}
-            style={{ paddingLeft: `${(heading.level - 2) * 12}px` }}
+            style={{
+              paddingLeft: `${(heading.level - 2) * 12}px`,
+            }}
           >
             <a
               href={`#${heading.id}`}

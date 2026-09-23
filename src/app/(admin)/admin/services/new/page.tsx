@@ -1,12 +1,12 @@
 "use client";
 
-import { useCreateService } from "@/lib/queries/services.js";
-import { useAuth } from "@/providers/auth-provider.js";
-import type { CreateServiceInput } from "@/types/service.js";
-import { useRouter } from "next/navigation.js";
+import { useCreateService } from "@/lib/queries/services";
+import { useAuth } from "@/providers/auth-provider";
+import type { CreateServiceInput } from "@/types/service";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
-import ServiceForm from "../../../../../components/admin/service/service-form.js";
+import ServiceForm from "../../../../../components/admin/service/service-form";
 // import { useCreateService } from "../../../../lib/queries/services.js";
 // import { useAuth } from "../../../../providers/auth-provider.js";
 

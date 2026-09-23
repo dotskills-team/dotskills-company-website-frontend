@@ -5,7 +5,7 @@ import React, { useEffect, useState } from "react";
 import type {
   CreateServiceInput,
   Service,
-} from "../../../types/service.js";
+} from "../../../types/service";
 
 interface ServiceFormProps {
   initialData?: Service;

@@ -13,12 +13,12 @@ import {
   getServiceById,
   getServices,
   updateService,
-} from "@/lib/api/services.js";
+} from "@/lib/api/services";
 
 import type {
   CreateServiceInput,
   UpdateServiceInput,
-} from "@/types/service.js";
+} from "@/types/service";
 
 export const serviceQueryKeys = {
   all: ["services"] as const,

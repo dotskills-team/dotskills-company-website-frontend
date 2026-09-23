@@ -16,6 +16,7 @@ export interface BlogAuthor {
 export interface BlogPost {
   id: string;
   slug: string;
+  
   title: string;
   excerpt: string;
   category: string;
@@ -26,6 +27,8 @@ export interface BlogPost {
   readTime: number; // minutes
   featured?: boolean;
   content: ContentBlock[];
+    createdAt?: string;
+  updatedAt?: string;
 }
 
 
@@ -47,8 +50,8 @@ export interface BlogPost {
   coverImage: string;
   author: Author;
   publishedAt: string;
-  createdAt: string;
-  updatedAt: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface BlogPostListResponse {

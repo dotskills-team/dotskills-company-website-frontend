@@ -1,5 +1,6 @@
+
 import { cn } from "@/lib/utils";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 type ContainerSize =
   | "xs"
@@ -49,3 +50,4 @@ export function Container({
     </div>
   );
 }
+

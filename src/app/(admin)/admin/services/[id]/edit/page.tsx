@@ -1,20 +1,16 @@
+
 "use client";
 
 import { use } from "react";
-import { useRouter } from "next/navigation.js";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { useAuth } from "@/providers/auth-provider.js";
-import { useAdminServices, useUpdateService } from "@/lib/queries/services.js";
-import type { CreateServiceInput } from "@/types/service.js";
 
-// import ServiceForm from "../../../../../components/admin/services/service-form.js";
-// import {
-//   useAdminService,
-//   useUpdateService,
-// } from "../../../../../lib/queries/services.js";
-// import { useAuth } from "../../../../../providers/auth-provider.js";
-
-// import type { CreateServiceInput } from "../../../../../types/service.js";
+import ServiceForm from "@/components/admin/service/service-form";
+import {
+  useAdminServices,
+  useUpdateService,
+} from "@/lib/queries/services";
+import type { CreateServiceInput } from "@/types/service";
 
 interface EditServicePageProps {
   params: Promise<{
@@ -29,25 +25,18 @@ export default function EditServicePage({
 
   const router = useRouter();
 
-  const { accessToken } = useAuth();
-
   const {
     data,
     isLoading,
     isError,
     error,
-  } = useAdminServices(
-    id,
-    accessToken ?? undefined,
-  );
+  } = useAdminServices(id);
 
-  const updateMutation = useUpdateService(
-    accessToken ?? undefined,
-  );
+  const updateMutation = useUpdateService();
 
   const handleSubmit = async (
     formData: CreateServiceInput,
-  ) => {
+  ): Promise<void> => {
     try {
       await updateMutation.mutateAsync({
         id,
@@ -57,7 +46,7 @@ export default function EditServicePage({
       toast.success("Service updated successfully");
 
       router.push("/admin/services");
-    } catch (error) {
+    } catch (error: unknown) {
       toast.error(
         error instanceof Error
           ? error.message
@@ -90,7 +79,9 @@ export default function EditServicePage({
     );
   }
 
-  const service = data?.data.service;
+  const service = data?.data.services?.find(
+    (item) => item._id === id,
+  );
 
   if (!service) {
     return (
@@ -122,3 +113,4 @@ export default function EditServicePage({
     </div>
   );
 }
+
