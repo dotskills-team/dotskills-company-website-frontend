@@ -1,39 +1,7 @@
 import type { BlogPost } from "@/types/blog";
 
 export const blogPosts: BlogPost[] = [
-  {
-    id: "1",
-    slug: "erp-systems-that-scale-with-you",
-    title: "ERP systems that actually scale with a growing business",
-    excerpt:
-      "Most ERP rollouts break the moment a company doubles in size. Here's the architecture pattern we use to make sure ours don't.",
-    category: "ERP",
-    tags: ["ERP", "Architecture", "Scaling"],
-    coverImage: "/services/erp.jpeg",
-    author: {
-      name: "Farhan Kabir",
-      role: "Head of Engineering",
-      initials: "FK",
-      bio: "Farhan leads the platform team at dotSkills and has shipped ERP systems for manufacturing and logistics clients for over eight years.",
-    },
-    publishedAt: "2026-08-18",
-    readTime: 7,
-    featured: true,
-    content: [
-      { type: "paragraph", text: "Every ERP demo looks the same: a clean dashboard, a handful of modules, a client nodding along. The trouble starts eighteen months later, when the company has tripled its headcount and the system that once felt spacious now creaks under every report." },
-      { type: "paragraph", text: "We've rebuilt enough ERP platforms from scratch to notice the pattern. It's rarely a database problem. It's almost always a modelling problem — the system was built around today's org chart instead of the shape a growing business eventually takes." },
-      { type: "heading", text: "Design for the org chart you'll have, not the one you have", level: 2 },
-      { type: "paragraph", text: "A ten-person company and a two-hundred-person company don't just have more of the same roles — they have entirely different approval chains, warehouses, and currencies. If your data model hardcodes a single warehouse or a single approver, you've already written the rewrite ticket." },
-      { type: "quote", text: "The cost of flexibility is a bit of upfront complexity. The cost of skipping it is a full rebuild in year two.", cite: "Farhan Kabir" },
-      { type: "heading", text: "Separate the workflow engine from the modules", level: 2 },
-      { type: "paragraph", text: "Inventory, payroll, and procurement all need approvals, notifications, and audit trails. Instead of building that logic three times, we isolate it into a single workflow engine that every module subscribes to." },
-      { type: "code", language: "ts", code: "type WorkflowStep = {\n  id: string;\n  approverRole: string;\n  onApprove: (ctx: WorkflowContext) => Promise<void>;\n};\n\nexport function registerWorkflow(module: string, steps: WorkflowStep[]) {\n  workflowRegistry.set(module, steps);\n}" },
-      { type: "paragraph", text: "This one decision is what let us add a whole new procurement module for a client last quarter without touching a single line of the existing payroll code." },
-      { type: "heading", text: "Ship the boring parts first", level: 2 },
-      { type: "list", items: ["Multi-currency and multi-warehouse from day one", "Role-based access baked into the schema, not the UI", "An audit log table before a single feature table", "Background jobs for anything that touches more than one module"] },
-      { type: "paragraph", text: "None of this is exciting to demo. All of it is the difference between an ERP system your client outgrows and one that grows with them." },
-    ],
-  },
+ 
   {
     id: "2",
     slug: "designing-saas-onboarding-that-converts",
@@ -42,7 +10,14 @@ export const blogPosts: BlogPost[] = [
       "A five-step wizard isn't onboarding, it's homework. Here's how we redesigned a client's signup flow and lifted activation by 38%.",
     category: "UI / UX Design",
     tags: ["SaaS", "UX", "Product"],
-    coverImage: "/services/ui.jpeg",
+    coverImage: {
+  url: "/services/ui.jpeg",
+  publicId: "",
+  width: 1200,
+  height: 675,
+  format: "jpeg",
+  bytes: 0,
+},
     author: {
       name: "Nusrat Jahan",
       role: "Product Designer",
@@ -71,7 +46,14 @@ export const blogPosts: BlogPost[] = [
       "Adding an AI feature is easy. Making it reliable, explainable, and cheap enough to run at scale is the actual engineering problem.",
     category: "Artificial Intelligence",
     tags: ["AI", "Engineering", "LLM"],
-    coverImage: "/image/banner.jpg",
+   coverImage: {
+  url: "/services/ui.jpeg",
+  publicId: "",
+  width: 1200,
+  height: 675,
+  format: "jpeg",
+  bytes: 0,
+},
     author: {
       name: "Rafi Ahmed",
       role: "AI Engineer",
@@ -102,7 +84,14 @@ export const blogPosts: BlogPost[] = [
       "A step-by-step look at how we migrated a manufacturing client's on-premise ERP to the cloud while the factory floor kept running.",
     category: "Cloud",
     tags: ["Cloud", "Migration", "ERP"],
-    coverImage: "/services/clude.jpeg",
+  coverImage: {
+  url: "/services/ui.jpeg",
+  publicId: "",
+  width: 1200,
+  height: 675,
+  format: "jpeg",
+  bytes: 0,
+},
     author: {
       name: "Farhan Kabir",
       role: "Head of Engineering",
@@ -130,8 +119,14 @@ export const blogPosts: BlogPost[] = [
       "Tenant isolation, least-privilege access, and audit logging — the security checklist we run on every SaaS build, explained plainly.",
     category: "Cybersecurity",
     tags: ["Security", "SaaS", "Best Practices"],
-    coverImage: "/services/web2.jpeg",
-    author: {
+coverImage: {
+  url: "/services/ui.jpeg",
+  publicId: "",
+  width: 1200,
+  height: 675,
+  format: "jpeg",
+  bytes: 0,
+},    author: {
       name: "Tanvir Islam",
       role: "Security Lead",
       initials: "TI",
@@ -159,8 +154,14 @@ export const blogPosts: BlogPost[] = [
       "From a three-person team building websites to a full-stack software partner for businesses across Bangladesh and beyond.",
     category: "Company News",
     tags: ["Company", "Milestone"],
-    coverImage: "/services/app.jpeg",
-    author: {
+coverImage: {
+  url: "/services/ui.jpeg",
+  publicId: "",
+  width: 1200,
+  height: 675,
+  format: "jpeg",
+  bytes: 0,
+},    author: {
       name: "dotSkills Team",
       role: "Editorial",
       initials: "DS",
@@ -185,8 +186,14 @@ export const blogPosts: BlogPost[] = [
       "The framework we walk early-stage founders through before writing a single line of code — no trend-chasing required.",
     category: "Web Development",
     tags: ["Startups", "Tech Stack", "Strategy"],
-    coverImage: "/services/web.jpeg",
-    author: {
+coverImage: {
+  url: "/services/ui.jpeg",
+  publicId: "",
+  width: 1200,
+  height: 675,
+  format: "jpeg",
+  bytes: 0,
+},    author: {
       name: "Nusrat Jahan",
       role: "Product Designer",
       initials: "NJ",

@@ -10,62 +10,106 @@ import ShareSidebar from "@/components/sections/blog-details/ShareSidebar";
 import AuthorCard from "@/components/sections/blog-details/AuthorCard";
 import RelatedPosts from "@/components/sections/blog-details/RelatedPosts";
 import BlogNewsletterCTA from "@/components/sections/blog/BlogNewsletterCTA";
-import { getAllPosts, getPostBySlug, getRelatedPosts } from "@/lib/blog";
-import type { BlogPost } from "@/types/blog.js";
+
+import {
+  getAllPosts,
+  getPostBySlug,
+  getRelatedPosts,
+} from "@/lib/blog";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-// ✅ generateStaticParams — await ছাড়া সরাসরি async function এ
 export async function generateStaticParams() {
   try {
     const posts = await getAllPosts();
-    if (!Array.isArray(posts)) return [];
-    return posts.map((post) => ({ slug: post.slug }));
+
+    if (!Array.isArray(posts)) {
+      return [];
+    }
+
+    return posts.map((post) => ({
+      slug: post.slug,
+    }));
   } catch (err) {
     console.error("generateStaticParams error:", err);
     return [];
   }
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);   // ✅ await যোগ করা হয়েছে
-  if (!post) return {};
+  const post = await getPostBySlug(slug);
+
+  if (!post) {
+    return {};
+  }
 
   return {
     title: post.title,
     description: post.excerpt,
+
     openGraph: {
       title: post.title,
       description: post.excerpt,
-      images: [post.coverImage],
+
+      // IMPORTANT:
+      // coverImage is an object, so use .url
+      images: [
+        {
+          url: post.coverImage.url,
+          width: post.coverImage.width,
+          height: post.coverImage.height,
+          alt: post.title,
+        },
+      ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [post.coverImage.url],
     },
   };
 }
 
-export default async function BlogDetailsPage({ params }: PageProps) {
+export default async function BlogDetailsPage({
+  params,
+}: PageProps) {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);   // ✅ await যোগ
-  if (!post) notFound();
 
-  const related = await getRelatedPosts(post);   // ✅ await যোগ
-  // ✅ Content fallback — নেই হলে excerpt
- // ✅ এই ৩টা লাইন যোগ করুন:
-const content =
-  Array.isArray((post as any).content) && (post as any).content.length > 0
-    ? (post as any).content
-    : [{ type: "paragraph" as const, text: post.excerpt }];
+  const post = await getPostBySlug(slug);
+
+  if (!post) {
+    notFound();
+  }
+
+  const related = await getRelatedPosts(post);
+
+  const content =
+    Array.isArray(post.content) && post.content.length > 0
+      ? post.content
+      : [
+          {
+            type: "paragraph" as const,
+            text: post.excerpt,
+          },
+        ];
+
   return (
     <>
       <ReadingProgressBar />
+
       <ArticleHero post={post} />
 
       <Container className="py-14 lg:py-20">
         <div className="grid gap-10 lg:grid-cols-[1fr_3fr_1fr] lg:gap-10">
           <aside className="hidden lg:block">
-            <TableOfContents content={content} />    {/* ← content use */}
+            <TableOfContents content={content} />
           </aside>
 
           <article className="min-w-0">

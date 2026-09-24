@@ -3,8 +3,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import type { BlogPost } from "@/types/blog";
-import { formatDate } from "@/lib/blog";
+// import { formatDate } from "@/lib/blog";
 import { Badge } from "@/components/ui/badge";
+import { formatDate } from "@/lib/blog";
 
 export default function FeaturedPostCard({ post }: { post: BlogPost }) {
   return (
@@ -25,6 +26,7 @@ export default function FeaturedPostCard({ post }: { post: BlogPost }) {
           <p className="max-w-md text-[15px] leading-relaxed text-primary-foreground/60">
             {post.excerpt}
           </p>
+         
 
           <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-primary-foreground/50">
             <span className="font-medium text-primary-foreground/85">
@@ -45,14 +47,14 @@ export default function FeaturedPostCard({ post }: { post: BlogPost }) {
         </div>
 
         <div className="relative order-1 aspect-4/3 overflow-hidden md:order-2 md:aspect-auto">
-          {/* <Image
-            src={post.coverImage}
+          <Image
+            src={post.coverImage.url}
             alt={post.title}
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             priority
-          /> */}
+          />
           <div className="absolute inset-0 bg-linear-to-t from-primary/70 via-transparent to-transparent md:bg-linear-to-l" />
         </div>
       </div>

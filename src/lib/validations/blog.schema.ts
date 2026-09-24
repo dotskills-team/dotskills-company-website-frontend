@@ -1,30 +1,29 @@
-
 import { z } from "zod";
 
 export const blogPostFormSchema = z.object({
   slug: z
     .string()
     .min(3, "Slug must be at least 3 characters")
-    .max(200)
+    .max(200, "Slug must be at most 200 characters")
     .regex(
       /^[a-z0-9-]+$/,
-      "Only lowercase letters, numbers, and hyphens",
+      "Only lowercase letters, numbers, and hyphens are allowed",
     ),
 
   title: z
     .string()
     .min(5, "Title must be at least 5 characters")
-    .max(200),
+    .max(200, "Title must be at most 200 characters"),
 
   excerpt: z
     .string()
     .min(10, "Excerpt must be at least 10 characters")
-    .max(300),
+    .max(300, "Excerpt must be at most 300 characters"),
 
   category: z
     .string()
     .min(2, "Category is required")
-    .max(50),
+    .max(50, "Category must be at most 50 characters"),
 
   tags: z.string().transform((value) =>
     value
@@ -33,9 +32,11 @@ export const blogPostFormSchema = z.object({
       .filter(Boolean),
   ),
 
-  coverImage: z
-    .string()
-    .min(1, "Cover image is required"),
+  /**
+   * This is kept in the form only for validation/state sync.
+   * Actual Cloudinary metadata is stored separately as BlogImage.
+   */
+  coverImage: z.string().min(1, "Cover image is required"),
 
   authorName: z
     .string()
@@ -52,34 +53,25 @@ export const blogPostFormSchema = z.object({
   authorBio: z
     .string()
     .min(10, "Bio must be at least 10 characters")
-    .max(500),
+    .max(500, "Bio must be at most 500 characters"),
 
-  publishedAt: z
-    .string()
-    .min(1, "Published date is required"),
+  publishedAt: z.string().min(1, "Published date is required"),
 });
 
-/**
- * Raw values coming from the form.
- * tags = string
- */
-export type BlogPostFormInput = z.input<
-  typeof blogPostFormSchema
->;
+export type BlogPostFormInput = z.input<typeof blogPostFormSchema>;
 
-/**
- * Parsed values after Zod transformation.
- * tags = string[]
- */
-export type BlogPostFormData = z.output<
-  typeof blogPostFormSchema
->;
+export type BlogPostFormData = z.output<typeof blogPostFormSchema>;
 
-/**
- * Transform validated form data → API payload
- */
 export function toApiPayload(
   form: BlogPostFormData,
+  coverImage: {
+    url: string;
+    publicId: string;
+    width: number;
+    height: number;
+    format: string;
+    bytes: number;
+  },
 ) {
   return {
     slug: form.slug,
@@ -88,7 +80,7 @@ export function toApiPayload(
     category: form.category,
     tags: form.tags,
 
-    coverImage: form.coverImage,
+    coverImage,
 
     author: {
       name: form.authorName,
@@ -97,22 +89,19 @@ export function toApiPayload(
       bio: form.authorBio,
     },
 
-    publishedAt: new Date(
-      form.publishedAt,
-    ).toISOString(),
+    publishedAt: new Date(form.publishedAt).toISOString(),
   };
 }
 
-/**
- * Transform API post → form input
- */
 export function toFormData(post: {
   slug: string;
   title: string;
   excerpt: string;
   category: string;
   tags: string[];
-  coverImage: string;
+  coverImage: {
+    url: string;
+  };
   author: {
     name: string;
     role: string;
@@ -126,18 +115,15 @@ export function toFormData(post: {
     title: post.title,
     excerpt: post.excerpt,
     category: post.category,
-
     tags: post.tags.join(", "),
 
-    coverImage: post.coverImage,
+    coverImage: post.coverImage.url,
 
     authorName: post.author.name,
     authorRole: post.author.role,
     authorInitials: post.author.initials,
     authorBio: post.author.bio,
 
-    publishedAt:
-      post.publishedAt.split("T")[0] ?? "",
+    publishedAt: post.publishedAt.split("T")[0] ?? "",
   };
 }
-

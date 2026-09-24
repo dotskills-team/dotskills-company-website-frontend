@@ -1,9 +1,17 @@
+
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 
 import { AuthProvider } from "@/providers/auth-provider";
 import { QueryProvider } from "@/providers/query-provider";
 
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "DotSkills",
@@ -17,7 +25,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
+      <body className={inter.className}>
         <QueryProvider>
           <AuthProvider>{children}</AuthProvider>
         </QueryProvider>
@@ -25,3 +33,4 @@ export default function RootLayout({
     </html>
   );
 }
+

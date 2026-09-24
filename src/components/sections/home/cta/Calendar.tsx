@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useMemo, useState } from "react";
@@ -48,8 +49,6 @@ export default function Calendar() {
     <div className="flex h-full flex-col p-2 sm:p-3 lg:p-6">
       {/* Heading */}
 
-      
-
       {/* Month Navigation */}
 
       <div className="mb-4 flex items-center justify-between lg:mb-4">
@@ -59,7 +58,7 @@ export default function Calendar() {
           className={`rounded-lg p-1.5 transition-all sm:p-2 ${
             isCurrentMonth
               ? "cursor-not-allowed opacity-40"
-              : "hover:bg-cyan-50 hover:text-indigo-950"
+              : "hover:bg-secondary/10 hover:text-indigo-950"
           }`}
         >
           <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -74,7 +73,7 @@ export default function Calendar() {
 
         <button
           onClick={nextMonth}
-          className="rounded-lg p-1.5 transition-all hover:bg-cyan-50 hover:text-indigo-950 sm:p-2"
+          className="rounded-lg p-1.5 transition-all hover:bg-secondary/10 hover:text-indigo-950 sm:p-2"
         >
           <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
         </button>
@@ -133,9 +132,9 @@ export default function Calendar() {
                   isPast
                     ? "cursor-not-allowed bg-slate-100 text-slate-300 opacity-60"
                     : active
-                    ? "bg-indigo-950 text-white shadow-lg shadow-indigo-950/20 ring-2 ring-cyan-300/30"
+                    ? "bg-secondary text-white shadow-lg shadow-indigo-950/20 ring-2 ring-secondary/30"
                     : currentMonth
-                    ? "bg-cyan-50 text-indigo-950 hover:bg-cyan-100"
+                    ? "bg-secondary/10 text-indigo-950 hover:bg-secondary/20"
                     : "text-slate-300 hover:bg-slate-100"
                 }
               `}
@@ -147,19 +146,19 @@ export default function Calendar() {
       </div>
 
       {/* Time Zone */}
-       <div className=" pt-2 lg:pt-3">
+
+      <div className="pt-2 lg:pt-3">
         <h4 className="mb-2 text-sm font-semibold text-indigo-950 lg:my-3">
           Time zone
         </h4>
 
-        <button className="flex w-full items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs transition-all duration-300 hover:border-cyan-400 hover:bg-cyan-50 sm:text-sm lg:px-4 lg:py-3 lg:text-base">
+        <button className="flex w-full items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs transition-all duration-300 hover:border-secondary hover:bg-secondary/10 sm:text-sm lg:px-4 lg:py-3 lg:text-base">
           <Globe className="h-3 w-3 lg:h-4 lg:w-4" />
 
           <span>Asia/Dhaka (GMT +06:00)</span>
         </button>
       </div>
-
-     
     </div>
   );
 }
+

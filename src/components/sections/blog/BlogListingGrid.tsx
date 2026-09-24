@@ -18,20 +18,27 @@ export default function BlogListingGrid({
 }: BlogListingGridProps) {
   const [active, setActive] = useState("All");
 
-  // ✅ Categories compute — prop না থাকলে posts থেকে derive
   const derivedCategories = useMemo(() => {
-    if (categories && categories.length > 0) return categories;
-    const unique = Array.from(new Set(posts.map((p) => p.category)));
+    if (categories && categories.length > 0) {
+      return categories;
+    }
+
+    const unique = Array.from(
+      new Set(posts.map((post) => post.category)),
+    );
+
     return ["All", ...unique];
   }, [categories, posts]);
 
-  const filtered = useMemo(
-    () =>
-      active === "All"
-        ? posts
-        : posts.filter((post) => post.category === active),
-    [posts, active],
-  );
+  const filtered = useMemo(() => {
+    if (active === "All") {
+      return posts;
+    }
+
+    return posts.filter(
+      (post) => post.category === active,
+    );
+  }, [posts, active]);
 
   return (
     <div>
@@ -57,9 +64,18 @@ export default function BlogListingGrid({
             <motion.div
               key={post.id}
               layout
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.97 }}
+              initial={{
+                opacity: 0,
+                scale: 0.97,
+              }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+              }}
+              exit={{
+                opacity: 0,
+                scale: 0.97,
+              }}
               transition={{
                 duration: 0.25,
                 ease: "easeOut",
@@ -68,12 +84,20 @@ export default function BlogListingGrid({
               <BlogCard
                 blog={{
                   id: Number(post.id) || 0,
+
                   title: post.title,
+
                   description: post.excerpt,
-                  image: post.coverImage,
+
+                  // Cloudinary image URL
+                  image: post.coverImage.url,
+
                   href: `/blog/${post.slug}`,
+
                   category: post.category,
+
                   author: post.author.name,
+
                   publishedAt: new Date(
                     post.publishedAt,
                   ).toLocaleDateString("en-US", {
@@ -81,8 +105,10 @@ export default function BlogListingGrid({
                     day: "numeric",
                     year: "numeric",
                   }),
-                  readingTime: `${(post as BlogPost & { readTime?: number }).readTime ?? 5} min read`,
-                  featured: (post as BlogPost & { featured?: boolean }).featured ?? false,
+
+                  readingTime: `${post.readTime ?? 5} min read`,
+
+                  featured: post.featured ?? false,
                 }}
               />
             </motion.div>

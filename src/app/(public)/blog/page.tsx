@@ -34,7 +34,7 @@ export default async function BlogPage() {
           </div>
         )}
 
-        <BlogListingGrid posts={rest} categories={categories} />   {/* ← pass করুন */}
+        <BlogListingGrid posts={rest} categories={categories} />  
       </Container>
 
       <BlogNewsletterCTA />

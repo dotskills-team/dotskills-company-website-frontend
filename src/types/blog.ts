@@ -1,10 +1,43 @@
 export type ContentBlock =
-  | { type: "paragraph"; text: string }
-  | { type: "heading"; text: string; level: 2 | 3 }
-  | { type: "quote"; text: string; cite?: string }
-  | { type: "code"; code: string; language?: string }
-  | { type: "list"; items: string[]; ordered?: boolean }
-  | { type: "image"; src: string; alt: string; caption?: string };
+  | {
+      type: "paragraph";
+      text: string;
+    }
+  | {
+      type: "heading";
+      text: string;
+      level: 2 | 3;
+    }
+  | {
+      type: "quote";
+      text: string;
+      cite?: string;
+    }
+  | {
+      type: "code";
+      code: string;
+      language?: string;
+    }
+  | {
+      type: "list";
+      items: string[];
+      ordered?: boolean;
+    }
+  | {
+      type: "image";
+      src: string;
+      alt: string;
+      caption?: string;
+    };
+
+export interface BlogImage {
+  url: string;
+  publicId: string;
+  width: number;
+  height: number;
+  format: string;
+  bytes: number;
+}
 
 export interface BlogAuthor {
   name: string;
@@ -16,40 +49,16 @@ export interface BlogAuthor {
 export interface BlogPost {
   id: string;
   slug: string;
-  
   title: string;
   excerpt: string;
   category: string;
   tags: string[];
-  coverImage: string;
+  coverImage: BlogImage;
   author: BlogAuthor;
-  publishedAt: string; // ISO date, e.g. "2026-08-18"
-  readTime: number; // minutes
-  featured?: boolean;
-  content: ContentBlock[];
-    createdAt?: string;
-  updatedAt?: string;
-}
-
-
-
-export interface Author {
-  name: string;
-  role: string;
-  initials: string;
-  bio: string;
-}
-
-export interface BlogPost {
-  id: string;
-  slug: string;
-  title: string;
-  excerpt: string;
-  category: string;
-  tags: string[];
-  coverImage: string;
-  author: Author;
   publishedAt: string;
+  readTime?: number;
+  featured?: boolean;
+  content?: ContentBlock[];
   createdAt?: string;
   updatedAt?: string;
 }
@@ -89,8 +98,8 @@ export interface CreateBlogPostInput {
   excerpt: string;
   category: string;
   tags: string[];
-  coverImage: string;
-  author: Author;
+  coverImage: BlogImage;
+  author: BlogAuthor;
   publishedAt: string;
 }
 
