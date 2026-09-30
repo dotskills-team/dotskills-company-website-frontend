@@ -2,271 +2,152 @@
 
 import { motion } from "framer-motion";
 import {
-  ArrowDownRight,
-  ArrowUpRight,
   CalendarDays,
   Check,
   Clock3,
-  Sparkles,
+  Globe2,
+  ShieldCheck,
+  Video,
 } from "lucide-react";
 
 import { Container } from "@/components/shared/container";
-import BookingSidebar from "./BookingSidebar";
-import Calendar from "./Calendar";
-import TimeSlots from "./TimeSlots";
+import { AiBackground, Eyebrow, useRise } from "@/components/shared/ai-ui";
+import CalendlyBooking from "./../CalendlyBooking";
 
 export default function CallToAction() {
+  const rise = useRise();
+
   return (
-    <section className="relative overflow-hidden border-t border-border bg-background py-24 sm:py-28 lg:py-36">
-      {/* =========================================================
-          BACKGROUND
-      ========================================================= */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        {/* Editorial grid */}
-        <div
-          className="
-            absolute inset-0 opacity-[0.025]
-            [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)]
-            [background-size:72px_72px]
-          "
-        />
-
-        {/* Accent glow */}
-        <div className="absolute left-1/2 top-0 size-[520px] -translate-x-1/2 rounded-full bg-secondary/5 blur-[150px]" />
-
-        <div className="absolute -bottom-40 -left-40 size-[420px] rounded-full bg-secondary/5 blur-[150px]" />
-
-        <div className="absolute right-[-180px] top-1/3 size-[460px] rounded-full bg-secondary/5 blur-[160px]" />
-      </div>
+    <section
+  id="contact"
+  className="relative isolate overflow-hidden border-t border-border bg-background py-16 sm:py-20 lg:py-24"
+>
+      <AiBackground />
 
       <Container>
         <div className="px-4 sm:px-6 lg:px-0">
-          {/* =====================================================
-              HEADER
-          ===================================================== */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end"
-          >
-            {/* Main heading */}
-            <div className="max-w-4xl">
-              <div className="mb-7 flex items-center gap-4">
-                <span className="h-px w-10 bg-secondary sm:w-14" />
+          {/* ───────── HEADER ───────── */}
+          <motion.div {...rise()} className="max-w-4xl">
+            <Eyebrow>Start a Conversation</Eyebrow>
 
-                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-secondary sm:text-xs">
-                  Start a Conversation
+            <h2 className="mt-5 text-[2.7rem] font-black leading-[0.94] tracking-[-0.055em] text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
+              Let&apos;s talk about
+              <span className="ai-text-gradient block">what comes next.</span>
+            </h2>
+
+            <p className="mt-6 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base lg:text-lg lg:leading-8">
+              Tell us what you&apos;re building, what&apos;s challenging you, or
+              where you want to go next. Book a focused conversation and
+              let&apos;s explore the right path forward.
+            </p>
+          </motion.div>
+
+          {/* ───────── BOOKING GRID ───────── */}
+          {/* <div className="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-8 xl:grid-cols-[400px_minmax(0,1fr)]"> */}
+            {/* LEFT: content */}
+            {/* <motion.aside
+              {...rise(0.05, 24)}
+              className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start"
+            >
+            
+              <div className="overflow-hidden rounded-2xl border border-border bg-background/70 backdrop-blur">
+                <div className="flex items-center gap-3 border-b border-border p-5">
+                  <div className="flex size-11 items-center justify-center rounded-xl border border-border bg-background shadow-sm">
+                    <CalendarDays className="size-5 text-secondary" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">
+                      Discovery Call
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      Free · No commitment
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1">
+                  <BookingMeta
+                    icon={<Clock3 className="size-4" />}
+                    label="Duration"
+                    value="30 minutes"
+                  />
+                  <BookingMeta
+                    icon={<Video className="size-4" />}
+                    label="Format"
+                    value="Video call"
+                  />
+                  <BookingMeta
+                    icon={<Globe2 className="size-4" />}
+                    label="Timezone"
+                    value="Auto-detected"
+                  />
+                </div>
+              </div>
+
+             
+              <div className="rounded-2xl border border-border bg-background/70 p-5 backdrop-blur sm:p-6">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                  What we&apos;ll cover
+                </p>
+
+                <div className="mt-5 space-y-4">
+                  <BookingCheck>
+                    Understand your goals, challenges and current setup.
+                  </BookingCheck>
+                  <BookingCheck>
+                    Share honest ideas and possible approaches.
+                  </BookingCheck>
+                  <BookingCheck>
+                    Outline clear next steps, timeline and budget range.
+                  </BookingCheck>
+                </div>
+              </div>
+
+           
+              <div className="flex items-start gap-3 rounded-2xl border border-dashed border-border p-4">
+                <ShieldCheck className="mt-0.5 size-5 shrink-0 text-secondary" />
+                <p className="text-xs leading-5 text-muted-foreground">
+                  Your details are used only to prepare for our conversation.
+                  We reply within one business day.
                 </p>
               </div>
+            </motion.aside> */}
 
-              <h2
-                className="
-                  text-4xl
-                  font-black
-                  leading-[0.94]
-                  tracking-[-0.05em]
-                  text-foreground
+            {/* RIGHT: calendar */}
+        
+              {/* Gradient border */}
+              {/* <div className="pointer-events-none absolute -inset-px rounded-[1.6rem] bg-gradient-to-br from-[color:var(--ai-blue)]/50 via-border to-secondary/40 opacity-70 blur-[1px]" />
+              <div className="relative rounded-[1.5rem] bg-background p-1.5 shadow-xl sm:p-2"> */}
+                <CalendlyBooking />
+        
+          {/* </div> */}
 
-                  sm:text-5xl
-                  md:text-6xl
-                  lg:text-7xl
-                  xl:text-[82px]
-                "
-              >
-                Let&apos;s talk about
-                <span className="block text-muted-foreground">
-                  what comes next.
-                </span>
-              </h2>
-
-              <p className="mt-7 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base lg:text-lg">
-                Tell us what you&apos;re building, what&apos;s challenging you,
-                or where you want to go next. We&apos;ll use the call to
-                understand your goals and explore the right way forward.
-              </p>
-            </div>
-
-            {/* Side message */}
-            <div className="hidden max-w-[230px] lg:block">
-              <div className="flex size-12 items-center justify-center rounded-full border border-border bg-background">
-                <CalendarDays className="size-5 text-secondary" />
-              </div>
-
-              <p className="mt-5 text-sm font-semibold leading-6 text-foreground">
-                Choose a time that works for you.
-              </p>
-
-              <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                No pressure. Just a focused conversation about your project.
-              </p>
-
-              <ArrowDownRight className="mt-6 size-5 text-secondary" />
-            </div>
-          </motion.div>
-
-          {/* =====================================================
-              BOOKING EXPERIENCE
-          ===================================================== */}
+          {/* ───────── FOOTER NOTE ───────── */}
           <motion.div
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-16 sm:mt-20"
+            {...rise(0.15, 20)}
+            className="mt-8 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between"
           >
-            {/* Top information bar */}
-            <div className="grid border-x border-t border-border bg-muted/20 sm:grid-cols-3">
-              <BookingInfo
-                icon={<Clock3 className="size-4" />}
-                label="Duration"
-                value="30 minutes"
-              />
-
-              <BookingInfo
-                icon={<CalendarDays className="size-4" />}
-                label="Format"
-                value="Online meeting"
-              />
-
-              <BookingInfo
-                icon={<Sparkles className="size-4" />}
-                label="Conversation"
-                value="Project discovery"
-              />
-            </div>
-
-            {/* Main booking panel */}
-            <div
-              className="
-                overflow-hidden
-                border
-                border-border
-                bg-background
-                shadow-[0_30px_100px_rgba(0,0,0,0.06)]
-              "
-            >
-              <div className="grid lg:grid-cols-[280px_1fr_320px]">
-                {/* =================================================
-                    LEFT — SERVICE
-                ================================================= */}
-                <div className="border-b border-border bg-muted/30 p-6 sm:p-8 lg:border-b-0 lg:border-r lg:p-9">
-                  <div className="flex size-12 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground shadow-lg shadow-secondary/20">
-                    <CalendarDays className="size-5" />
-                  </div>
-
-                  <p className="mt-8 text-[10px] font-bold uppercase tracking-[0.25em] text-secondary">
-                    Discovery Call
-                  </p>
-
-                  <h3 className="mt-3 text-2xl font-bold tracking-[-0.035em] text-foreground">
-                    Let&apos;s understand your project.
-                  </h3>
-
-                  <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                    A focused conversation to understand your goals, scope,
-                    challenges, and potential next steps.
-                  </p>
-
-                  <div className="mt-8 space-y-3 border-t border-border pt-6">
-                    <BookingCheck>
-                      Understand your requirements
-                    </BookingCheck>
-
-                    <BookingCheck>
-                      Discuss technical possibilities
-                    </BookingCheck>
-
-                    <BookingCheck>
-                      Explore the right approach
-                    </BookingCheck>
-                  </div>
-
-                  <div className="mt-10 hidden lg:block">
-                    <div className="flex items-center justify-between border-t border-border pt-5">
-                      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
-                        Session
-                      </span>
-
-                      <span className="text-sm font-semibold text-foreground">
-                        01 / 01
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* =================================================
-                    CENTER — CALENDAR
-                ================================================= */}
-                <div className="min-w-0 border-b border-border p-5 sm:p-7 lg:border-b-0 lg:border-r lg:p-8">
-                  <div className="mb-7 flex items-end justify-between gap-4">
-                    <div>
-                      <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-secondary">
-                        Step 01
-                      </p>
-
-                      <h3 className="mt-2 text-xl font-bold tracking-[-0.03em] text-foreground sm:text-2xl">
-                        Choose a date
-                      </h3>
-                    </div>
-
-                    <ArrowUpRight className="size-5 text-muted-foreground" />
-                  </div>
-
-                  <Calendar />
-                </div>
-
-                {/* =================================================
-                    RIGHT — TIME SLOTS
-                ================================================= */}
-                <div className="min-w-0 p-5 sm:p-7 lg:p-8">
-                  <div className="mb-7">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-secondary">
-                      Step 02
-                    </p>
-
-                    <h3 className="mt-2 text-xl font-bold tracking-[-0.03em] text-foreground sm:text-2xl">
-                      Choose a time
-                    </h3>
-
-                    <p className="mt-2 text-sm text-muted-foreground">
-                      Select an available time that works for you.
-                    </p>
-                  </div>
-
-                  <div className="custom-scrollbar h-[420px] overflow-y-auto pr-2 sm:h-[480px] lg:h-[500px]">
-                    <TimeSlots />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* =====================================================
-              BOTTOM NOTE
-          ===================================================== */}
-          <div className="mt-8 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs leading-5 text-muted-foreground">
-              Your information is used only to prepare for our conversation.
+              Can&apos;t find a suitable time? Email us and we&apos;ll arrange
+              one.
             </p>
 
             <div className="flex items-center gap-2 text-xs font-medium text-foreground">
-              <span className="size-1.5 rounded-full bg-secondary" />
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-[color:var(--ai-blue)]/40" />
+                <span className="relative inline-flex size-2 rounded-full bg-[color:var(--ai-blue)]" />
+              </span>
               Secure scheduling
             </div>
-          </div>
+          </motion.div>
         </div>
       </Container>
     </section>
   );
 }
 
-/* =============================================================
-   BOOKING INFO
-============================================================= */
-
-function BookingInfo({
+/* ───────── META ───────── */
+function BookingMeta({
   icon,
   label,
   value,
@@ -276,17 +157,15 @@ function BookingInfo({
   value: string;
 }) {
   return (
-    <div className="flex items-center gap-4 border-b border-border p-5 last:border-b-0 sm:border-b-0 sm:border-r sm:p-6 sm:last:border-r-0">
-      <div className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-background text-secondary">
+    <div className="flex items-center gap-3 border-b border-border p-4 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0 lg:border-b lg:border-r-0 lg:last:border-b-0">
+      <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-background text-secondary">
         {icon}
       </div>
-
-      <div>
-        <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+      <div className="min-w-0">
+        <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
           {label}
         </p>
-
-        <p className="mt-1 text-sm font-semibold text-foreground">
+        <p className="mt-1 truncate text-sm font-semibold text-foreground">
           {value}
         </p>
       </div>
@@ -294,18 +173,14 @@ function BookingInfo({
   );
 }
 
-/* =============================================================
-   BOOKING CHECK
-============================================================= */
-
+/* ───────── CHECK ITEM ───────── */
 function BookingCheck({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex items-start gap-3">
-      <div className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-secondary/10 text-secondary">
-        <Check className="size-2.5" />
+      <div className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-secondary/10 text-secondary">
+        <Check className="size-3" />
       </div>
-
-      <span className="text-xs leading-5 text-muted-foreground">
+      <span className="text-xs leading-5 text-muted-foreground sm:text-sm">
         {children}
       </span>
     </div>

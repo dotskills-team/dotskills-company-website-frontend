@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { Braces } from "lucide-react";
+import Image from "next/image";
 
 import { cn } from "@/lib/utils";
-import Image from "next/image";
 
 interface NavbarBrandProps {
   name?: string;
@@ -22,30 +21,51 @@ export default function NavbarBrand({
       href={href}
       aria-label={`${name} Home`}
       className={cn(
-        "group flex items-center gap-3 transition-all duration-300",
+        "group flex items-center gap-0 transition-all duration-300",
         className
       )}
     >
       {/* Logo */}
-    <div
-  className="
-    relative
-    h-15
-    w-50
-    transition-all
-    duration-300
-    group-hover:-translate-y-0.5
-  "
->
-  <Image
-    src="/logo2.png"
-    alt="dotSkills Logo"
-    fill
-    priority
-    className="object-contain"
-  />
-</div>
+      <div
+        className="
+          relative
+          h-15
+          w-15
+          shrink-0
+          overflow-hidden
+          transition-transform
+          duration-300
+          group-hover:-translate-y-0.5
+        "
+      >
+        <Image
+          src="/logo.png"
+          alt="dotSkills Logo"
+          fill
+          priority
+          sizes="60px"
+          className="object-contain"
+        />
+      </div>
 
+      {/* Brand Text */}
+      <div className="flex flex-col justify-center leading-none">
+        <span
+          className="
+            text-[25px]
+            font-bold
+            tracking-[-0.04em]
+            text-[oklch(48.8%_0.243_264.376)]
+            transition-colors
+            duration-300
+            group-hover:text-[oklch(48.8%_0.243_264.376)]
+          "
+        >
+          DotSkills
+        </span>
+
+       
+      </div>
     </Link>
   );
 }

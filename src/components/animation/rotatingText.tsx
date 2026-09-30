@@ -4,13 +4,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const words = [
-    "digital solutions",
-    "web applications",
+    "Digital solutions",
+    "Web applications",
     "SaaS platforms",
     "ERP systems",
     "AI solutions",
-    "mobile apps",
-    "cloud software",
+    "Mobile apps",
+    "Cloud software",
 
 ];
 

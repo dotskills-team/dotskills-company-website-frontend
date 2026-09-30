@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Autoplay from "embla-carousel-autoplay";
 
@@ -11,358 +10,86 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselApi,
 } from "@/components/ui/carousel";
 
 import { testimonials } from "../testimonials/testimonials.data";
 import TestimonialCard from "../testimonials/TestimonialCard";
 import { Container } from "@/components/shared/container";
+import { AiBackground, Eyebrow, useRise } from "@/components/shared/ai-ui";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+const NAV_BTN =
+  "static m-0 size-9 translate-y-0 rounded-full border-border bg-background text-foreground shadow-sm transition-all duration-300 hover:border-secondary hover:bg-secondary hover:text-secondary-foreground hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary sm:size-10 lg:size-11";
 
 export default function TestimonialsSection() {
-  const plugin = useRef(
-    Autoplay({
-      delay: 5000,
+  const rise = useRise();
+
+  const plugin = useRef<ReturnType<typeof Autoplay> | null>(null);
+  if (!plugin.current) {
+    plugin.current = Autoplay({
+      delay: 5500,
       stopOnInteraction: false,
       stopOnMouseEnter: true,
-    }),
-  );
+      playOnInit:
+        typeof window === "undefined"
+          ? true
+          : !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    });
+  }
+
+  const [api, setApi] = useState<CarouselApi>();
+  const [selected, setSelected] = useState(0);
+  const [count, setCount] = useState(testimonials.length);
+
+  useEffect(() => {
+    if (!api) return;
+    const sync = () => {
+      setCount(api.scrollSnapList().length);
+      setSelected(api.selectedScrollSnap());
+    };
+    sync();
+    api.on("select", sync);
+    api.on("reInit", sync);
+    return () => {
+      api.off("select", sync);
+      api.off("reInit", sync);
+    };
+  }, [api]);
 
   return (
-    <section className="relative isolate overflow-hidden py-16 sm:py-20 md:py-24 lg:py-28 xl:py-32">
-      {/* =========================================================
-          BACKGROUND
-      ========================================================= */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        {/* Center Glow */}
-        <div
-          className="
-            absolute
-            left-1/2
-            top-0
-            h-[280px]
-            w-[280px]
-            -translate-x-1/2
-            rounded-full
-            bg-secondary/5
-            blur-[80px]
-
-            sm:h-[360px]
-            sm:w-[360px]
-            sm:blur-[95px]
-
-            md:h-[420px]
-            md:w-[420px]
-
-            lg:h-[480px]
-            lg:w-[480px]
-            lg:blur-[110px]
-
-            xl:h-[520px]
-            xl:w-[520px]
-            xl:blur-[120px]
-          "
-        />
-
-        {/* Left Glow */}
-        <div
-          className="
-            absolute
-            -bottom-24
-            -left-32
-            h-56
-            w-56
-            rounded-full
-            bg-primary/5
-            blur-[80px]
-
-            sm:h-64
-            sm:w-64
-
-            md:h-72
-            md:w-72
-
-            lg:-left-28
-            lg:h-80
-            lg:w-80
-            lg:blur-[110px]
-          "
-        />
-
-        {/* Right Glow */}
-        <div
-          className="
-            absolute
-            -right-32
-            top-1/3
-            h-56
-            w-56
-            rounded-full
-            bg-secondary/5
-            blur-[80px]
-
-            sm:h-64
-            sm:w-64
-
-            md:h-72
-            md:w-72
-
-            lg:-right-28
-            lg:h-80
-            lg:w-80
-            lg:blur-[110px]
-          "
-        />
-
-        {/* Subtle Grid */}
-        <div
-          className="
-            absolute
-            inset-0
-            opacity-[0.018]
-            [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)]
-            [background-size:56px_56px]
-
-            sm:[background-size:64px_64px]
-          "
-        />
-      </div>
+    <section className="relative isolate overflow-hidden py-16 sm:py-20 md:py-24 lg:py-28">
+      <AiBackground />
 
       <Container>
-        {/* =======================================================
-            HEADER
-        ======================================================= */}
+        {/* HEADER */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{
-            duration: 0.6,
-            ease: "easeOut",
-          }}
-          className="
-            mx-auto
-            mb-10
-            w-full
-            max-w-3xl
-            text-center
-
-            sm:mb-12
-
-            md:mb-14
-
-            lg:mb-16
-          "
+          {...rise()}
+          className="mx-auto mb-10 w-full max-w-3xl text-center sm:mb-12 lg:mb-14"
         >
-          {/* Eyebrow */}
-          <div className="mb-4 flex items-center justify-center gap-2.5 sm:mb-5 sm:gap-3">
-            <span className="h-px w-6 shrink-0 bg-secondary sm:w-10 lg:w-12" />
+          <Eyebrow>Client Stories</Eyebrow>
 
-            <span
-              className="
-                whitespace-nowrap
-                text-[9px]
-                font-bold
-                uppercase
-                tracking-[0.2em]
-                text-secondary
-
-                sm:text-[10px]
-                sm:tracking-[0.24em]
-
-                lg:text-[11px]
-                lg:tracking-[0.28em]
-              "
-            >
-              Client Stories
-            </span>
-
-            <span className="h-px w-6 shrink-0 bg-secondary sm:w-10 lg:w-12" />
-          </div>
-
-          {/* Heading */}
-          <h2
-            className="
-              mx-auto
-              max-w-[900px]
-              text-[clamp(2rem,5vw,4.25rem)]
-              font-black
-              leading-[1.05]
-              tracking-[-0.045em]
-              text-foreground
-            "
-          >
-            Trusted by{" "}
-            <span
-              className="
-                bg-gradient-to-r
-                from-secondary
-                to-primary
-                bg-clip-text
-                text-transparent
-              "
-            >
-              Clients Worldwide
-            </span>
+          <h2 className="mx-auto mt-5 max-w-[900px] text-[clamp(2rem,5vw,4rem)] font-black leading-[1.05] tracking-[-0.045em] text-foreground">
+            Trusted by <span className="ai-text-gradient">Clients Worldwide</span>
           </h2>
 
-          {/* Divider */}
-          <div className="mx-auto mt-5 h-px w-12 bg-border sm:mt-6 sm:w-16 lg:w-20" />
+          <div className="ai-hairline mx-auto mt-6 w-24 sm:w-32" />
         </motion.div>
 
-        {/* =======================================================
-            CAROUSEL
-        ======================================================= */}
-        <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{
-            duration: 0.6,
-            delay: 0.1,
-            ease: "easeOut",
-          }}
-          className="w-full min-w-0"
-        >
+        {/* CAROUSEL */}
+        <motion.div {...rise(0.1, 22)} className="w-full min-w-0">
           <Carousel
+            setApi={setApi}
             plugins={[plugin.current]}
-            opts={{
-              loop: true,
-              align: "start",
-            }}
+            opts={{ loop: true, align: "start" }}
             className="w-full min-w-0"
           >
-            {/* =================================================
-                CAROUSEL TOOLBAR
-            ================================================= */}
-            <div
-              className="
-                mb-5
-                flex
-                w-full
-                min-w-0
-                items-center
-                justify-between
-                gap-4
-
-                sm:mb-6
-
-                md:mb-7
-
-                lg:mb-8
-              "
-            >
-              {/* Label */}
-              <div className="flex min-w-0 items-center gap-2">
-                <span className="size-1.5 shrink-0 rounded-full bg-secondary" />
-
-                <span
-                  className="
-                    truncate
-                    text-[8px]
-                    font-bold
-                    uppercase
-                    tracking-[0.16em]
-                    text-muted-foreground
-
-                    min-[375px]:text-[9px]
-
-                    sm:text-[10px]
-                    sm:tracking-[0.2em]
-
-                    lg:tracking-[0.24em]
-                  "
-                >
-                  What our clients say
-                </span>
-              </div>
-
-              {/* Navigation */}
-              <div className="flex shrink-0 items-center gap-2 sm:gap-2.5 lg:gap-3">
-                <CarouselPrevious
-                  className="
-                    static
-                    m-0
-                    size-9
-                    translate-y-0
-                    rounded-full
-                    border-border
-                    bg-background
-                    text-foreground
-                    shadow-sm
-                    transition-all
-                    duration-300
-
-                    hover:-translate-x-0.5
-                    hover:border-secondary
-                    hover:bg-secondary
-                    hover:text-secondary-foreground
-                    hover:shadow-md
-
-                    sm:size-10
-
-                    lg:size-11
-
-                    xl:size-12
-                  "
-                />
-
-                <CarouselNext
-                  className="
-                    static
-                    m-0
-                    size-9
-                    translate-y-0
-                    rounded-full
-                    border-border
-                    bg-background
-                    text-foreground
-                    shadow-sm
-                    transition-all
-                    duration-300
-
-                    hover:translate-x-0.5
-                    hover:border-secondary
-                    hover:bg-secondary
-                    hover:text-secondary-foreground
-                    hover:shadow-md
-
-                    sm:size-10
-
-                    lg:size-11
-
-                    xl:size-12
-                  "
-                />
-              </div>
-            </div>
-
-            {/* =================================================
-                CAROUSEL CONTENT
-            ================================================= */}
-            <CarouselContent
-              className="
-                -ml-3
-
-                min-[375px]:-ml-4
-
-                sm:-ml-5
-
-                lg:-ml-6
-              "
-            >
+            <CarouselContent className="-ml-3 py-4 min-[375px]:-ml-4 sm:-ml-5 lg:-ml-6">
               {testimonials.map((testimonial) => (
                 <CarouselItem
                   key={testimonial.id}
-                  className="
-                    min-w-0
-                    basis-full
-                    pl-3
-
-                    min-[375px]:pl-4
-
-                    sm:pl-5
-
-                    lg:pl-6
-                  "
+                  className="min-w-0 basis-full pl-3 min-[375px]:pl-4 sm:pl-5 lg:pl-6"
                 >
                   <div className="h-full min-w-0">
                     <TestimonialCard testimonial={testimonial} />
@@ -370,80 +97,51 @@ export default function TestimonialsSection() {
                 </CarouselItem>
               ))}
             </CarouselContent>
+
+            {/* controls: counter · dots · arrows */}
+            <div className="mt-4 flex items-center justify-between gap-4 sm:mt-6">
+              <p className="shrink-0 font-mono text-sm tabular-nums" aria-live="polite">
+                <span className="font-bold text-foreground">{pad(selected + 1)}</span>
+                <span className="text-muted-foreground"> / {pad(count)}</span>
+              </p>
+
+              <div className="flex min-w-0 flex-wrap items-center justify-center gap-2">
+                {Array.from({ length: count }).map((_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    aria-label={`Go to testimonial ${i + 1}`}
+                    aria-current={i === selected}
+                    onClick={() => api?.scrollTo(i)}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      i === selected
+                        ? "w-8 bg-gradient-to-r from-[color:var(--ai-blue)] to-[color:var(--ai-violet)]"
+                        : "w-1.5 bg-border hover:bg-secondary/50"
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <div className="flex shrink-0 items-center gap-2.5">
+                <CarouselPrevious className={NAV_BTN} />
+                <CarouselNext className={NAV_BTN} />
+              </div>
+            </div>
           </Carousel>
         </motion.div>
 
-        {/* =======================================================
-            BOTTOM META
-        ======================================================= */}
+        {/* BOTTOM META */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{
-            duration: 0.6,
-            delay: 0.2,
-          }}
-          className="
-            mt-8
-            flex
-            w-full
-            flex-col
-            items-center
-            justify-between
-            gap-3
-            border-t
-            border-border
-            pt-5
-
-            sm:mt-10
-            sm:flex-row
-            sm:gap-5
-            sm:pt-6
-
-            lg:mt-12
-            lg:pt-7
-          "
+          {...rise(0.15, 10)}
+          className="mt-8 flex w-full flex-col items-center justify-between gap-3 border-t border-border pt-5 sm:mt-10 sm:flex-row sm:gap-5 sm:pt-6 lg:mt-12"
         >
-          {/* Left */}
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="size-1.5 shrink-0 rounded-full bg-secondary" />
-
-            <p
-              className="
-                whitespace-nowrap
-                text-[8px]
-                font-medium
-                uppercase
-                tracking-[0.14em]
-                text-muted-foreground
-
-                sm:text-[9px]
-                sm:tracking-[0.18em]
-
-                lg:text-[10px]
-              "
-            >
+          <div className="flex items-center gap-2">
+            <span className="size-1.5 rounded-full bg-[color:var(--ai-blue)]" />
+            <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
               Trusted partnerships
             </p>
           </div>
-
-          {/* Right */}
-          <p
-            className="
-              whitespace-nowrap
-              font-mono
-              text-[8px]
-              uppercase
-              tracking-[0.12em]
-              text-muted-foreground
-
-              sm:text-[9px]
-              sm:tracking-[0.16em]
-
-              lg:text-[10px]
-            "
-          >
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
             Experience / 001
           </p>
         </motion.div>
@@ -451,4 +149,3 @@ export default function TestimonialsSection() {
     </section>
   );
 }
-

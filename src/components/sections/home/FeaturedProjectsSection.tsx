@@ -1,334 +1,237 @@
-
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 
 import { featuredProjects } from "../projects/projects.data";
-import ProjectCard from "../projects/ProjectCard";
 import { Container } from "@/components/shared/container";
+import { AiBackground, Eyebrow, useRise } from "@/components/shared/ai-ui";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+const CTA =
+  "group inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-secondary px-6 text-sm font-semibold text-secondary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-secondary/90 hover:shadow-lg hover:shadow-secondary/25 active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary sm:w-auto";
+
+const isDesktop = () =>
+  typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches;
 
 export default function FeaturedProjectsSection() {
+  const rise = useRise();
+  const [active, setActive] = useState(0);
+  const current = featuredProjects[active];
+
+  if (!current) {
+    return null;
+  }
+
   return (
-    <section className="relative isolate overflow-hidden border-y border-border bg-muted/20 py-12 sm:py-14 lg:py-16">
-      {/* =========================================================
-          BACKGROUND
-      ========================================================= */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        {/* Grid */}
-        <div
-          className="
-            absolute inset-0 opacity-[0.018]
-            [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)]
-            [background-size:64px_64px]
-          "
-        />
+    <section
+      id="featured-projects"
+      aria-labelledby="featured-projects-heading"
+      className="relative isolate overflow-hidden border-y border-border bg-muted/30 py-16 sm:py-20 lg:py-24"
+    >
+      <AiBackground />
 
-        {/* Soft accents */}
-        <div className="absolute left-1/2 top-[-180px] size-[320px] -translate-x-1/2 rounded-full bg-secondary/5 blur-[120px]" />
-
-        <div className="absolute -bottom-40 -left-40 size-[300px] rounded-full bg-secondary/4 blur-[110px]" />
-      </div>
-
-      <Container>
+      <Container className="relative">
         <div className="px-4 sm:px-6 lg:px-0">
-          {/* =====================================================
-              HEADER
-          ===================================================== */}
+          {/* HEADER */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5 }}
-            className="
-              flex
-              flex-col
-              gap-6
-
-              lg:flex-row
-              lg:items-end
-              lg:justify-between
-              lg:gap-10
-            "
+            {...rise(0, 18)}
+            className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10"
           >
-            {/* Left */}
             <div className="max-w-2xl">
-              <div className="mb-4 flex items-center gap-3">
-                <span className="h-px w-8 bg-secondary sm:w-10" />
-
-                <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-secondary sm:text-xs">
-                  Selected Work
-                </p>
-              </div>
-
+              <Eyebrow>Selected Work</Eyebrow>
               <h2
-                className="
-                  text-3xl
-                  font-black
-                  leading-[1]
-                  tracking-[-0.04em]
-                  text-foreground
-
-                  sm:text-4xl
-                  md:text-5xl
-                  lg:text-[3.25rem]
-                  xl:text-5xl
-                "
+                id="featured-projects-heading"
+                className="mt-5 text-[1.9rem] font-black leading-[1.1] tracking-[-0.03em] text-foreground sm:text-4xl lg:text-[2.5rem]"
               >
                 Ideas turned into{" "}
-                <span className="text-muted-foreground">
-                  real products.
-                </span>
+                <span className="ai-text-gradient">real products.</span>
               </h2>
-
-              <p className="mt-4 max-w-xl text-xs leading-6 text-muted-foreground sm:text-sm lg:text-[15px]">
+              <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8">
                 A selection of digital products we have designed and built to
                 solve real business problems, simplify complex workflows, and
                 create lasting value.
               </p>
             </div>
 
-            {/* Project Count */}
-            <div className="hidden shrink-0 text-right lg:block">
-              <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-muted-foreground">
-                Featured
-              </span>
-
-              <div className="mt-0.5 text-3xl font-black tracking-[-0.05em] text-foreground">
-                {String(featuredProjects.length).padStart(2, "0")}
-              </div>
-
-              <span className="text-[10px] text-muted-foreground">
-                Projects
-              </span>
-            </div>
+            <Link href="/our-work" className={`${CTA} hidden lg:inline-flex`}>
+              View all projects
+              <ArrowRight
+                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
           </motion.div>
 
-          {/* =====================================================
-              PROJECT GRID — 3 COLUMNS
-          ===================================================== */}
-          <div
-            className="
-              mt-10
-              grid
-              grid-cols-1
-              gap-7
-              border-t
-              border-border
-              pt-7
+          {/* INDEX + PREVIEW */}
+          <div className="mt-10 grid gap-x-10 sm:mt-12 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] xl:gap-x-16">
+            {/* LIST */}
+            <ul className="min-w-0 border-t border-border">
+              {featuredProjects.map((project, index) => {
+                const isActive = index === active;
+                return (
+                  <li key={project.title} className="border-b border-border">
+                    <button
+                      type="button"
+                      id={`project-tab-${index}`}
+                      aria-expanded={isActive}
+                      aria-controls={`project-panel-${index}`}
+                      data-active={isActive}
+                      onClick={() => setActive(index)}
+                      onFocus={() => isDesktop() && setActive(index)}
+                      onMouseEnter={() => isDesktop() && setActive(index)}
+                      className="group relative flex w-full items-center gap-3 py-4 text-left outline-none transition-colors focus-visible:bg-secondary/5 sm:gap-5 sm:py-5 lg:gap-4 lg:py-3.5 xl:gap-5 xl:py-5"
+                    >
+                      {/* active rail */}
+                      <span
+                        aria-hidden="true"
+                        className="absolute -bottom-px left-0 h-px w-0 bg-gradient-to-r from-[color:var(--ai-blue)] to-[color:var(--ai-violet)] transition-all duration-500 group-data-[active=true]:w-full"
+                      />
 
-              sm:mt-12
-              sm:grid-cols-2
-              sm:gap-7
-              sm:pt-8
+                      <span className="w-6 shrink-0 font-mono text-[11px] font-bold tabular-nums text-muted-foreground transition-colors duration-300 group-data-[active=true]:text-secondary sm:w-8 sm:text-xs xl:w-9 xl:text-sm">
+                        {pad(index + 1)}
+                      </span>
 
-              lg:grid-cols-3
-              lg:gap-6
-              lg:gap-y-9
+                      <span className="min-w-0 flex-1 text-base font-bold leading-snug tracking-tight text-muted-foreground transition-all duration-300 group-hover:text-foreground group-data-[active=true]:text-foreground sm:text-xl lg:text-lg xl:text-2xl 2xl:text-[1.7rem] motion-safe:group-data-[active=true]:translate-x-1">
+                        {project.title}
+                      </span>
 
-              xl:gap-8
-              xl:gap-y-10
-            "
-          >
-            {featuredProjects.map((project, index) => (
-              <motion.article
-                key={project.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{
-                  duration: 0.45,
-                  delay: (index % 3) * 0.06,
-                  ease: "easeOut",
-                }}
-                className="group relative min-w-0"
-              >
-                {/* Background Number */}
-                <div
-                  className="
-                    pointer-events-none
-                    absolute
-                    -right-1
-                    -top-5
-                    select-none
-                    text-[70px]
-                    font-black
-                    leading-none
-                    tracking-[-0.08em]
-                    text-muted-foreground/[0.035]
-                    transition-colors
-                    duration-500
-                    group-hover:text-secondary/[0.07]
+                      <span
+                        aria-hidden="true"
+                        className="flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-all duration-300 group-data-[active=true]:bg-secondary group-data-[active=true]:text-secondary-foreground sm:size-9 xl:size-10"
+                      >
+                        <Plus className="size-4 transition-transform duration-300 group-data-[active=true]:rotate-45 lg:hidden" />
+                        <ArrowUpRight className="hidden size-4 lg:block" />
+                      </span>
+                    </button>
 
-                    sm:text-[80px]
-                    lg:text-[90px]
-                    xl:text-[105px]
-                  "
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </div>
+                    {/* MOBILE / TABLET accordion body */}
+                    <div
+                      id={`project-panel-${index}`}
+                      role="region"
+                      aria-labelledby={`project-tab-${index}`}
+                      className={`grid transition-[grid-template-rows] duration-500 ease-out lg:hidden ${isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                        }`}
+                    >
+                      <div className="min-h-0 overflow-hidden">
+                        <div className="pb-5 sm:grid sm:grid-cols-2 sm:items-center sm:gap-5">
+                          <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-muted sm:rounded-xl">
+                            <Image
+                              src={project.image}
+                              alt={project.title}
+                              fill
+                              sizes="(min-width: 640px) 45vw, 92vw"
+                              className="object-cover"
+                            />
+                          </div>
+                          <div className="mt-3 sm:mt-0">
+                            <p className="text-[13px] leading-6 text-muted-foreground sm:text-sm">
+                              {project.description}
+                            </p>
+                            <ul className="mt-2.5 flex flex-wrap gap-x-2.5 gap-y-1">
+                              {project.tags.map((tag) => (
+                                <li key={tag} className="text-[11px] font-semibold text-secondary sm:text-xs">
+                                  #{tag}
+                                </li>
+                              ))}
+                            </ul>
+                            <Link
+                              href={project.href}
+                              tabIndex={isActive ? 0 : -1}
+                              className="group/l mt-4 inline-flex h-9 items-center gap-1.5 border-b border-foreground text-[13px] font-semibold text-foreground transition-colors hover:border-secondary hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary sm:text-sm"
+                            >
+                              View project
+                              <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover/l:-translate-y-0.5 group-hover/l:translate-x-0.5" />
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
 
-                {/* Project Label */}
-                <div className="relative z-10 mb-3 flex items-center gap-2">
-                  <span className="text-[10px] font-bold tracking-[0.16em] text-secondary">
-                    {String(index + 1).padStart(2, "0")}
+            {/* DESKTOP sticky preview */}
+            <div className="relative hidden lg:block">
+              <div className="sticky top-24" aria-live="polite">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-muted ring-1 ring-border xl:aspect-[16/12]">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={current.title}
+                      initial={{ opacity: 0, scale: 1.04 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.35, ease: "easeOut" }}
+                      className="absolute inset-0"
+                    >
+                      <Image
+                        src={current.image}
+                        alt={current.title}
+                        fill
+                        sizes="(min-width: 1280px) 40vw, 45vw"
+                        className="object-cover"
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+
+                  <span className="absolute left-4 top-4 rounded-full bg-background/80 px-3 py-1 font-mono text-xs font-bold tabular-nums text-foreground backdrop-blur-md">
+                    {pad(active + 1)} / {pad(featuredProjects.length)}
                   </span>
-
-                  <span className="h-px w-5 bg-border transition-colors group-hover:bg-secondary" />
-
-                  <span className="text-[8px] font-bold uppercase tracking-[0.16em] text-muted-foreground sm:text-[9px]">
-                    Featured Project
-                  </span>
                 </div>
 
-                {/* Project Card */}
-                <div
-                  className="
-                    relative
-                    z-10
-                    overflow-hidden
-                    rounded-xl
-                    border
-                    border-border
-                    bg-background
-                    transition-all
-                    duration-400
-
-                    group-hover:-translate-y-1
-                    group-hover:border-secondary/30
-                    group-hover:shadow-lg
-                    group-hover:shadow-secondary/5
-
-                    sm:rounded-2xl
-                  "
-                >
-                  <ProjectCard project={project} />
-                </div>
-
-                {/* Bottom Meta */}
-                <div
-                  className="
-                    relative
-                    z-10
-                    mt-3
-                    flex
-                    items-center
-                    justify-between
-                    border-b
-                    border-border
-                    pb-3
-
-                    sm:mt-4
-                    sm:pb-4
-                  "
-                >
-                  <p className="text-[10px] text-muted-foreground sm:text-[11px]">
-                    Project {String(index + 1).padStart(2, "0")}
-                  </p>
-
-                  <div
-                    className="
-                      flex
-                      size-7
-                      items-center
-                      justify-center
-                      rounded-full
-                      border
-                      border-border
-                      transition-all
-                      duration-300
-
-                      group-hover:-rotate-45
-                      group-hover:border-secondary
-                      group-hover:bg-secondary
-                      group-hover:text-secondary-foreground
-
-                      sm:size-8
-                    "
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={current.title}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="mt-6"
                   >
-                    <ArrowUpRight className="size-3.5" />
-                  </div>
-                </div>
+                    <p className="line-clamp-3 text-sm leading-7 text-muted-foreground xl:text-base xl:leading-8">
+                      {current.description}
+                    </p>
 
-                {/* Hover Accent */}
-                <div
-                  className="
-                    absolute
-                    bottom-0
-                    left-0
-                    h-px
-                    w-0
-                    bg-secondary
-                    transition-all
-                    duration-500
-                    group-hover:w-full
-                  "
-                />
-              </motion.article>
-            ))}
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                      <ul className="flex flex-wrap gap-x-3 gap-y-1.5">
+                        {current.tags.map((tag) => (
+                          <li key={tag} className="text-xs font-semibold text-secondary">
+                            #{tag}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <Link
+                        href={current.href}
+                        className="group/l inline-flex h-10 items-center gap-2 border-b border-foreground text-sm font-semibold text-foreground transition-colors hover:border-secondary hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+                      >
+                        View project
+                        <ArrowUpRight className="size-4 transition-transform duration-300 group-hover/l:-translate-y-0.5 group-hover/l:translate-x-0.5" />
+                      </Link>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
           </div>
 
-          {/* =====================================================
-              FOOTER
-          ===================================================== */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="
-              mt-8
-              flex
-              flex-col
-              gap-4
-
-              sm:mt-10
-              sm:flex-row
-              sm:items-center
-              sm:justify-between
-            "
-          >
-            <p className="max-w-xl text-[11px] leading-5 text-muted-foreground sm:text-xs">
-              Every project begins with a challenge. We turn that challenge
-              into a thoughtful, scalable digital experience.
-            </p>
-
-            <a
-              href="/our-work"
-              className="
-                group
-                inline-flex
-                w-fit
-                shrink-0
-                items-center
-                gap-2
-                border-b
-                border-foreground
-                pb-1
-                text-xs
-                font-semibold
-                text-foreground
-                transition-colors
-                hover:border-secondary
-                hover:text-secondary
-              "
-            >
+          {/* CTA (mobile + tablet) */}
+          <motion.div {...rise(0, 12)} className="mt-10 sm:mt-12 lg:hidden">
+            <Link href="/our-work" className={CTA}>
               View all projects
-
-              <ArrowUpRight
-                className="
-                  size-3.5
-                  transition-transform
-                  duration-300
-                  group-hover:translate-x-1
-                  group-hover:-translate-y-1
-                "
+              <ArrowRight
+                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
               />
-            </a>
+            </Link>
           </motion.div>
         </div>
       </Container>
     </section>
   );
 }
-

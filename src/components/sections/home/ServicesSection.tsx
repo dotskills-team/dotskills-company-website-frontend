@@ -1,9 +1,10 @@
-
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import Autoplay from "embla-carousel-autoplay";
 import { motion } from "framer-motion";
+import { ArrowRight, MessageCircle } from "lucide-react";
 
 import {
   Carousel,
@@ -11,270 +12,129 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselApi,
 } from "@/components/ui/carousel";
 import { services } from "../services/services.data";
 import ServiceCard from "../services/ServiceCard";
 import { Container } from "@/components/shared/container";
+import { AiBackground, Eyebrow, useRise } from "@/components/shared/ai-ui";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+const NAV_BTN =
+  "static translate-y-0 size-10 rounded-full border border-secondary/20 bg-background text-foreground shadow-md shadow-secondary/5 transition-all duration-300 hover:border-secondary hover:bg-secondary hover:text-secondary-foreground hover:shadow-lg hover:shadow-secondary/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary disabled:opacity-40 sm:size-11 lg:size-12";
 
 export default function ServicesSection() {
-  const plugin = useRef(
-    Autoplay({
-      delay: 3500,
+  const rise = useRise();
+
+  const plugin = useRef<ReturnType<typeof Autoplay> | null>(null);
+  if (!plugin.current) {
+    plugin.current = Autoplay({
+      delay: 3800,
       stopOnInteraction: false,
       stopOnMouseEnter: true,
-    })
-  );
+      playOnInit:
+        typeof window === "undefined"
+          ? true
+          : !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    });
+  }
+
+  const [api, setApi] = useState<CarouselApi>();
+  const [selected, setSelected] = useState(0);
+  const [count, setCount] = useState(services.length);
+
+  useEffect(() => {
+    if (!api) return;
+    const sync = () => {
+      setCount(api.scrollSnapList().length);
+      setSelected(api.selectedScrollSnap());
+    };
+    sync();
+    api.on("select", sync);
+    api.on("reInit", sync);
+    return () => {
+      api.off("select", sync);
+      api.off("reInit", sync);
+    };
+  }, [api]);
+
+  const progress = count > 0 ? ((selected + 1) / count) * 100 : 0;
 
   return (
-    <section className="relative overflow-hidden py-20 sm:py-24 lg:py-28">
-      {/* ================= BACKGROUND ================= */}
-      
-      {/* ================= BACKGROUND ================= */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        {/* Main blue gradient */}
-        <div
-          className="
-      absolute inset-0
-      bg-gradient-to-b
-      from-secondary/[0.10]
-      via-secondary/[0.035]
-      to-background
-    "
-        />
+    <section
+      aria-labelledby="services-heading"
+      className="relative isolate overflow-hidden py-16 sm:py-20 lg:py-24"
+    >
+      <AiBackground />
 
-        {/* Blue grid */}
-        <div
-          className="
-      absolute inset-0
-      opacity-[0.045]
-      text-secondary
-      [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)]
-      [background-size:52px_52px]
-    "
-        />
-
-        {/* Large top blue glow */}
-        <div
-          className="
-      absolute
-      left-1/2
-      top-[-220px]
-      h-[600px]
-      w-[600px]
-      -translate-x-1/2
-      rounded-full
-      bg-secondary/15
-      blur-[130px]
-    "
-        />
-
-        {/* Left blue glow */}
-        <div
-          className="
-      absolute
-      -left-40
-      top-1/3
-      h-[450px]
-      w-[450px]
-      rounded-full
-      bg-secondary/10
-      blur-[120px]
-    "
-        />
-
-        {/* Right blue glow */}
-        <div
-          className="
-      absolute
-      -right-40
-      bottom-0
-      h-[450px]
-      w-[450px]
-      rounded-full
-      bg-secondary/12
-      blur-[120px]
-    "
-        />
-
-        {/* Decorative blue dots */}
-        <div className="absolute left-[8%] top-24 h-2 w-2 rounded-full bg-secondary/50" />
-
-        <div className="absolute right-[12%] top-40 h-3 w-3 rounded-full bg-secondary/40" />
-
-        <div className="absolute bottom-24 left-[15%] h-2 w-2 rounded-full bg-secondary/40" />
-      </div>
-
-
-      <Container>
-        {/* ================= HEADER ================= */}
+      <Container className="relative">
+        {/* HEADER */}
         <motion.div
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto mb-12 max-w-4xl text-center sm:mb-14 lg:mb-16"
+          {...rise()}
+          className="mb-10 grid gap-6 sm:mb-12 lg:mb-14 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-14"
         >
-          {/* Eyebrow */}
-          <div className="mb-5 flex justify-center">
-            <div
-              className="
-                inline-flex
-                items-center
-                gap-2
-                rounded-full
-                border
-                border-secondary/20
-                bg-secondary/5
-                px-4
-                py-1.5
-                text-xs
-                font-semibold
-                text-secondary
-                shadow-sm
-              "
+          <div>
+            <Eyebrow>What We Do</Eyebrow>
+            <h2
+              id="services-heading"
+              className="mt-5 text-[2rem] font-black leading-[1.05] tracking-[-0.035em] text-foreground sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-6xl"
             >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-secondary/50" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-secondary" />
-              </span>
-
-              What We Do
-            </div>
+              Everything you need to{" "}
+              <span className="ai-text-gradient">grow digitally.</span>
+            </h2>
           </div>
 
-          {/* Heading */}
-          <h2 className="text-3xl font-black tracking-[-0.03em] text-foreground sm:text-4xl md:text-5xl lg:text-6xl">
-            Everything you need to{" "}
-            <span
-              className="
-                bg-gradient-to-r
-                from-secondary
-                via-blue-500
-                to-primary
-                bg-clip-text
-                text-transparent
-              "
-            >
-              grow digitally.
-            </span>
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
+          <p className="max-w-xl text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8 lg:pb-1.5">
             From strategy and design to development and growth, we create
             digital experiences that help businesses move forward with
             confidence.
           </p>
         </motion.div>
 
-        {/* ================= CAROUSEL ================= */}
-        <div className="relative">
-          <Carousel
-            plugins={[plugin.current]}
-            opts={{
-              align: "start",
-              loop: true,
-            }}
-            className="w-full"
-          >
-            {/* Navigation */}
-            <div className="mb-7 flex items-center justify-end gap-2.5 sm:mb-8 sm:gap-3">
-              <CarouselPrevious
-                className="
-                  static
-                  translate-y-0
-                  h-10
-                  w-10
-                  rounded-full
-                  border
-                  border-secondary/15
-                  bg-background/80
-                  text-foreground
-                  shadow-lg
-                  shadow-secondary/5
-                  backdrop-blur-md
-                  transition-all
-                  duration-300
-                  hover:border-secondary
-                  hover:bg-secondary
-                  hover:text-secondary-foreground
-                  hover:shadow-xl
-                  hover:shadow-secondary/20
-                  sm:h-11
-                  sm:w-11
-                  lg:h-12
-                  lg:w-12
-                "
-              />
+        {/* CAROUSEL */}
+        <Carousel
+          setApi={setApi}
+          plugins={[plugin.current]}
+          opts={{ align: "start", loop: true }}
+          className="w-full"
+        >
+          <CarouselContent className="-ml-4 cursor-grab py-5 active:cursor-grabbing">
+            {services.map((service, index) => (
+              <CarouselItem
+                key={index}
+                className="basis-[88%] pl-4 min-[520px]:basis-[70%] sm:basis-1/2 xl:basis-1/3"
+              >
+                <motion.div {...rise((index % 3) * 0.08, 24)} className="h-full">
+                  <ServiceCard service={service} />
+                </motion.div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
 
-              <CarouselNext
-                className="
-                  static
-                  translate-y-0
-                  h-10
-                  w-10
-                  rounded-full
-                  border
-                  border-secondary/15
-                  bg-background/80
-                  text-foreground
-                  shadow-lg
-                  shadow-secondary/5
-                  backdrop-blur-md
-                  transition-all
-                  duration-300
-                  hover:border-secondary
-                  hover:bg-secondary
-                  hover:text-secondary-foreground
-                  hover:shadow-xl
-                  hover:shadow-secondary/20
-                  sm:h-11
-                  sm:w-11
-                  lg:h-12
-                  lg:w-12
-                "
+          <div className="mt-4 flex items-center gap-4 sm:mt-6 sm:gap-6">
+            <p className="shrink-0 font-mono text-sm tabular-nums" aria-live="polite">
+              <span className="font-bold text-foreground">{pad(selected + 1)}</span>
+              <span className="text-muted-foreground"> / {pad(count)}</span>
+            </p>
+
+            <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-border" role="presentation">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[color:var(--ai-blue)] to-[color:var(--ai-violet)] transition-[width] duration-500 ease-out motion-reduce:transition-none"
+                style={{ width: `${progress}%` }}
               />
             </div>
 
-            {/* Cards */}
-            <CarouselContent className="-ml-4 cursor-grab active:cursor-grabbing">
-              {services.map((service, index) => (
-                <CarouselItem
-                  key={index}
-                  className="
-                    basis-full
-                    pl-4
-                    sm:basis-1/2
-                    xl:basis-1/3
-                  "
-                >
-                  <motion.div
-                    initial={{ opacity: 0, y: 25 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{
-                      duration: 0.5,
-                      delay: index * 0.08,
-                    }}
-                    className="h-full"
-                  >
-                    <ServiceCard service={service} />
-                  </motion.div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-          </Carousel>
-        </div>
+            <div className="flex shrink-0 items-center gap-2.5">
+              <CarouselPrevious className={NAV_BTN} />
+              <CarouselNext className={NAV_BTN} />
+            </div>
+          </div>
+        </Carousel>
 
-        {/* ================= BOTTOM ACCENT ================= */}
-        <motion.div
-          initial={{ opacity: 0, scaleX: 0.7 }}
-          whileInView={{ opacity: 1, scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mx-auto mt-14 h-px max-w-5xl bg-gradient-to-r from-transparent via-secondary/30 to-transparent"
-        />
+        {/* CTA */}
+       
       </Container>
     </section>
   );
 }
-

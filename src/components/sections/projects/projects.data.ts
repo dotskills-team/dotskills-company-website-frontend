@@ -5,7 +5,7 @@ export const featuredProjects: Project[] = [
     title: "Business ERP",
     image: "/project/AURELIA SKIN.png",
     description:
-      "A complete ERP solution for managing HR, inventory, accounting, payroll and business operations from one powerful dashboard.",
+      "All-in-one ERP for HR, inventory, accounting and business operations.",
     href: "/projects/business-erp",
     tags: ["ERP", "Dashboard", "Web App"],
   },
@@ -14,7 +14,7 @@ export const featuredProjects: Project[] = [
     title: "Learning Management System",
     image: "/project/EMBER HOUSE.png",
     description:
-      "Modern online learning platform with student dashboard, instructor panel, live classes, quizzes and secure payment integration.",
+      "Modern learning platform with courses, classes payments.",
     href: "/projects/lms",
     tags: ["Education", "LMS", "Platform"],
   },
@@ -23,7 +23,7 @@ export const featuredProjects: Project[] = [
     title: "E-Commerce Platform",
     image: "/project/FLUX FINANCE.png",
     description:
-      "High-performance online shopping platform with product management, secure checkout and order tracking.",
+      "Fast online store with product management, checkout tracking.",
     href: "/projects/ecommerce",
     tags: ["E-Commerce", "Next.js", "Stripe"],
   },
@@ -32,7 +32,7 @@ export const featuredProjects: Project[] = [
     title: "Hospital Management",
     image: "/project/NEXA ROBOTICS.png",
     description:
-      "Hospital automation system including appointments, patient records, billing, pharmacy and doctor management.",
+      "Smart hospital system for patients, appointments, pharmacy.",
     href: "/projects/hospital-management",
     tags: ["Healthcare", "CRM", "Management"],
   },
@@ -41,7 +41,7 @@ export const featuredProjects: Project[] = [
     title: "Real Estate Platform",
     image: "/project/VERDE HABITAT.png",
     description:
-      "Premium real estate marketplace with property listings, advanced filters, maps and agent management.",
+      "Modern property marketplace with listings, filters, maps and agents.",
     href: "/projects/real-estate",
     tags: ["Real Estate", "Marketplace", "Maps"],
   },
@@ -50,7 +50,7 @@ export const featuredProjects: Project[] = [
     title: "Company Portfolio",
     image: "/project/VOLTURA.png",
     description:
-      "Creative portfolio website with modern animations, CMS integration and optimized SEO for digital businesses.",
+      "Modern portfolio website with animations, CMS and SEO optimization.",
     href: "/projects/company-portfolio",
     tags: ["Portfolio", "Branding", "Website"],
   },

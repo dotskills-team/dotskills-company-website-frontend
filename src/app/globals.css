@@ -181,7 +181,7 @@ html{
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 } */
-.dark {
+/* .dark {
   --background: oklch(0.16 0.03 275);
   --foreground: oklch(0.985 0 0);
 
@@ -226,9 +226,73 @@ html{
 
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.73 0.14 215);
+} */
+
+:root {
+  --ai-blue: oklch(62.3% 0.214 259.815);
+  --ai-violet: oklch(0.6 0.19 290);
+  --ai-cyan: oklch(0.82 0.11 210);
+  --ai-dark: oklch(25.7% 0.09 281.288);
+  --ai-night: oklch(0.21 0.03 275);
 }
 
+/* Gradient text */
+.ai-text-gradient {
+  background-image: linear-gradient(100deg, var(--ai-blue), var(--ai-violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ai-text-gradient-dark {
+  background-image: linear-gradient(100deg, oklch(0.8 0.12 240), oklch(0.76 0.15 295));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ai-accent-dark { color: oklch(0.78 0.13 250); }
 
+/* Ambient mesh (very soft) */
+.ai-mesh-light {
+  background:
+    radial-gradient(48rem 26rem at 12% -8%, oklch(62.3% 0.214 259.8 / 0.1), transparent 65%),
+    radial-gradient(42rem 24rem at 100% 0%, oklch(0.6 0.19 290 / 0.08), transparent 65%);
+}
+.ai-mesh-dark {
+  background:
+    radial-gradient(48rem 28rem at 10% -10%, oklch(62.3% 0.214 259.8 / 0.22), transparent 65%),
+    radial-gradient(44rem 26rem at 105% 15%, oklch(0.6 0.19 290 / 0.18), transparent 65%);
+}
+
+/* Fine grid, faded toward the edges */
+.ai-grid {
+  background-image:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+@media (min-width: 768px) {
+  .ai-grid { background-size: 64px 64px; }
+}
+
+/* Thin gradient line */
+.ai-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, oklch(62.3% 0.214 259.8 / 0.5), transparent);
+}
+
+/* Tech-stack marquee (seamless: two identical groups, -50%) */
+@keyframes ai-marquee { to { transform: translateX(-50%); } }
+.ai-marquee { display: flex; width: max-content; animation: ai-marquee 48s linear infinite; }
+.ai-marquee-rev { animation-direction: reverse; animation-duration: 58s; }
+.ai-marquee-wrap:hover .ai-marquee { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-marquee { animation: none; width: auto; justify-content: center; }
+  .ai-marquee > div { flex-wrap: wrap; justify-content: center; padding-right: 0; }
+  .ai-marquee > div[aria-hidden="true"] { display: none; }
+}
 
 @layer base {
   * {
@@ -345,3 +409,141 @@ html{
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: color-mix(in oklch, var(--secondary) 85%, black);
 }
+
+
+
+/* =========================================================
+   SERVICES HERO — 3D ANIMATIONS
+========================================================= */
+
+@keyframes servicesHeroRotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes servicesHeroOrbit {
+  from {
+    transform: translate(-50%, -50%) rotateX(68deg) rotateZ(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotateX(68deg) rotateZ(360deg);
+  }
+}
+
+@keyframes servicesHeroOrbitReverse {
+  from {
+    transform: translate(-50%, -50%) rotateY(65deg) rotateZ(360deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotateY(65deg) rotateZ(0deg);
+  }
+}
+
+@keyframes servicesHeroFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotateZ(0deg);
+  }
+
+  50% {
+    transform: translateY(-14px) rotateZ(3deg);
+  }
+}
+
+@keyframes servicesHeroCardFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes servicesHeroCardFloatReverse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(9px);
+  }
+}
+
+
+/* =========================================================
+   ANIMATION CLASSES
+========================================================= */
+
+.services-hero-rotate {
+  animation: servicesHeroRotate 18s linear infinite;
+}
+
+.services-hero-orbit {
+  animation: servicesHeroOrbit 10s linear infinite;
+}
+
+.services-hero-orbit-reverse {
+  animation: servicesHeroOrbitReverse 12s linear infinite;
+}
+
+.services-hero-float {
+  animation: servicesHeroFloat 6s ease-in-out infinite;
+}
+
+.services-hero-card-float {
+  animation: servicesHeroCardFloat 5s ease-in-out infinite;
+}
+
+.services-hero-card-float-reverse {
+  animation: servicesHeroCardFloatReverse 6s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .services-hero-rotate,
+  .services-hero-orbit,
+  .services-hero-orbit-reverse,
+  .services-hero-float,
+  .services-hero-card-float,
+  .services-hero-card-float-reverse {
+    animation: none !important;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 639px) {
+  .services-hero-float {
+    animation-duration: 7s;
+  }
+
+  .services-hero-rotate {
+    animation-duration: 22s;
+  }
+
+  .services-hero-orbit {
+    animation-duration: 13s;
+  }
+
+  .services-hero-orbit-reverse {
+    animation-duration: 15s;
+  }
+}
+

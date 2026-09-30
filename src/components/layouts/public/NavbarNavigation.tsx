@@ -1,8 +1,8 @@
-
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { MouseEventHandler } from "react";
 
 import { PUBLIC_NAVIGATION } from "@/config/navigation";
 import { cn } from "@/lib/utils";
@@ -26,6 +26,27 @@ export default function NavbarNavigation({
     return pathname.startsWith(href);
   };
 
+  const handleScheduleClick: MouseEventHandler<HTMLAnchorElement> = (
+    event,
+  ) => {
+    // Homepage হলে page navigation বন্ধ করে
+    // সরাসরি CTA section-এ smooth scroll করবে
+    if (pathname === "/") {
+      event.preventDefault();
+
+      const section = document.getElementById("contact");
+
+      if (section) {
+        section.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+
+      onNavigate?.();
+    }
+  };
+
   return (
     <nav
       aria-label="Primary Navigation"
@@ -42,36 +63,37 @@ export default function NavbarNavigation({
             >
               <Link
                 href={item.href}
-                {...(onNavigate
-                  ? { onClick: onNavigate }
-                  : {})}
+                {...(onNavigate ? { onClick: onNavigate } : {})}
                 {...(active
                   ? { "aria-current": "page" as const }
                   : {})}
                 className={cn(
-                  "group relative inline-flex h-12 items-center justify-center",
-                  "rounded-xl px-5",
+                  "group relative inline-flex h-11 items-center justify-center",
+                  "rounded-xl px-4.5",
                   "whitespace-nowrap",
-                  "text-base lg:text-[17px]",
-                  "font-semibold tracking-tight",
-                  "transition-all duration-300",
-                  "focus-visible:outline-none",
-                  "focus-visible:ring-2 focus-visible:ring-primary/30",
+                  "text-[15px] lg:text-[16px]",
+                  "font-semibold tracking-[-0.01em]",
                   active
                     ? "text-secondary"
-                    : "text-foreground hover:text-secondary",
+                    : "text-foreground/75 hover:text-secondary",
+                  "transition-colors duration-300",
+                  "focus-visible:outline-none",
+                  "focus-visible:ring-2",
+                  "focus-visible:ring-secondary/25",
                 )}
               >
                 {item.label}
 
-                {/* Active Indicator */}
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute bottom-2 left-1/2 h-0.5 -translate-x-1/2 rounded-full bg-secondary transition-all duration-300",
+                    "absolute bottom-1.5 left-1/2",
+                    "h-[2px] -translate-x-1/2",
+                    "rounded-full bg-secondary",
+                    "transition-all duration-300",
                     active
-                      ? "w-8 opacity-100"
-                      : "w-0 opacity-0 group-hover:w-6 group-hover:opacity-100",
+                      ? "w-7 opacity-100"
+                      : "w-0 opacity-0 group-hover:w-5 group-hover:opacity-100",
                   )}
                 />
               </Link>
@@ -79,30 +101,42 @@ export default function NavbarNavigation({
           );
         })}
 
-        <li className="mt-3 lg:mt-0 lg:ml-3">
+        {/* Schedule a Call */}
+        <li className="mt-3 lg:ml-2 lg:mt-0">
           <Link
-            href="/contact"
-            className={cn(
-              "inline-flex h-11 items-center justify-center",
-              "rounded-xl",
-              "bg-secondary",
-              "px-6",
-              "text-sm",
-              "font-semibold",
-              "text-secondary-foreground",
-              "shadow-lg shadow-secondary/20",
-              "transition-all duration-300",
-              "hover:-translate-y-0.5",
-              "hover:bg-secondary/90",
-              "focus-visible:outline-none",
-              "focus-visible:ring-2 focus-visible:ring-secondary/30",
-            )}
+            href="/#contact"
+            onClick={handleScheduleClick}
+            className="
+              group
+              inline-flex h-11
+              items-center justify-center
+              gap-2
+              rounded-xl
+              bg-secondary
+              px-5.5
+              text-sm
+              font-semibold
+              text-secondary-foreground
+              shadow-[0_8px_24px_-8px]
+              shadow-secondary/45
+              transition-all
+              duration-300
+              hover:-translate-y-0.5
+              hover:bg-secondary/90
+              hover:shadow-[0_12px_28px_-8px]
+              hover:shadow-secondary/50
+              focus-visible:outline-none
+              focus-visible:ring-2
+              focus-visible:ring-secondary/30
+              focus-visible:ring-offset-2
+            "
           >
-            Get Started
+            <span className="text-[17px]">
+              Schedule a Call
+            </span>
           </Link>
         </li>
       </ul>
     </nav>
   );
 }
-

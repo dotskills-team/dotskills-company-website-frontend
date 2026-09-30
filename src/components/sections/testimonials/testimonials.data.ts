@@ -55,7 +55,7 @@ export const testimonials: TestimonialGroup[] = [
         projectUrl: "#",
 
         review:
-          "The dotSkills team delivered an outstanding product with exceptional attention to detail. Communication was smooth throughout the project, deadlines were always met, and the final solution exceeded our expectations.",
+          "The dotSkills team delivered an outstanding product with exceptional attention to detail.",
       },
 
       {
@@ -83,7 +83,7 @@ export const testimonials: TestimonialGroup[] = [
         projectUrl: "#",
 
         review:
-          "Working with dotSkills was an excellent experience. Their development process was organized, transparent and highly collaborative.",
+          "Working with dotSkills was an excellent experience. Their development process was organized,highly collaborative.",
       },
     ],
   },
@@ -117,7 +117,7 @@ export const testimonials: TestimonialGroup[] = [
         projectUrl: "#",
 
         review:
-          "From UI/UX design to deployment every step was handled professionally. The team transformed our vision into a premium product.",
+          "From UI/UX design to deployment every step was handled professionally. The team transformed our vision.",
       },
 
       {
