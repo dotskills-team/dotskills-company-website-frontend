@@ -1,12 +1,23 @@
-import type { BlogPostFilters } from '@/types/blog';
+import type { BlogPostFilters } from "@/types/blog";
+
+/* Built from standalone functions (no self-reference => no circular type errors) */
+
+const blogAll = ["blog"] as const;
+const blogLists = () => [...blogAll, "list"] as const;
+const blogDetails = () => [...blogAll, "detail"] as const;
+const blogSlugs = () => [...blogDetails(), "slug"] as const;
 
 export const queryKeys = {
   blog: {
-    all: ['blog'] as const,
-    lists: () => [...queryKeys.blog.all, 'list'] as const,
-    list: (filters: BlogPostFilters) => [...queryKeys.blog.lists(), filters] as const,
-    details: () => [...queryKeys.blog.all, 'detail'] as const,
-    detail: (id: string) => [...queryKeys.blog.details(), id] as const,
-    slug: (slug: string) => [...queryKeys.blog.details(), 'slug', slug] as const,
+    all: blogAll,
+    lists: blogLists,
+    list: (filters: BlogPostFilters) => [...blogLists(), filters] as const,
+    details: blogDetails,
+    detail: (id: string) => [...blogDetails(), id] as const,
+    slugs: blogSlugs,
+    slug: (slug: string) => [...blogSlugs(), slug] as const,
+  },
+  session: {
+    me: () => ["session", "me"] as const,
   },
 };

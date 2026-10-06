@@ -48,14 +48,13 @@ export default function NavbarBrand({
         />
       </div>
 
-      {/* Brand Text */}
       <div className="flex flex-col justify-center leading-none">
         <span
           className="
             text-[25px]
             font-bold
             tracking-[-0.04em]
-            text-[oklch(48.8%_0.243_264.376)]
+            text-foreground
             transition-colors
             duration-300
             group-hover:text-[oklch(48.8%_0.243_264.376)]
@@ -63,8 +62,6 @@ export default function NavbarBrand({
         >
           DotSkills
         </span>
-
-       
       </div>
     </Link>
   );

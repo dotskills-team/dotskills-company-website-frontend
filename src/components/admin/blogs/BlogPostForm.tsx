@@ -2,18 +2,23 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import {
-  ImageIcon,
-  Loader2,
-  Trash2,
-  Upload,
-  X,
-} from "lucide-react";
 
+import { ErrorState } from "@/components/admin/ErrorState";
+import { AppButton } from "@/components/common/appbutton";
+import { FormField } from "@/components/common/FormField";
+import { SectionCard } from "@/components/common/SectionCard";
+import { ApiError } from "@/lib/api/client";
+import {
+  useBlogPostById,
+  useCreateBlogPost,
+  useUpdateBlogPost,
+} from "@/lib/queries/blog.queries";
+import { getErrorMessage } from "@/lib/utils/error";
+import { slugify } from "@/lib/utils/slugify";
+import { getBlogFormErrors } from "@/lib/validations/blog.error";
 import {
   blogPostFormSchema,
   toApiPayload,
@@ -22,15 +27,7 @@ import {
   type BlogPostFormInput,
 } from "@/lib/validations/blog.schema";
 
-import type { BlogImage } from "@/types/blog";
-
-import { mediaApi } from "@/lib/api/media.api";
-
-import {
-  useBlogPostById,
-  useCreateBlogPost,
-  useUpdateBlogPost,
-} from "@/lib/queries/blog.queries";
+import { CoverImageUploader } from "@/components/common/CoverImageUploader";
 
 interface BlogPostFormProps {
   mode: "create" | "edit";
@@ -38,692 +35,314 @@ interface BlogPostFormProps {
   onSuccess?: () => void;
 }
 
-const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+const LIST_ROUTE = "/admin/blogs";
 
-const ALLOWED_IMAGE_TYPES = [
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/gif",
-];
+const DEFAULT_VALUES: BlogPostFormInput = {
+  slug: "",
+  title: "",
+  excerpt: "",
+  category: "",
+  tags: "",
+  coverImage: null,
+  authorName: "",
+  authorRole: "",
+  authorInitials: "",
+  authorBio: "",
+  publishedAt: "",
+};
 
-export default function BlogPostForm({
-  mode,
-  postId,
-  onSuccess,
-}: BlogPostFormProps) {
-  const router = useRouter();
-
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-
-  /* ─────────────────────────────
-     BLOG DATA
-  ───────────────────────────── */
-
-  const {
-    data: post,
-    isLoading: isPostLoading,
-  } = useBlogPostById(
-    postId ?? "",
-    mode === "edit" && Boolean(postId),
+function FormSkeleton() {
+  return (
+    <div className="space-y-6" aria-busy="true" aria-label="Loading form">
+      {[260, 280, 220].map((height) => (
+        <div key={height} className="ui-skeleton" style={{ height }} />
+      ))}
+    </div>
   );
+}
 
-  /* ─────────────────────────────
-     MUTATIONS
-  ───────────────────────────── */
+export default function BlogPostForm({ mode, postId, onSuccess }: BlogPostFormProps) {
+  const router = useRouter();
+  const isEdit = mode === "edit";
 
+  const [isUploading, setIsUploading] = useState(false);
+  const hydratedRef = useRef(false);
+
+  /* ───────── data & mutations ───────── */
+
+  const postQuery = useBlogPostById(postId ?? "", isEdit && Boolean(postId));
   const createMutation = useCreateBlogPost();
   const updateMutation = useUpdateBlogPost();
 
-  /* ─────────────────────────────
-     IMAGE STATE
-  ───────────────────────────── */
-
-  const [coverImage, setCoverImage] =
-    useState<BlogImage | null>(null);
-
-  const [isUploadingImage, setIsUploadingImage] =
-    useState(false);
-
-  /* ─────────────────────────────
-     FORM
-  ───────────────────────────── */
+  /* ───────── form ───────── */
 
   const {
     register,
     handleSubmit,
     reset,
     setValue,
-    formState: {
-      errors,
-      isSubmitting,
-    },
+    setError,
+    watch,
+    control,
+    formState: { errors, isSubmitting, dirtyFields },
   } = useForm<BlogPostFormInput, unknown, BlogPostFormData>({
     resolver: zodResolver(blogPostFormSchema),
-
-    defaultValues: {
-      slug: "",
-      title: "",
-      excerpt: "",
-      category: "",
-      tags: "",
-      coverImage: "",
-      authorName: "",
-      authorRole: "",
-      authorInitials: "",
-      authorBio: "",
-      publishedAt: "",
-    },
+    defaultValues: DEFAULT_VALUES,
   });
 
-  /* ─────────────────────────────
-     EDIT MODE INITIALIZATION
-  ───────────────────────────── */
+  /* Fill the form ONCE when the post arrives (refetches must not wipe edits) */
+  useEffect(() => {
+    if (!isEdit || !postQuery.data || hydratedRef.current) return;
+
+    reset(toFormData(postQuery.data));
+    hydratedRef.current = true;
+  }, [isEdit, postQuery.data, reset]);
+
+  /* Auto-generate the slug from the title until the user edits the slug */
+  const title = watch("title");
+  const isSlugDirty = Boolean(dirtyFields.slug);
 
   useEffect(() => {
-    if (mode !== "edit" || !post) {
-      return;
-    }
+    if (isEdit || isSlugDirty) return;
+    setValue("slug", slugify(title ?? ""));
+  }, [isEdit, isSlugDirty, title, setValue]);
 
-    reset(toFormData(post));
+  /* ───────── submit ───────── */
 
-    setCoverImage(post.coverImage);
+  const isSaving =
+    isSubmitting || createMutation.isPending || updateMutation.isPending;
 
-    setValue("coverImage", post.coverImage.url, {
-      shouldValidate: true,
-    });
-  }, [
-    mode,
-    post,
-    reset,
-    setValue,
-  ]);
+  /** Shows backend field errors under the inputs; returns how many were mapped. */
+  const showServerFieldErrors = (error: unknown): number => {
+    if (!(error instanceof ApiError)) return 0;
 
-  /* ─────────────────────────────
-     IMAGE UPLOAD
-  ───────────────────────────── */
+    const fieldErrors = getBlogFormErrors(error);
 
-  const handleImageUpload = async (
-    event: React.ChangeEvent<HTMLInputElement>,
-  ) => {
-    const file = event.target.files?.[0];
+    fieldErrors.forEach(({ field, message }) =>
+      setError(field, { type: "server", message }),
+    );
 
-    if (!file) {
-      return;
-    }
-
-    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
-      toast.error(
-        "Invalid image format. Use JPG, PNG, WEBP or GIF.",
-      );
-
-      event.target.value = "";
-      return;
-    }
-
-    if (file.size > MAX_IMAGE_SIZE) {
-      toast.error(
-        "Image size must be 5MB or less.",
-      );
-
-      event.target.value = "";
-      return;
-    }
-
-    try {
-      setIsUploadingImage(true);
-
-      const uploadedImage =
-        await mediaApi.uploadBlogImage(file);
-
-      setCoverImage(uploadedImage);
-
-      setValue("coverImage", uploadedImage.url, {
-        shouldDirty: true,
-        shouldTouch: true,
-        shouldValidate: true,
-      });
-
-      toast.success(
-        "Cover image uploaded successfully.",
-      );
-    } catch (error) {
-      console.error(
-        "Cover image upload failed:",
-        error,
-      );
-
-      toast.error(
-        "Failed to upload image. Please try again.",
-      );
-    } finally {
-      setIsUploadingImage(false);
-
-      event.target.value = "";
-    }
+    return fieldErrors.length;
   };
 
-  /* ─────────────────────────────
-     REMOVE IMAGE
-  ───────────────────────────── */
-
-  const handleRemoveImage = () => {
-    setCoverImage(null);
-
-    setValue("coverImage", "", {
-      shouldDirty: true,
-      shouldTouch: true,
-      shouldValidate: true,
-    });
-
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
-  };
-
-  /* ─────────────────────────────
-     SUBMIT
-  ───────────────────────────── */
-
-  const onSubmit = async (
-    values: BlogPostFormData,
-  ) => {
-    if (!coverImage) {
-      toast.error("Please upload a cover image.");
-      return;
-    }
-
+  const onSubmit = async (values: BlogPostFormData) => {
     try {
-      const payload = toApiPayload(
-        values,
-        coverImage,
-      );
+      const payload = toApiPayload(values);
 
-      /* ─────────────────────
-         CREATE
-      ───────────────────── */
+      if (isEdit) {
+        if (!postId) {
+          toast.error("Blog post ID is missing.");
+          return;
+        }
 
-      if (mode === "create") {
+        await updateMutation.mutateAsync({ id: postId, payload });
+        toast.success("Blog post updated successfully.");
+      } else {
         await createMutation.mutateAsync(payload);
-
-        toast.success(
-          "Blog post created successfully.",
-        );
-
-        onSuccess?.();
-
-        setTimeout(() => {
-          router.push("/admin/blogs");
-        }, 800);
-
-        return;
+        toast.success("Blog post created successfully.");
       }
-
-      /* ─────────────────────
-         UPDATE
-      ───────────────────── */
-
-      if (!postId) {
-        toast.error("Blog post ID is missing.");
-        return;
-      }
-
-      await updateMutation.mutateAsync({
-        id: postId,
-        payload,
-      });
-
-      toast.success(
-        "Blog post updated successfully.",
-      );
 
       onSuccess?.();
-
-      setTimeout(() => {
-        router.push("/admin/blogs");
-      }, 800);
+      router.push(LIST_ROUTE);
     } catch (error) {
-      console.error(
-        "Blog post save failed:",
-        error,
-      );
+      const mappedFields = showServerFieldErrors(error);
+      const isConflict = error instanceof ApiError && error.statusCode === 409;
 
       toast.error(
-        mode === "create"
-          ? "Failed to create blog post. Please try again."
-          : "Failed to update blog post. Please try again.",
+        mappedFields > 0 && !isConflict
+          ? "Please fix the highlighted fields."
+          : getErrorMessage(
+              error,
+              isEdit
+                ? "Failed to update blog post. Please try again."
+                : "Failed to create blog post. Please try again.",
+            ),
       );
     }
   };
 
-  /* ─────────────────────────────
-     BUSY STATE
-  ───────────────────────────── */
+  /* ───────── loading / error (edit mode) ───────── */
 
-  const busy =
-    isSubmitting ||
-    createMutation.isPending ||
-    updateMutation.isPending ||
-    isUploadingImage;
+  if (isEdit && postQuery.isLoading) {
+    return <FormSkeleton />;
+  }
 
-  /* ─────────────────────────────
-     EDIT LOADING
-  ───────────────────────────── */
+  if (isEdit && postQuery.isError) {
+    const notFound =
+      postQuery.error instanceof ApiError && postQuery.error.statusCode === 404;
 
-  if (
-    mode === "edit" &&
-    isPostLoading
-  ) {
     return (
-      <div className="flex min-h-[400px] items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin" />
-      </div>
+      <ErrorState
+        title={notFound ? "Post not found" : "Unable to load this post"}
+        message={
+          notFound
+            ? "This blog post doesn't exist or has been removed."
+            : getErrorMessage(postQuery.error)
+        }
+        onRetry={notFound ? () => router.push(LIST_ROUTE) : () => void postQuery.refetch()}
+        retrying={postQuery.isFetching}
+      />
     );
   }
 
-  /* ─────────────────────────────
-     FORM
-  ───────────────────────────── */
+  /* ───────── render ───────── */
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="space-y-8"
-    >
-      {/* ─────────────────────────
-          BASIC INFORMATION
-      ───────────────────────── */}
-
-      <section className="rounded-2xl border bg-white p-6 shadow-sm">
-        <div className="mb-6">
-          <h2 className="text-lg font-semibold text-gray-900">
-            Basic Information
-          </h2>
-
-          <p className="mt-1 text-sm text-gray-500">
-            Add the main information for your blog post.
-          </p>
-        </div>
-
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
+      {/* Basic information */}
+      <SectionCard
+        title="Basic information"
+        description="Title, URL slug and a short summary shown in listings."
+      >
         <div className="grid gap-5 md:grid-cols-2">
-          {/* Title */}
-
-          <div>
-            <label className="mb-2 block text-sm font-medium">
-              Title
-            </label>
-
+          <FormField label="Title" htmlFor="title" required error={errors.title?.message}>
             <input
+              id="title"
               {...register("title")}
-              className="w-full rounded-xl border px-4 py-3 outline-none transition focus:border-black"
+              className="ui-input"
               placeholder="Enter blog title"
+              aria-invalid={Boolean(errors.title)}
             />
+          </FormField>
 
-            {errors.title && (
-              <p className="mt-1 text-sm text-red-500">
-                {errors.title.message}
-              </p>
-            )}
-          </div>
-
-          {/* Slug */}
-
-          <div>
-            <label className="mb-2 block text-sm font-medium">
-              Slug
-            </label>
-
+          <FormField
+            label="Slug"
+            htmlFor="slug"
+            required
+            error={errors.slug?.message}
+            hint={isEdit ? undefined : "Generated from the title. You can edit it."}
+          >
             <input
+              id="slug"
               {...register("slug")}
-              className="w-full rounded-xl border px-4 py-3 outline-none transition focus:border-black"
+              className="ui-input"
               placeholder="blog-post-slug"
+              aria-invalid={Boolean(errors.slug)}
             />
+          </FormField>
 
-            {errors.slug && (
-              <p className="mt-1 text-sm text-red-500">
-                {errors.slug.message}
-              </p>
-            )}
-          </div>
-
-          {/* Category */}
-
-          <div>
-            <label className="mb-2 block text-sm font-medium">
-              Category
-            </label>
-
+          <FormField label="Category" htmlFor="category" required error={errors.category?.message}>
             <input
+              id="category"
               {...register("category")}
-              className="w-full rounded-xl border px-4 py-3 outline-none transition focus:border-black"
+              className="ui-input"
               placeholder="Technology"
+              aria-invalid={Boolean(errors.category)}
             />
+          </FormField>
 
-            {errors.category && (
-              <p className="mt-1 text-sm text-red-500">
-                {errors.category.message}
-              </p>
-            )}
-          </div>
-
-          {/* Published Date */}
-
-          <div>
-            <label className="mb-2 block text-sm font-medium">
-              Published Date
-            </label>
-
+          <FormField label="Published date" htmlFor="publishedAt" required error={errors.publishedAt?.message}>
             <input
+              id="publishedAt"
               type="date"
               {...register("publishedAt")}
-              className="w-full rounded-xl border px-4 py-3 outline-none transition focus:border-black"
+              className="ui-input"
+              aria-invalid={Boolean(errors.publishedAt)}
             />
-
-            {errors.publishedAt && (
-              <p className="mt-1 text-sm text-red-500">
-                {errors.publishedAt.message}
-              </p>
-            )}
-          </div>
+          </FormField>
         </div>
 
-        {/* Excerpt */}
-
-        <div className="mt-5">
-          <label className="mb-2 block text-sm font-medium">
-            Excerpt
-          </label>
-
+        <FormField className="mt-5" label="Excerpt" htmlFor="excerpt" required error={errors.excerpt?.message}>
           <textarea
-            {...register("excerpt")}
+            id="excerpt"
             rows={4}
-            className="w-full rounded-xl border px-4 py-3 outline-none transition focus:border-black"
-            placeholder="Write a short description of the blog post..."
+            {...register("excerpt")}
+            className="ui-input"
+            placeholder="Write a short description of the blog post…"
+            aria-invalid={Boolean(errors.excerpt)}
           />
+        </FormField>
 
-          {errors.excerpt && (
-            <p className="mt-1 text-sm text-red-500">
-              {errors.excerpt.message}
-            </p>
-          )}
-        </div>
-
-        {/* Tags */}
-
-        <div className="mt-5">
-          <label className="mb-2 block text-sm font-medium">
-            Tags
-          </label>
-
+        <FormField
+          className="mt-5"
+          label="Tags"
+          htmlFor="tags"
+          error={errors.tags?.message}
+          hint="Separate tags with commas (maximum 10)."
+        >
           <input
+            id="tags"
             {...register("tags")}
-            className="w-full rounded-xl border px-4 py-3 outline-none transition focus:border-black"
+            className="ui-input"
             placeholder="Next.js, React, TypeScript"
+            aria-invalid={Boolean(errors.tags)}
           />
+        </FormField>
+      </SectionCard>
 
-          <p className="mt-1 text-xs text-gray-500">
-            Separate multiple tags with commas.
-          </p>
-
-          {errors.tags && (
-            <p className="mt-1 text-sm text-red-500">
-              {errors.tags.message}
-            </p>
+      {/* Cover image */}
+      <SectionCard title="Cover image" description="The main image displayed with this blog post.">
+        <Controller
+          control={control}
+          name="coverImage"
+          render={({ field, fieldState }) => (
+            <CoverImageUploader
+              value={field.value}
+              onChange={field.onChange}
+              onUploadingChange={setIsUploading}
+              error={fieldState.error?.message}
+              disabled={isSaving}
+            />
           )}
-        </div>
-      </section>
-
-      {/* ─────────────────────────
-          COVER IMAGE
-      ───────────────────────── */}
-
-      <section className="rounded-2xl border bg-white p-6 shadow-sm">
-        <div className="mb-6">
-          <h2 className="text-lg font-semibold text-gray-900">
-            Cover Image
-          </h2>
-
-          <p className="mt-1 text-sm text-gray-500">
-            Upload the main image for this blog post.
-          </p>
-        </div>
-
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="image/jpeg,image/png,image/webp,image/gif"
-          onChange={handleImageUpload}
-          className="hidden"
         />
+      </SectionCard>
 
-        {!coverImage ? (
-          <button
-            type="button"
-            disabled={isUploadingImage}
-            onClick={() =>
-              fileInputRef.current?.click()
-            }
-            className="flex min-h-[220px] w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50 px-6 transition hover:border-gray-500 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {isUploadingImage ? (
-              <>
-                <Loader2 className="mb-3 h-8 w-8 animate-spin text-gray-500" />
-
-                <span className="text-sm font-medium text-gray-700">
-                  Uploading image...
-                </span>
-              </>
-            ) : (
-              <>
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-sm">
-                  <Upload className="h-5 w-5 text-gray-700" />
-                </div>
-
-                <span className="text-sm font-semibold text-gray-900">
-                  Click to upload cover image
-                </span>
-
-                <span className="mt-1 text-xs text-gray-500">
-                  JPG, PNG, WEBP or GIF • Maximum 5MB
-                </span>
-              </>
-            )}
-          </button>
-        ) : (
-          <div className="overflow-hidden rounded-2xl border">
-            <div className="relative aspect-[16/8] w-full bg-gray-100">
-              <Image
-                src={coverImage.url}
-                alt="Blog cover preview"
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 800px"
-              />
-
-              <div className="absolute right-3 top-3">
-                <button
-                  type="button"
-                  onClick={handleRemoveImage}
-                  disabled={busy}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white/95 shadow-md transition hover:bg-white disabled:opacity-50"
-                  aria-label="Remove cover image"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between gap-4 p-4">
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <ImageIcon className="h-4 w-4 shrink-0 text-gray-500" />
-
-                  <p className="truncate text-sm font-medium text-gray-900">
-                    {coverImage.publicId}
-                  </p>
-                </div>
-
-                <p className="mt-1 text-xs text-gray-500">
-                  {coverImage.width &&
-                  coverImage.height
-                    ? `${coverImage.width} × ${coverImage.height} · `
-                    : ""}
-
-                  {coverImage.format
-                    ? `${coverImage.format.toUpperCase()} · `
-                    : ""}
-
-                  {coverImage.bytes
-                    ? `${Math.round(
-                        coverImage.bytes / 1024,
-                      )} KB`
-                    : ""}
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={handleRemoveImage}
-                disabled={busy}
-                className="flex shrink-0 items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50 disabled:opacity-50"
-              >
-                <Trash2 className="h-4 w-4" />
-                Remove
-              </button>
-            </div>
-          </div>
-        )}
-
-        {errors.coverImage && (
-          <p className="mt-2 text-sm text-red-500">
-            {errors.coverImage.message}
-          </p>
-        )}
-      </section>
-
-      {/* ─────────────────────────
-          AUTHOR
-      ───────────────────────── */}
-
-      <section className="rounded-2xl border bg-white p-6 shadow-sm">
-        <div className="mb-6">
-          <h2 className="text-lg font-semibold text-gray-900">
-            Author
-          </h2>
-
-          <p className="mt-1 text-sm text-gray-500">
-            Add the author information displayed with the article.
-          </p>
-        </div>
-
+      {/* Author */}
+      <SectionCard title="Author" description="Author details displayed with the article.">
         <div className="grid gap-5 md:grid-cols-2">
-          {/* Name */}
-
-          <div>
-            <label className="mb-2 block text-sm font-medium">
-              Name
-            </label>
-
+          <FormField label="Name" htmlFor="authorName" required error={errors.authorName?.message}>
             <input
+              id="authorName"
               {...register("authorName")}
-              className="w-full rounded-xl border px-4 py-3 outline-none transition focus:border-black"
+              className="ui-input"
               placeholder="John Doe"
+              aria-invalid={Boolean(errors.authorName)}
             />
+          </FormField>
 
-            {errors.authorName && (
-              <p className="mt-1 text-sm text-red-500">
-                {errors.authorName.message}
-              </p>
-            )}
-          </div>
-
-          {/* Role */}
-
-          <div>
-            <label className="mb-2 block text-sm font-medium">
-              Role
-            </label>
-
+          <FormField label="Role" htmlFor="authorRole" required error={errors.authorRole?.message}>
             <input
+              id="authorRole"
               {...register("authorRole")}
-              className="w-full rounded-xl border px-4 py-3 outline-none transition focus:border-black"
+              className="ui-input"
               placeholder="Software Engineer"
+              aria-invalid={Boolean(errors.authorRole)}
             />
+          </FormField>
 
-            {errors.authorRole && (
-              <p className="mt-1 text-sm text-red-500">
-                {errors.authorRole.message}
-              </p>
-            )}
-          </div>
-
-          {/* Initials */}
-
-          <div>
-            <label className="mb-2 block text-sm font-medium">
-              Initials
-            </label>
-
+          <FormField label="Initials" htmlFor="authorInitials" required error={errors.authorInitials?.message}>
             <input
+              id="authorInitials"
               {...register("authorInitials")}
               maxLength={2}
-              className="w-full rounded-xl border px-4 py-3 uppercase outline-none transition focus:border-black"
+              className="ui-input uppercase"
               placeholder="JD"
+              aria-invalid={Boolean(errors.authorInitials)}
             />
+          </FormField>
 
-            {errors.authorInitials && (
-              <p className="mt-1 text-sm text-red-500">
-                {errors.authorInitials.message}
-              </p>
-            )}
-          </div>
-
-          {/* Bio */}
-
-          <div>
-            <label className="mb-2 block text-sm font-medium">
-              Bio
-            </label>
-
+          <FormField label="Bio" htmlFor="authorBio" required error={errors.authorBio?.message}>
             <textarea
-              {...register("authorBio")}
+              id="authorBio"
               rows={3}
-              className="w-full rounded-xl border px-4 py-3 outline-none transition focus:border-black"
-              placeholder="Short author biography..."
+              {...register("authorBio")}
+              className="ui-input"
+              placeholder="Short author biography…"
+              aria-invalid={Boolean(errors.authorBio)}
             />
-
-            {errors.authorBio && (
-              <p className="mt-1 text-sm text-red-500">
-                {errors.authorBio.message}
-              </p>
-            )}
-          </div>
+          </FormField>
         </div>
-      </section>
+      </SectionCard>
 
-      {/* ─────────────────────────
-          SUBMIT
-      ───────────────────────── */}
+      {/* Actions */}
+      <div className="ui-action-bar">
+        <AppButton variant="outline" onClick={() => router.push(LIST_ROUTE)} disabled={isSaving}>
+          Cancel
+        </AppButton>
 
-      <div className="flex items-center justify-end gap-3">
-        <button
-          type="submit"
-          disabled={busy}
-          className="inline-flex min-w-[150px] items-center justify-center gap-2 rounded-xl bg-black px-6 py-3 text-sm font-semibold text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {busy && (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          )}
-
-          {isUploadingImage
-            ? "Uploading..."
-            : createMutation.isPending ||
-                updateMutation.isPending
-              ? "Saving..."
-              : mode === "create"
-                ? "Create Blog Post"
-                : "Update Blog Post"}
-        </button>
+        <AppButton type="submit" loading={isSaving} disabled={isUploading} className="min-w-[10rem]">
+          {isUploading ? "Uploading…" : isSaving ? "Saving…" : isEdit ? "Update post" : "Create post"}
+        </AppButton>
       </div>
     </form>
   );

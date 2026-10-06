@@ -1,35 +1,33 @@
 "use client";
 
-import {
-  QueryClient,
-  QueryClientProvider,
-} from "@tanstack/react-query";
 import { useState } from "react";
+import type { ReactNode } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-interface QueryProviderProps {
-  children: React.ReactNode;
-}
+import { ApiError } from "@/lib/api/client";
 
-export function QueryProvider({
-  children,
-}: QueryProviderProps) {
+/** Never retry 4xx (validation, auth, not found); retry network / 5xx twice. */
+const shouldRetry = (failureCount: number, error: unknown): boolean => {
+  if (error instanceof ApiError && error.statusCode >= 400 && error.statusCode < 500) {
+    return false;
+  }
+  return failureCount < 2;
+};
+
+/**
+ * Add ONCE in the root layout (skip if your app already has a QueryClientProvider).
+ * The <Toaster /> is already in your root layout, so it is NOT added here.
+ */
+export function QueryProvider({ children }: { children: ReactNode }) {
   const [queryClient] = useState(
     () =>
       new QueryClient({
         defaultOptions: {
-          queries: {
-            staleTime: 60 * 1000,
-            gcTime: 5 * 60 * 1000,
-            retry: 1,
-            refetchOnWindowFocus: false,
-          },
+          queries: { retry: shouldRetry, refetchOnWindowFocus: false },
+          mutations: { retry: false },
         },
       }),
   );
 
-  return (
-    <QueryClientProvider client={queryClient}>
-      {children}
-    </QueryClientProvider>
-  );
+  return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
 }

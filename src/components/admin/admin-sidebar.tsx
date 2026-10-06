@@ -31,36 +31,12 @@ const navigationItems = [
     href: "/admin/blogs",
     icon: FolderKanban,
   },
-  // {
-  //   label: "Services",
-  //   href: "/admin/services",
-  //   icon: BriefcaseBusiness,
-  // },
-  // {
-  //   label: "Team",
-  //   href: "/admin/team",
-  //   icon: Users,
-  // },
-  // {
-  //   label: "Testimonials",
-  //   href: "/admin/testimonials",
-  //   icon: MessageSquareQuote,
-  // },
-  // {
-  //   label: "Pages",
-  //   href: "/admin/pages",
-  //   icon: FileText,
-  // },
-  // {
-  //   label: "Media",
-  //   href: "/admin/media",
-  //   icon: Images,
-  // },
-  // {
-  //   label: "Settings",
-  //   href: "/admin/settings",
-  //   icon: Settings,
-  // },
+  {
+    label: "Contact",
+    href: "/admin/contacts",
+    icon: BriefcaseBusiness,
+  },
+
 ];
 
 interface AdminSidebarProps {

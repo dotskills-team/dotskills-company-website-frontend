@@ -10,14 +10,13 @@ interface MediaUploadResponse {
 export const mediaApi = {
   async uploadBlogImage(file: File): Promise<BlogImage> {
     const formData = new FormData();
-
     formData.append("image", file, file.name);
 
-    const { data } =
-      await apiClient.post<MediaUploadResponse>(
-        "/media/blog-image",
-        formData,
-      );
+    const { data } = await apiClient.post<MediaUploadResponse>(
+      "/media/blog-image",
+      formData,
+      { timeout: 60_000 }, // uploads can be slower than normal requests
+    );
 
     return data.data;
   },

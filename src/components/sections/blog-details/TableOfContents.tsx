@@ -15,9 +15,7 @@ interface Heading {
   level: 2 | 3;
 }
 
-export default function TableOfContents({
-  content,
-}: TableOfContentsProps) {
+export default function TableOfContents({ content }: TableOfContentsProps) {
   const headings = useMemo<Heading[]>(() => {
     return content
       .filter(
@@ -27,7 +25,7 @@ export default function TableOfContents({
       .map((block) => ({
         id: slugifyHeading(block.text),
         text: block.text,
-        level: block.level,
+        level: block.level ?? 2,
       }));
   }, [content]);
 
@@ -75,13 +73,8 @@ export default function TableOfContents({
   }
 
   return (
-    <nav
-      aria-label="Table of contents"
-      className="sticky top-28"
-    >
-      <p className="mb-4 text-sm font-semibold text-foreground">
-        On this page
-      </p>
+    <nav aria-label="Table of contents" className="sticky top-28">
+      <p className="mb-4 text-sm font-semibold text-foreground">On this page</p>
 
       <ul className="space-y-1 border-l border-border">
         {headings.map((heading) => (

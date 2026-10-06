@@ -15,20 +15,13 @@ import {
   User,
 } from "lucide-react";
 import { useState } from "react";
-
+   import ContactFormCard from "@/components/contact/ContactFormCard";
+   import { PROJECT_TYPES, tone } from "@/components/contact//contact.shared";
 /* =========================================================
    DATA
 ========================================================= */
 
 // hue = oklch hue used to give every project type its own colour
-const PROJECT_TYPES = [
-  { label: "Web application", hue: 250 },
-  { label: "Mobile app", hue: 350 },
-  { label: "SaaS product", hue: 165 },
-  { label: "UI/UX design", hue: 60 },
-  { label: "E-commerce", hue: 90 },
-  { label: "Something else", hue: 300 },
-];
 
 const BUDGETS = ["Under $5K", "$5K – $15K", "$15K – $50K", "$50K+", "Not sure yet"];
 
@@ -57,8 +50,6 @@ const FAQS = [
   },
 ];
 
-const tone = (hue: number, l = 0.72, a = 0.16, alpha = 1) =>
-  `oklch(${l} ${a} ${hue} / ${alpha})`;
 
 const inputClass =
   "w-full rounded-xl border border-border bg-background pl-11 pr-4 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/60 hover:border-secondary/40 focus:border-secondary focus:ring-4 focus:ring-secondary/15";
@@ -299,8 +290,7 @@ export default function ContactPage() {
       ========================================================== */}
       <section className="relative z-10 -mt-32 pb-20 sm:-mt-36 sm:pb-28 lg:-mt-44">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-[1.45fr_0.75fr] lg:items-start lg:gap-8 lg:px-8">
-          {/* ---------------- FORM CARD ---------------- */}
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-2xl shadow-secondary/10 sm:p-10">
+          <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-3 shadow-2xl shadow-secondary/10 sm:p-10">
             <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-secondary via-primary to-secondary" />
             <div className="pointer-events-none absolute -right-20 -top-20 size-56 rounded-full bg-secondary/10 blur-3xl" />
 
@@ -328,136 +318,7 @@ export default function ContactPage() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="relative space-y-9">
-                <div>
-                  <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-                    Start your project
-                  </h2>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    It takes about two minutes. Fields marked * are required.
-                  </p>
-                </div>
-
-                {/* Project type */}
-                <fieldset>
-                  <legend className="text-sm font-semibold">What do you need? *</legend>
-
-                  <div className="mt-3 flex flex-wrap gap-2.5">
-                    {PROJECT_TYPES.map((t) => {
-                      const active = types.includes(t.label);
-                      return (
-                        <button
-                          key={t.label}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => toggleType(t.label)}
-                          className="inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary/20"
-                          style={
-                            active
-                              ? {
-                                  borderColor: tone(t.hue, 0.65, 0.16),
-                                  backgroundColor: tone(t.hue, 0.72, 0.16, 0.14),
-                                }
-                              : undefined
-                          }
-                        >
-                          <span
-                            className="flex size-4 items-center justify-center rounded-full"
-                            style={{ backgroundColor: tone(t.hue, 0.7, 0.16) }}
-                          >
-                            {active && <Check className="size-2.5 text-white" strokeWidth={4} />}
-                          </span>
-                          <span className={active ? "text-foreground" : "text-muted-foreground"}>
-                            {t.label}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {error && (
-                    <p className="mt-3 text-sm text-destructive" role="alert">
-                      {error}
-                    </p>
-                  )}
-                </fieldset>
-
-                {/* Budget */}
-                <fieldset>
-                  <legend className="text-sm font-semibold">Estimated budget</legend>
-
-                  <div
-                    role="radiogroup"
-                    aria-label="Estimated budget"
-                    className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5"
-                  >
-                    {BUDGETS.map((b) => {
-                      const active = budget === b;
-                      return (
-                        <button
-                          key={b}
-                          type="button"
-                          role="radio"
-                          aria-checked={active}
-                          onClick={() => setBudget(active ? "" : b)}
-                          className={`h-11 rounded-xl border px-2 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary/20 ${
-                            active
-                              ? "border-transparent bg-gradient-to-r from-secondary to-primary text-white shadow-lg shadow-secondary/25"
-                              : "border-border text-muted-foreground hover:-translate-y-0.5 hover:border-secondary/50 hover:text-foreground"
-                          }`}
-                        >
-                          {b}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </fieldset>
-
-                {/* Details */}
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field id="name" label="Full name *" icon={<User className="size-4" />}>
-                    <input id="name" name="name" type="text" required autoComplete="name" placeholder="John Doe" className={`h-12 ${inputClass}`} />
-                  </Field>
-
-                  <Field id="email" label="Email address *" icon={<Mail className="size-4" />}>
-                    <input id="email" name="email" type="email" required autoComplete="email" placeholder="john@company.com" className={`h-12 ${inputClass}`} />
-                  </Field>
-
-                  <Field id="phone" label="Phone number" icon={<Phone className="size-4" />}>
-                    <input id="phone" name="phone" type="tel" autoComplete="tel" placeholder="+880 1XXX-XXXXXX" className={`h-12 ${inputClass}`} />
-                  </Field>
-
-                  <Field id="company" label="Company" icon={<Building2 className="size-4" />}>
-                    <input id="company" name="company" type="text" autoComplete="organization" placeholder="Your company" className={`h-12 ${inputClass}`} />
-                  </Field>
-                </div>
-
-                <Field id="message" label="Tell us about your project *" icon={<MessageSquare className="size-4" />} top>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={6}
-                    required
-                    placeholder="What are you building? What problem should it solve? Any deadline or links we should see?"
-                    className={`resize-y py-3 ${inputClass}`}
-                  />
-                </Field>
-
-                <div className="flex flex-col gap-5 border-t border-border pt-7 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="max-w-xs text-xs leading-5 text-muted-foreground">
-                    By sending this, you agree to be contacted about your
-                    inquiry. We never share your details.
-                  </p>
-
-                  <button
-                    type="submit"
-                    className="group inline-flex h-12 w-full shrink-0 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-secondary to-primary px-8 text-sm font-semibold text-white shadow-lg shadow-secondary/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary/30 sm:w-auto"
-                  >
-                    Send project brief
-                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </button>
-                </div>
-              </form>
+              <ContactFormCard/>
             )}
           </div>
 

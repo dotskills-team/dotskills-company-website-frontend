@@ -4,7 +4,7 @@ import { Menu } from "lucide-react";
 import { useState } from "react";
 
 import AdminSidebar from "@/components/admin/admin-sidebar";
-import AdminGuard from "@/components/admin/admin-guard";
+import {AdminGuard } from "@/components/admin/admin-guard";
 import { useAuth } from "../../../providers/auth-provider";
 
  

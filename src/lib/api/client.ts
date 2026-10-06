@@ -1,123 +1,189 @@
 import axios from "axios";
-import type { AxiosError, AxiosInstance } from "axios";
+import type {
+  AxiosError,
+  AxiosInstance,
+  InternalAxiosRequestConfig,
+} from "axios";
 
-export interface ApiErrorResponse {
-  success: false;
-  statusCode: number;
+/* ─────────────────────────────  Config  ───────────────────────────── */
+
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
+
+const ACCESS_TOKEN_KEY = "accessToken";
+const REQUEST_TIMEOUT_MS = 15_000;
+
+/** Where users are sent when their session cannot be restored. */
+export const LOGIN_PATH = "/login";
+
+/** Auth endpoints that must NEVER trigger a silent refresh (would loop). */
+const NO_REFRESH_PATHS = ["/auth/login", "/auth/register", "/auth/refresh"];
+
+/* ─────────────────────────────  Types  ───────────────────────────── */
+
+export interface ApiFieldError {
+  path: string;
   message: string;
-  errors?: {
-    path: string;
-    message: string;
-  }[];
 }
 
+/** Shape returned by the backend error handler. */
+export interface ApiErrorResponse {
+  success: false;
+  message: string;
+  code?: string;
+  errors?: ApiFieldError[];
+}
+
+/** Single error type used across the whole frontend. */
 export class ApiError extends Error {
-  public statusCode: number;
-  public errors?: {
-    path: string;
-    message: string;
-  }[];
+  public readonly statusCode: number;
+  public readonly errors: ApiFieldError[];
+  public readonly code: string | undefined;
 
   constructor(
     message: string,
     statusCode: number,
-    errors?: {
-      path: string;
-      message: string;
-    }[],
+    errors: ApiFieldError[] = [],
+    code?: string,
   ) {
     super(message);
+    Object.setPrototypeOf(this, new.target.prototype);
 
     this.name = "ApiError";
     this.statusCode = statusCode;
-
-    if (errors !== undefined) {
-      this.errors = errors;
-    }
+    this.errors = errors;
+    this.code = code;
   }
 }
 
+/* ─────────────────────────  Token storage  ─────────────────────────
+   After a successful login call:  tokenStorage.set(accessToken)
+   (If you keep the token in Redux instead, change ONLY get/set/clear here.) */
+
+export const tokenStorage = {
+  get: (): string | null =>
+    typeof window === "undefined"
+      ? null
+      : localStorage.getItem(ACCESS_TOKEN_KEY),
+
+  set: (token: string): void => {
+    if (typeof window !== "undefined") {
+      localStorage.setItem(ACCESS_TOKEN_KEY, token);
+    }
+  },
+
+  clear: (): void => {
+    if (typeof window !== "undefined") {
+      localStorage.removeItem(ACCESS_TOKEN_KEY);
+    }
+  },
+};
+
+/* ─────────────────────────  Axios instance  ───────────────────────── */
+
 export const apiClient: AxiosInstance = axios.create({
-  baseURL:
-    process.env.NEXT_PUBLIC_API_URL ??
-    "http://localhost:4000/api/v1",
-
-  timeout: 15000,
-
-  withCredentials: true,
+  baseURL: API_URL,
+  timeout: REQUEST_TIMEOUT_MS,
+  withCredentials: true, // sends the httpOnly refresh-token cookie
 });
 
-/**
- * Request interceptor
- *
- * - Attach access token
- * - JSON requests automatically use application/json
- * - FormData requests do NOT get a manual Content-Type
- *
- * Leaving Content-Type unset for FormData is important because
- * the browser/Axios must generate the multipart boundary.
- */
-apiClient.interceptors.request.use(
-  (config) => {
-    if (typeof window !== "undefined") {
-      const token = localStorage.getItem("accessToken");
+// No manual Content-Type: Axios sets application/json for objects and the
+// correct multipart boundary for FormData automatically.
+apiClient.interceptors.request.use((config) => {
+  const token = tokenStorage.get();
 
-      if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
-      }
-    }
+  if (token) {
+    config.headers.set("Authorization", `Bearer ${token}`);
+  }
 
-    /**
-     * Do not manually set Content-Type for FormData.
-     *
-     * Axios/browser will automatically generate:
-     *
-     * multipart/form-data; boundary=...
-     */
-    if (config.data instanceof FormData) {
-      delete config.headers["Content-Type"];
-    } else {
-      config.headers["Content-Type"] = "application/json";
-    }
+  return config;
+});
 
-    return config;
-  },
-  (error) => Promise.reject(error),
-);
+/* ───────────────────  Silent token refresh (single flight)  ─────────────────── */
 
-/**
- * Response interceptor
- */
+let refreshPromise: Promise<string> | null = null;
+
+const refreshAccessToken = (): Promise<string> => {
+  refreshPromise ??= axios
+    .post<{ data: { accessToken: string } }>(`${API_URL}/auth/refresh`, null, {
+      withCredentials: true,
+      timeout: REQUEST_TIMEOUT_MS,
+    })
+    .then((response) => {
+      const token = response.data.data.accessToken;
+      tokenStorage.set(token);
+      return token;
+    })
+    .finally(() => {
+      refreshPromise = null;
+    });
+
+  return refreshPromise;
+};
+
+const redirectToLogin = (): void => {
+  if (typeof window === "undefined") return;
+
+  const { pathname, search } = window.location;
+  if (pathname.startsWith(LOGIN_PATH)) return;
+
+  const redirectTo = encodeURIComponent(`${pathname}${search}`);
+  window.location.href = `${LOGIN_PATH}?redirectTo=${redirectTo}`;
+};
+
+const skipsRefresh = (url: string | undefined): boolean =>
+  NO_REFRESH_PATHS.some((path) => (url ?? "").includes(path));
+
+/* ─────────────────────────  Error normalisation  ───────────────────────── */
+
+const toApiError = (error: AxiosError<ApiErrorResponse>): ApiError => {
+  // No response => network down, CORS, server offline or timeout
+  if (!error.response) {
+    return new ApiError(
+      error.code === "ECONNABORTED"
+        ? "The request timed out. Please try again."
+        : "Cannot reach the server. Check your internet connection.",
+      0,
+    );
+  }
+
+  const { status, data } = error.response;
+
+  return new ApiError(
+    data?.message ?? error.message ?? "Something went wrong",
+    status,
+    data?.errors ?? [],
+    data?.code,
+  );
+};
+
+type RetriableConfig = InternalAxiosRequestConfig & { _retry?: boolean };
+
 apiClient.interceptors.response.use(
   (response) => response,
 
-  (error: AxiosError<ApiErrorResponse>) => {
-    const statusCode = error.response?.status ?? 500;
+  async (error: AxiosError<ApiErrorResponse>) => {
+    const original = error.config as RetriableConfig | undefined;
 
-    const message =
-      error.response?.data?.message ??
-      error.message ??
-      "Something went wrong";
-
-    const errors = error.response?.data?.errors;
-
+    // Expired access token => refresh once, then replay the request
     if (
-      statusCode === 401 &&
-      typeof window !== "undefined"
+      error.response?.status === 401 &&
+      original &&
+      !original._retry &&
+      !skipsRefresh(original.url)
     ) {
-      localStorage.removeItem("accessToken");
+      original._retry = true;
 
-      if (!window.location.pathname.startsWith("/login")) {
-        window.location.href = "/login";
+      try {
+        const token = await refreshAccessToken();
+        original.headers.set("Authorization", `Bearer ${token}`);
+        return await apiClient(original);
+      } catch {
+        tokenStorage.clear();
+        redirectToLogin();
       }
     }
 
-    return Promise.reject(
-      new ApiError(
-        message,
-        statusCode,
-        errors,
-      ),
-    );
+    return Promise.reject(toApiError(error));
   },
 );

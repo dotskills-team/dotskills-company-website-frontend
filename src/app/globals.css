@@ -547,3 +547,428 @@ html{
   }
 }
 
+/* =========================================================
+   ADMIN UI COMPONENTS (buttons, inputs, cards)
+   Uses global tokens: primary / secondary / destructive
+========================================================= */
+
+@layer components {
+  .admin-card {
+    @apply rounded-2xl border border-border bg-card p-6 shadow-sm;
+  }
+
+  .admin-label {
+    @apply mb-1.5 block text-sm font-medium text-foreground;
+  }
+
+  .admin-input {
+    @apply w-full rounded-xl border border-input bg-card px-4 py-2.5 text-sm
+      text-foreground outline-none transition
+      placeholder:text-muted-foreground
+      focus:border-secondary focus:ring-4 focus:ring-secondary/15;
+  }
+
+  .admin-input[aria-invalid="true"] {
+    @apply border-destructive focus:border-destructive focus:ring-destructive/15;
+  }
+
+  .admin-btn-primary,
+  .admin-btn-secondary,
+  .admin-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5
+      text-sm font-medium transition
+      focus-visible:outline-none focus-visible:ring-4
+      disabled:pointer-events-none disabled:opacity-60
+      aria-disabled:pointer-events-none aria-disabled:opacity-60;
+  }
+
+  .admin-btn-primary {
+    @apply bg-primary text-primary-foreground shadow-sm
+      hover:bg-primary/90 hover:shadow-md focus-visible:ring-primary/25;
+  }
+
+  .admin-btn-secondary {
+    @apply border border-border bg-card text-foreground
+      hover:bg-muted focus-visible:ring-secondary/20;
+  }
+
+  .admin-btn-ghost {
+    @apply rounded-lg px-2.5 py-1.5 text-xs text-muted-foreground
+      hover:bg-muted hover:text-foreground focus-visible:ring-secondary/20;
+  }
+}
+
+
+
+
+/* new update */
+/* =============================================================================
+   ADMIN UI COMPONENTS
+   Paste at the VERY END of app/globals.css.
+
+   NO new colours are defined here. Everything is built from your existing
+   tokens: --primary, --secondary, --background, --card, --border, --muted,
+   --accent, --destructive, --ring, --radius, --ai-blue, --ai-violet.
+   Change your :root colours and the whole admin UI follows.
+   ========================================================================== */
+
+:root {
+  /* Derived helpers (mixed from your tokens) */
+  --ui-border-strong: color-mix(in oklch, var(--foreground) 16%, var(--card));
+  --ui-primary-soft: color-mix(in oklch, var(--primary) 7%, var(--card));
+  --ui-primary-soft-border: color-mix(in oklch, var(--primary) 16%, var(--card));
+  --ui-secondary-soft: color-mix(in oklch, var(--secondary) 8%, var(--card));
+  --ui-secondary-soft-border: color-mix(in oklch, var(--secondary) 24%, var(--card));
+  --ui-danger-soft: color-mix(in oklch, var(--destructive) 8%, var(--card));
+  --ui-danger-border: color-mix(in oklch, var(--destructive) 30%, var(--card));
+
+  /* Shape & depth (prefixed so they never clash with Tailwind's --radius-*) */
+  --ui-radius-sm: calc(var(--radius) * 0.67);
+  --ui-radius-md: var(--radius);
+  --ui-radius-lg: calc(var(--radius) * 1.33);
+  --ui-shadow-sm: 0 1px 3px color-mix(in oklch, var(--foreground) 8%, transparent),
+    0 1px 2px color-mix(in oklch, var(--foreground) 5%, transparent);
+  --ui-shadow-md: 0 14px 34px -14px color-mix(in oklch, var(--foreground) 28%, transparent);
+  --ui-ring: 0 0 0 4px color-mix(in oklch, var(--ring) 22%, transparent);
+  --ui-ring-danger: 0 0 0 4px color-mix(in oklch, var(--destructive) 18%, transparent);
+  --ui-transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Layout helpers ---------- */
+.ui-admin {
+  min-height: 100vh;
+  color: var(--foreground);
+  background-color: var(--background);
+}
+
+.ui-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.ui-page-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+.ui-page-desc {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--muted-foreground);
+}
+
+/* ---------- Card ---------- */
+.ui-card {
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow-sm);
+}
+.ui-card-flush { padding: 0; overflow: hidden; }
+.ui-section-head { margin-bottom: 1.5rem; }
+.ui-section-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.ui-section-title::before {
+  content: "";
+  display: inline-block;
+  width: 0.25rem;
+  height: 1rem;
+  margin-right: 0.625rem;
+  vertical-align: -2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--ai-blue), var(--ai-violet));
+}
+.ui-section-desc {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+/* ---------- Form controls ---------- */
+.ui-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.ui-required { color: var(--destructive); }
+.ui-input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9375rem;
+  color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius-md);
+  transition: border-color var(--ui-transition), box-shadow var(--ui-transition);
+}
+.ui-input::placeholder { color: color-mix(in oklch, var(--muted-foreground) 70%, transparent); }
+.ui-input:hover { border-color: var(--ui-secondary-soft-border); }
+.ui-input:focus {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: var(--ui-ring);
+}
+.ui-input[aria-invalid="true"] { border-color: var(--destructive); }
+.ui-input[aria-invalid="true"]:focus { box-shadow: var(--ui-ring-danger); }
+.ui-hint { margin-top: 0.375rem; font-size: 0.75rem; color: var(--muted-foreground); }
+.ui-error { margin-top: 0.375rem; font-size: 0.8125rem; color: var(--destructive); }
+
+.ui-search { position: relative; width: 100%; max-width: 20rem; }
+.ui-search svg {
+  position: absolute; left: 0.875rem; top: 50%;
+  transform: translateY(-50%);
+  width: 1rem; height: 1rem;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+.ui-search .ui-input { padding-left: 2.5rem; }
+
+/* ---------- Buttons ---------- */
+.ui-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 0.5rem;
+  height: 2.75rem; padding: 0 1.25rem;
+  font-size: 0.875rem; font-weight: 600; line-height: 1; white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-md);
+  transition: background var(--ui-transition), box-shadow var(--ui-transition),
+    transform var(--ui-transition), border-color var(--ui-transition), color var(--ui-transition);
+}
+.ui-btn:focus-visible { outline: none; box-shadow: var(--ui-ring); }
+.ui-btn:active:not(:disabled) { transform: translateY(1px); }
+.ui-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.ui-btn-sm { height: 2.25rem; padding: 0 0.875rem; font-size: 0.8125rem; }
+
+/* Primary = your dark indigo */
+.ui-btn-primary {
+  color: var(--primary-foreground);
+  background: linear-gradient(180deg, color-mix(in oklch, var(--primary) 86%, white), var(--primary));
+  box-shadow: 0 10px 24px -12px color-mix(in oklch, var(--primary) 75%, transparent);
+}
+.ui-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg,
+    color-mix(in oklch, var(--primary) 70%, var(--secondary)),
+    color-mix(in oklch, var(--primary) 85%, var(--secondary)));
+}
+
+/* Secondary = your vivid blue */
+.ui-btn-secondary {
+  color: var(--secondary-foreground);
+  background: linear-gradient(180deg, color-mix(in oklch, var(--secondary) 88%, white), var(--secondary));
+  box-shadow: 0 10px 24px -12px color-mix(in oklch, var(--secondary) 75%, transparent);
+}
+.ui-btn-secondary:hover:not(:disabled) {
+  background: color-mix(in oklch, var(--secondary) 88%, black);
+}
+
+.ui-btn-outline {
+  color: var(--foreground);
+  background: var(--card);
+  border-color: var(--ui-border-strong);
+}
+.ui-btn-outline:hover:not(:disabled) {
+  color: var(--secondary);
+  background: var(--ui-secondary-soft);
+  border-color: var(--ui-secondary-soft-border);
+}
+.ui-btn-ghost { color: var(--muted-foreground); background: transparent; }
+.ui-btn-ghost:hover:not(:disabled) { color: var(--accent-foreground); background: var(--accent); }
+.ui-btn-danger { color: var(--destructive); background: transparent; }
+.ui-btn-danger:hover:not(:disabled) { background: var(--ui-danger-soft); }
+
+/* ---------- Badge ---------- */
+.ui-badge {
+  display: inline-flex; align-items: center;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem; font-weight: 600;
+  color: var(--primary);
+  background: var(--ui-primary-soft);
+  border: 1px solid var(--ui-primary-soft-border);
+  border-radius: 999px;
+}
+.ui-badge-secondary {
+  color: var(--secondary);
+  background: var(--ui-secondary-soft);
+  border-color: var(--ui-secondary-soft-border);
+}
+
+/* ---------- Table ---------- */
+.ui-table-wrap { overflow-x: auto; }
+.ui-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.ui-table th {
+  padding: 0.875rem 1.25rem; text-align: left;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.ui-table td {
+  padding: 1rem 1.25rem; vertical-align: middle;
+  border-bottom: 1px solid var(--border);
+}
+.ui-table tbody tr { transition: background var(--ui-transition); }
+.ui-table tbody tr:hover { background: color-mix(in oklch, var(--secondary) 4%, var(--card)); }
+.ui-table tbody tr:last-child td { border-bottom: 0; }
+.ui-text-right { text-align: right; }
+
+/* ---------- Empty / error states ---------- */
+.ui-state {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 0.5rem; padding: 3rem 1.5rem; text-align: center;
+  background: var(--card);
+  border: 1px dashed var(--ui-border-strong);
+  border-radius: var(--ui-radius-lg);
+}
+.ui-state-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 3rem; height: 3rem;
+  color: var(--secondary);
+  background: var(--ui-secondary-soft);
+  border-radius: 999px;
+}
+.ui-state-title { font-weight: 600; color: var(--foreground); }
+.ui-state-text { max-width: 28rem; margin-bottom: 0.5rem; font-size: 0.875rem; color: var(--muted-foreground); }
+.ui-state-error { border-style: solid; border-color: var(--ui-danger-border); background: var(--ui-danger-soft); }
+.ui-state-error .ui-state-icon {
+  color: var(--destructive);
+  background: color-mix(in oklch, var(--destructive) 14%, var(--card));
+}
+
+/* ---------- Image upload ---------- */
+.ui-dropzone {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.25rem; width: 100%; min-height: 14rem; padding: 1.5rem; text-align: center;
+  cursor: pointer; color: var(--foreground);
+  background: linear-gradient(180deg, var(--card), var(--ui-secondary-soft));
+  border: 2px dashed var(--ui-secondary-soft-border);
+  border-radius: var(--ui-radius-lg);
+  transition: border-color var(--ui-transition), background var(--ui-transition);
+}
+.ui-dropzone:hover:not(:disabled) { border-color: var(--secondary); background: var(--ui-secondary-soft); }
+.ui-dropzone:disabled { opacity: 0.7; cursor: progress; }
+.ui-dropzone[aria-invalid="true"] { border-color: var(--destructive); }
+.ui-dropzone-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 3rem; height: 3rem; margin-bottom: 0.5rem;
+  color: var(--secondary); background: var(--card);
+  border-radius: 999px; box-shadow: var(--ui-shadow-sm);
+}
+.ui-image-preview {
+  overflow: hidden; background: var(--card);
+  border: 1px solid var(--border); border-radius: var(--ui-radius-lg);
+}
+.ui-image-frame { position: relative; width: 100%; aspect-ratio: 16 / 8; background: var(--muted); }
+
+/* ---------- Sticky action bar ---------- */
+.ui-action-bar {
+  position: sticky; bottom: 1rem; z-index: 10;
+  display: flex; justify-content: flex-end; gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: color-mix(in oklch, var(--card) 85%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow-md);
+}
+
+/* ---------- Skeleton ---------- */
+.ui-skeleton {
+  border-radius: var(--ui-radius-sm);
+  background: linear-gradient(90deg,
+    var(--muted) 25%,
+    color-mix(in oklch, var(--muted) 45%, var(--card)) 37%,
+    var(--muted) 63%);
+  background-size: 400% 100%;
+  animation: ui-shimmer 1.4s ease infinite;
+}
+@keyframes ui-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-skeleton { animation: none; }
+  .ui-btn, .ui-input { transition: none; }
+}
+
+/* =============================================================================
+   NEW — MODAL, AVATAR, DESTRUCTIVE BUTTON  (only this section is new in v2)
+   ========================================================================== */
+
+.ui-btn-destructive {
+  color: #fff;
+  background: linear-gradient(180deg, color-mix(in oklch, var(--destructive) 88%, white), var(--destructive));
+  box-shadow: 0 10px 24px -12px color-mix(in oklch, var(--destructive) 75%, transparent);
+}
+.ui-btn-destructive:hover:not(:disabled) { background: color-mix(in oklch, var(--destructive) 88%, black); }
+
+.ui-avatar {
+  display: flex; flex-shrink: 0; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem;
+  font-size: 0.8125rem; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, var(--ai-blue), var(--ai-violet));
+  border-radius: 999px;
+}
+
+.ui-modal-overlay {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+  background: color-mix(in oklch, var(--foreground) 45%, transparent);
+  backdrop-filter: blur(4px);
+  animation: ui-fade 150ms ease;
+}
+.ui-modal {
+  display: flex; flex-direction: column;
+  width: 100%; max-height: calc(100vh - 2rem);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow-md);
+  outline: none;
+  animation: ui-pop 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ui-modal-sm { max-width: 28rem; }
+.ui-modal-lg { max-width: 48rem; }
+.ui-modal-header {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.ui-modal-title { font-size: 1.0625rem; font-weight: 600; color: var(--foreground); }
+.ui-modal-desc { margin-top: 0.25rem; font-size: 0.875rem; color: var(--muted-foreground); }
+.ui-modal-close {
+  display: flex; flex-shrink: 0; align-items: center; justify-content: center;
+  width: 2rem; height: 2rem;
+  color: var(--muted-foreground); background: transparent;
+  border: 0; border-radius: var(--ui-radius-sm); cursor: pointer;
+  transition: background var(--ui-transition), color var(--ui-transition);
+}
+.ui-modal-close:hover:not(:disabled) { color: var(--accent-foreground); background: var(--accent); }
+.ui-modal-close:focus-visible { outline: none; box-shadow: var(--ui-ring); }
+.ui-modal-close:disabled { opacity: 0.5; cursor: not-allowed; }
+.ui-modal-body { padding: 1.5rem; overflow-y: auto; }
+.ui-modal-footer {
+  display: flex; justify-content: flex-end; gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+@keyframes ui-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ui-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-modal-overlay, .ui-modal { animation: none; }
+}

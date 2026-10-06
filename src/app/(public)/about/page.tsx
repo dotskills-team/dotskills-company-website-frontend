@@ -24,20 +24,16 @@ import AboutHero from "@/components/about/about-hero";
 
 export const metadata: Metadata = {
   title: "About Us | Your Company",
-  description:
-    "Learn about our software development company, our expertise, values, development approach, and commitment to building scalable digital products.",
+  description: "Learn about our software development company, our expertise, values, development approach, and commitment to building scalable digital products.",
 };
 
 export default function AboutPage() {
   return (
     <main className="overflow-hidden">
       {/* Hero */}
-      <AboutHero/>
+      <AboutHero />
       <OurTeam />
-
       <WhatWeValue />
-
-
       {/* =========================================================
     VALUES
 ========================================================= */}
@@ -113,8 +109,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-
       {/* =========================================================
     EXPERTISE
 ========================================================= */}
@@ -205,8 +199,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-
       {/* =========================================================
     PROCESS
 ========================================================= */}

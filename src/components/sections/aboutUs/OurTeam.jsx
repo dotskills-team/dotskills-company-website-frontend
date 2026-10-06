@@ -1,4 +1,3 @@
-
 import Image from "next/image"
 import { FaGithub, FaLinkedin } from "react-icons/fa6"
 
@@ -55,102 +54,58 @@ const teamMembers = [
 
 export function OurTeam() {
   return (
-    <section className="w-full bg-background py-20 sm:py-24 lg:py-28">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-
+    <section className="w-full bg-background py-16 sm:py-20 lg:py-20 xl:py-28">
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="mx-auto mb-14 max-w-3xl text-center sm:mb-16 lg:mb-20">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-primary">
+        <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-14 lg:mb-14 xl:mb-20">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary sm:text-sm lg:text-xs xl:mb-4 xl:text-sm">
             Our Team
           </p>
 
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-3xl xl:text-5xl">
             Meet the people behind our product
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7 lg:mt-4 lg:text-sm lg:leading-6 xl:mt-5 xl:text-lg xl:leading-7">
             A dedicated team working together to build simple, reliable,
             and powerful solutions for modern businesses.
           </p>
         </div>
 
         {/* Team Grid */}
-        <div className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-16">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-10 xl:gap-x-10 xl:gap-y-16">
           {teamMembers.map((member) => (
             <article
               key={`${member.name}-${member.image}`}
-              className="group mx-auto w-full max-w-md "
+              className="group mx-auto w-full max-w-md lg:max-w-[17rem] xl:max-w-sm"
             >
               {/* Team Image */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted lg:aspect-[16/11] xl:aspect-[4/3]">
                 <Image
                   src={member.image}
                   alt={`${member.name} - ${member.role}`}
                   fill
-               
-                  
+                  sizes="(min-width: 1280px) 384px, (min-width: 1024px) 272px, (min-width: 640px) 50vw, 100vw"
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               </div>
 
               {/* Member Content */}
-              <div className="px-3 pt-6">
-                <h3 className="text-xl font-semibold tracking-tight text-foreground">
+              <div className="px-3 pt-5 lg:px-2 lg:pt-4 xl:px-3 xl:pt-6">
+                <h3 className="text-lg font-semibold tracking-tight text-foreground lg:text-base xl:text-xl">
                   {member.name}
                 </h3>
 
-                <p className="mt-1.5 text-sm font-semibold text-primary">
+                <p className="mt-1 text-sm font-semibold text-primary lg:text-xs xl:mt-1.5 xl:text-sm">
                   {member.role}
                 </p>
 
-                <p className=" mt-3 max-w-sm text-sm leading-6 text-muted-foreground">
+                <p className="mt-2.5 max-w-sm text-sm leading-6 text-muted-foreground lg:mt-2 lg:text-[13px] lg:leading-5 xl:mt-3 xl:text-sm xl:leading-6">
                   {member.bio}
                 </p>
 
                 {/* Social Links */}
-                {/* {(member.linkedin || member.github) && (
-                  <div className="mt-5 flex  justify-center gap-2.5">
-                    {member.linkedin && (
-                      <a
-                        href={member.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${member.name} on LinkedIn`}
-                        className="
-                          flex size-9 items-center justify-center
-                          border border-border
-                          text-muted-foreground
-                          transition-all duration-200
-                          hover:border-primary
-                          hover:bg-primary
-                          hover:text-primary-foreground
-                        "
-                      >
-                        <FaLinkedin className="size-4" />
-                      </a>
-                    )}
-
-                    {member.github && (
-                      <a
-                        href={member.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${member.name} on GitHub`}
-                        className="
-                          flex size-9 items-center justify-center
-                          border border-border
-                          text-muted-foreground
-                          transition-all duration-200
-                          hover:border-foreground
-                          hover:bg-foreground
-                          hover:text-background
-                        "
-                      >
-                        <FaGithub className="size-4" />
-                      </a>
-                    )}
-                  </div>
-                )} */}
+                
               </div>
             </article>
           ))}
@@ -159,4 +114,3 @@ export function OurTeam() {
     </section>
   )
 }
-
