@@ -29,6 +29,8 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   content: ContentBlock[];
+  
+description:string;
   category: string;
   tags: string[];
   coverImage: BlogImage;

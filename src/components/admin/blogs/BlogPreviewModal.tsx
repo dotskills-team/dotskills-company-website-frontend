@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
 import { AppButton } from "@/components/common/appbutton";
 import { Modal } from "@/components/common/modal";
@@ -14,6 +16,74 @@ interface BlogPreviewModalProps {
 }
 
 const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
+
+/** Collapsed height of the description preview (px). */
+const COLLAPSED_HEIGHT = 160;
+
+function DescriptionPreview({ html }: { html: string }) {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [overflowing, setOverflowing] = useState(false);
+
+  useEffect(() => {
+    const el = contentRef.current;
+    if (!el) return;
+
+    const measure = () => setOverflowing(el.scrollHeight > COLLAPSED_HEIGHT + 8);
+    measure();
+
+    // images load later and change the height
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [html]);
+
+  const isClamped = overflowing && !expanded;
+
+  return (
+    <div>
+      <div className="relative">
+        <div
+          ref={contentRef}
+          className="rte-content overflow-hidden transition-[max-height] duration-300"
+          style={{ maxHeight: expanded ? "none" : COLLAPSED_HEIGHT }}
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
+
+        {isClamped && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-16"
+            style={{
+              background:
+                "linear-gradient(to bottom, transparent, var(--background, #fff))",
+            }}
+          />
+        )}
+      </div>
+
+      {overflowing && (
+        <button
+          type="button"
+          onClick={() => setExpanded((prev) => !prev)}
+          aria-expanded={expanded}
+          className="mt-2 inline-flex items-center gap-1 text-sm font-medium"
+          style={{ color: "var(--primary, #6366f1)" }}
+        >
+          {expanded ? (
+            <>
+              Show less <ChevronUp className="h-4 w-4" aria-hidden />
+            </>
+          ) : (
+            <>
+              Show more <ChevronDown className="h-4 w-4" aria-hidden />
+            </>
+          )}
+        </button>
+      )}
+    </div>
+  );
+}
 
 export function BlogPreviewModal({ open, post, onClose }: BlogPreviewModalProps) {
   if (!post) return null;
@@ -55,6 +125,24 @@ export function BlogPreviewModal({ open, post, onClose }: BlogPreviewModalProps)
         </div>
 
         <p className="text-[0.9375rem] leading-7">{post.excerpt}</p>
+
+        {/* Description (rich text) — collapsed by default */}
+        <div className="border-t pt-5" style={{ borderColor: "var(--border)" }}>
+          <h4
+            className="mb-3 text-xs font-semibold uppercase tracking-wider"
+            style={{ color: "var(--muted-foreground)" }}
+          >
+            Description
+          </h4>
+
+          {post.description ? (
+            <DescriptionPreview key={post.id} html={post.description} />
+          ) : (
+            <p className="text-sm" style={{ color: "var(--muted-foreground)" }}>
+              No description added yet.
+            </p>
+          )}
+        </div>
 
         {post.tags.length > 0 && (
           <ul className="flex flex-wrap gap-2" aria-label="Tags">

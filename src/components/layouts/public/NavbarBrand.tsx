@@ -57,7 +57,7 @@ export default function NavbarBrand({
             text-foreground
             transition-colors
             duration-300
-            group-hover:text-[oklch(48.8%_0.243_264.376)]
+        
           "
         >
           DotSkills

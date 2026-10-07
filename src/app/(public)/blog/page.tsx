@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default async function BlogPage() {
   const posts = await getAllPosts();
   const featured = await getFeaturedPost();
-  const categories = await getCategories();   // ← যোগ করুন
+  const categories = await getCategories();  
 
   const rest = featured
     ? posts.filter((post) => post.id !== featured.id)

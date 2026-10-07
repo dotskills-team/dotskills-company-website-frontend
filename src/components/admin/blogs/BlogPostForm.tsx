@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, type FieldErrors } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 
@@ -10,6 +10,7 @@ import { ErrorState } from "@/components/admin/ErrorState";
 import { AppButton } from "@/components/common/appbutton";
 import { FormField } from "@/components/common/FormField";
 import { SectionCard } from "@/components/common/SectionCard";
+import { RichTextEditor } from "@/components/common/RichTextEditor";
 import { ApiError } from "@/lib/api/client";
 import {
   useBlogPostById,
@@ -28,6 +29,8 @@ import {
 } from "@/lib/validations/blog.schema";
 
 import { CoverImageUploader } from "@/components/common/CoverImageUploader";
+// TODO: adjust to your real Cloudinary upload helper
+import { mediaApi } from "@/lib/api/media.api";
 
 interface BlogPostFormProps {
   mode: "create" | "edit";
@@ -41,6 +44,7 @@ const DEFAULT_VALUES: BlogPostFormInput = {
   slug: "",
   title: "",
   excerpt: "",
+  description: "",
   category: "",
   tags: "",
   coverImage: null,
@@ -51,6 +55,17 @@ const DEFAULT_VALUES: BlogPostFormInput = {
   publishedAt: "",
 };
 
+/** Uploads an image for the editor and returns its public URL. */
+// async function uploadEditorImage(file: File): Promise<string> {
+//   // TODO: replace with your actual upload call. It must resolve to the image URL string.
+//   const result = await mediaApi.uploadImage(file);
+//   return typeof result === "string" ? result : result.url;
+// }
+/** Uploads an image for the editor and returns its public URL. */
+async function uploadEditorImage(file: File): Promise<string> {
+  const image = await mediaApi.uploadBlogImage(file);
+  return image.url;
+}
 function FormSkeleton() {
   return (
     <div className="space-y-6" aria-busy="true" aria-label="Loading form">
@@ -161,6 +176,22 @@ export default function BlogPostForm({ mode, postId, onSuccess }: BlogPostFormPr
     }
   };
 
+  /** Runs when client-side validation fails (no network request is made). */
+  const onInvalid = (formErrors: FieldErrors<BlogPostFormInput>) => {
+    const firstField = Object.keys(formErrors)[0];
+    const firstMessage = firstField
+      ? (formErrors[firstField as keyof BlogPostFormInput]?.message as string | undefined)
+      : undefined;
+
+    toast.error(firstMessage ?? "Please fix the highlighted fields.");
+
+    if (firstField) {
+      document
+        .getElementById(firstField)
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+
   /* ───────── loading / error (edit mode) ───────── */
 
   if (isEdit && postQuery.isLoading) {
@@ -188,7 +219,11 @@ export default function BlogPostForm({ mode, postId, onSuccess }: BlogPostFormPr
   /* ───────── render ───────── */
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
+    <form
+      onSubmit={handleSubmit(onSubmit, onInvalid)}
+      noValidate
+      className="space-y-6"
+    >
       {/* Basic information */}
       <SectionCard
         title="Basic information"
@@ -268,6 +303,30 @@ export default function BlogPostForm({ mode, postId, onSuccess }: BlogPostFormPr
             aria-invalid={Boolean(errors.tags)}
           />
         </FormField>
+      </SectionCard>
+
+      {/* Description (rich text) */}
+      <SectionCard
+        title="Description"
+        description="The full article. Use headings, lists, links and images to structure it."
+      >
+        <div id="description">
+          <Controller
+            control={control}
+            name="description"
+            render={({ field, fieldState }) => (
+              <RichTextEditor
+                value={field.value ?? ""}
+                onChange={field.onChange}
+                error={fieldState.error?.message}
+                disabled={isSaving}
+                minHeight={420}
+                onImageUpload={uploadEditorImage}
+                placeholder="Start writing your article…"
+              />
+            )}
+          />
+        </div>
       </SectionCard>
 
       {/* Cover image */}

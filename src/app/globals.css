@@ -972,3 +972,77 @@ html{
 @media (prefers-reduced-motion: reduce) {
   .ui-modal-overlay, .ui-modal { animation: none; }
 }
+
+
+
+
+/* ───────── Rich text editor content ───────── */
+.rte-content {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--foreground);
+  word-break: break-word;
+}
+.rte-content > * + * { margin-top: 0.9em; }
+.rte-content h1 { font-size: 1.875rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; margin-top: 1.4em; }
+.rte-content h2 { font-size: 1.5rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; margin-top: 1.3em; }
+.rte-content h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; margin-top: 1.2em; }
+.rte-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--muted-foreground);
+}
+.rte-content ul { list-style: disc; padding-left: 1.5rem; }
+.rte-content ol { list-style: decimal; padding-left: 1.5rem; }
+.rte-content li + li { margin-top: 0.3em; }
+.rte-content li > p { margin: 0; }
+.rte-content a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.rte-content blockquote {
+  border-left: 3px solid var(--primary);
+  padding: 0.25rem 0 0.25rem 1rem;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+.rte-content code {
+  background: var(--muted);
+  border-radius: 0.375rem;
+  padding: 0.15em 0.4em;
+  font-size: 0.875em;
+}
+.rte-content hr { border: 0; border-top: 1px solid var(--border); margin: 1.6em 0; }
+.rte-content img.rte-image,
+.rte-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  margin: 1.2em auto;
+  display: block;
+}
+.rte-content img.ProseMirror-selectednode { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+
+/* ───────── Embedded video (YouTube) ───────── */
+.rte-content div[data-youtube-video] {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 1.4em 0;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #000;
+}
+.rte-content div[data-youtube-video] iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* editor only: selected video outline */
+.rte-content .ProseMirror-selectednode[data-youtube-video],
+.rte-content div[data-youtube-video].ProseMirror-selectednode {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
