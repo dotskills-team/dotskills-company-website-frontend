@@ -1,56 +1,92 @@
 import Image from "next/image"
 import { FaGithub, FaLinkedin } from "react-icons/fa6"
 
+
 const teamMembers = [
   {
-    name: "Firoj Hossain",
-    role: "Founder & CEO",
-    image: "/team/Team1.webp",
+    name: "Akash Debnath",
+    role: "Founder & Chief Executive Officer",
+    image: "/team/img/Team11.png",
     linkedin: "#",
     github: "#",
-    bio: "Building practical technology solutions for modern businesses.",
+    bio: "Leading the vision and strategy to deliver innovative technology solutions that empower businesses to grow and succeed.",
   },
   {
-    name: "John Doe",
-    role: "Chief Technology Officer",
-    image: "/team/Team2.webp",
+    name: "Ahnaf Shariar",
+    role: "Project Manager",
+    image: "/team/img/Team1.png",
     linkedin: "#",
     github: "#",
-    bio: "Focused on scalable, secure, and reliable technology.",
+    bio: "Connecting business goals, customer needs, and product strategy to shape valuable digital products and improve user experiences.",
   },
   {
-    name: "Alex Rahman",
+    name: "Firoj Hasan",
     role: "Software Engineer",
-    image: "/team/Team3.webp",
+    image: "/team/img/Team17.png",
     linkedin: "#",
     github: "#",
-    bio: "Passionate about clean code and building great products.",
+    bio: "Developing scalable, secure, and high-performance software solutions with a focus on quality, reliability, and user experience.",
+  },
+
+  {
+    name: "Nironjon Roy",
+    role: "WordPress & CMS Developer",
+    image: "/team/img/Team9.png",
+    linkedin: "#",
+    github: "#",
+    bio: "Building professional, responsive, and easy-to-manage digital experiences using modern WordPress and CMS technologies.",
   },
   {
-    name: "Alex Rahman",
-    role: "Software Engineer",
-    image: "/team/Team4.webp",
+    name: "Nomita Rani",
+    role: "WordPress & CMS Developer",
+    image: "/team/img/Team8.png",
     linkedin: "#",
     github: "#",
-    bio: "Creating efficient and maintainable software solutions.",
+    bio: "Creating user-friendly websites and flexible CMS solutions that combine modern design with maintainable functionality.",
   },
   {
-    name: "Alex Rahman",
+    name: "Rafi Fayez",
     role: "Software Engineer",
-    image: "/team/Team5.webp",
+    image: "/team/img/Team7.png",
     linkedin: "#",
     github: "#",
-    bio: "Working with modern technologies to build impactful products.",
+    bio: "Transforming ideas into practical software products through clean code, modern technologies, and thoughtful problem-solving.",
   },
   {
-    name: "Alex Rahman",
-    role: "Software Engineer",
-    image: "/team/Team6.webp",
+    name: "Ripa Rani",
+    role: "WordPress & CMS Developer",
+    image: "/team/img/Team6.png",
     linkedin: "#",
     github: "#",
-    bio: "Always learning, collaborating, and solving complex problems.",
+    bio: "Crafting polished digital experiences with responsive layouts, efficient content management, and attention to detail.",
   },
-]
+  {
+    name: "Shiuil Saren",
+    role: "Marketing Executive",
+    image: "/team/img/Team5.png",
+    linkedin: "#",
+    github: "#",
+    bio: "Driving brand awareness and audience engagement through strategic marketing, market insights, and customer-focused communication.",
+  },
+  {
+    name: "Sohan",
+    role: "Video Editor",
+    image: "/team/img/Team4.png",
+    linkedin: "#",
+    github: "#",
+    bio: "Turning creative concepts into compelling visual stories through professional editing, engaging content, and polished storytelling.",
+  },
+  {
+    name: "Sonia",
+    role: "Marketing Executive",
+    image: "/team/img/Team3.png",
+    linkedin: "#",
+    github: "#",
+    bio: "Supporting brand growth through creative campaigns, audience engagement, and consistent communication across digital channels.",
+  },
+
+];
+
 
 export function OurTeam() {
   return (
@@ -80,15 +116,18 @@ export function OurTeam() {
               className="group mx-auto w-full max-w-md lg:max-w-[17rem] xl:max-w-sm"
             >
               {/* Team Image */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted lg:aspect-[16/11] xl:aspect-[4/3]">
+
+              {/* Team Image */}
+              <div className="relative aspect-[5/4] w-full overflow-hidden rounded-2xl bg-muted/50">
                 <Image
                   src={member.image}
                   alt={`${member.name} - ${member.role}`}
                   fill
-                  sizes="(min-width: 1280px) 384px, (min-width: 1024px) 272px, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  sizes="(min-width: 1280px) 384px, (min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.01]"
                 />
               </div>
+
 
               {/* Member Content */}
               <div className="px-3 pt-5 lg:px-2 lg:pt-4 xl:px-3 xl:pt-6">
@@ -105,7 +144,7 @@ export function OurTeam() {
                 </p>
 
                 {/* Social Links */}
-                
+
               </div>
             </article>
           ))}
