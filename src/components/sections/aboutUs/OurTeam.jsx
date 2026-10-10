@@ -28,14 +28,16 @@ const teamMembers = [
     bio: "Developing scalable, secure, and high-performance software solutions with a focus on quality, reliability, and user experience.",
   },
 
-  {
-    name: "Nironjon Roy",
+
+{
+    name: "Ripa Rani",
     role: "WordPress & CMS Developer",
-    image: "/team/img/Team9.png",
+    image: "/team/img/Team6.png",
     linkedin: "#",
     github: "#",
-    bio: "Building professional, responsive, and easy-to-manage digital experiences using modern WordPress and CMS technologies.",
+    bio: "Crafting polished digital experiences with responsive layouts, efficient content management, and attention to detail.",
   },
+
   {
     name: "Nomita Rani",
     role: "WordPress & CMS Developer",
@@ -52,13 +54,22 @@ const teamMembers = [
     github: "#",
     bio: "Transforming ideas into practical software products through clean code, modern technologies, and thoughtful problem-solving.",
   },
-  {
-    name: "Ripa Rani",
-    role: "WordPress & CMS Developer",
-    image: "/team/img/Team6.png",
+  
+   {
+    name: "Sonia",
+    role: "Marketing Executive",
+    image: "/team/img/Team3.png",
     linkedin: "#",
     github: "#",
-    bio: "Crafting polished digital experiences with responsive layouts, efficient content management, and attention to detail.",
+    bio: "Supporting brand growth through creative campaigns, audience engagement, and consistent communication across digital channels.",
+  },
+  {
+    name: "Nironjon Roy",
+    role: "WordPress & CMS Developer",
+    image: "/team/img/Team9.png",
+    linkedin: "#",
+    github: "#",
+    bio: "Building professional, responsive, and easy-to-manage digital experiences using modern WordPress and CMS technologies.",
   },
   {
     name: "Shiuil Saren",
@@ -76,14 +87,7 @@ const teamMembers = [
     github: "#",
     bio: "Turning creative concepts into compelling visual stories through professional editing, engaging content, and polished storytelling.",
   },
-  {
-    name: "Sonia",
-    role: "Marketing Executive",
-    image: "/team/img/Team3.png",
-    linkedin: "#",
-    github: "#",
-    bio: "Supporting brand growth through creative campaigns, audience engagement, and consistent communication across digital channels.",
-  },
+ 
 
 ];
 

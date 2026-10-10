@@ -7,6 +7,8 @@ import type { MouseEventHandler } from "react";
 import { PUBLIC_NAVIGATION } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 
+import ServicesMenu from "./ServicesMenu";
+
 interface NavbarNavigationProps {
   className?: string;
   onNavigate?: () => void;
@@ -54,6 +56,22 @@ export default function NavbarNavigation({
     >
       <ul className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-1 xl:gap-2">
         {PUBLIC_NAVIGATION.map((item) => {
+          // Services → mega menu (desktop) / accordion (mobile)
+          if (item.megaMenu) {
+            return (
+              <li
+                key={item.href}
+                className="w-full lg:w-auto"
+              >
+                <ServicesMenu
+                  label={item.label}
+                  href={item.href}
+                  {...(onNavigate ? { onNavigate } : {})}
+                />
+              </li>
+            );
+          }
+
           const active = isActive(item.href);
 
           return (

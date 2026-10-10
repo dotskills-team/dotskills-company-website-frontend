@@ -22,8 +22,9 @@ export default function HomePage() {
       <FeaturedProjectsSection />
       <TestimonialsSection />
       <ProcessTimeline />
-      <CallToAction />
+      
       <ClientsSection/>
+      <CallToAction />
       <LatestBlogSection />
       {/* <BookCallSection /> */}
 

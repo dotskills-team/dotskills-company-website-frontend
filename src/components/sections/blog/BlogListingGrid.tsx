@@ -212,20 +212,12 @@ export default function BlogListingGrid({
               <BlogCard
                 blog={{
                   id: Number(post.id) || 0,
-
                   title: post.title,
-
                   description: post.excerpt,
-
-                  // Cloudinary image URL
                   image: post.coverImage.url,
-
                   href: `/blog/${post.slug}`,
-
                   category: post.category,
-
                   author: post.author.name,
-
                   publishedAt: new Date(
                     post.publishedAt,
                   ).toLocaleDateString("en-US", {
