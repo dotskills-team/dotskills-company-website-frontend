@@ -20,6 +20,12 @@ export default function PublicNavbar() {
         >
           <NavbarNavigation />
         </nav>
+        {/* <nav
+          className="hidden lg:flex"
+          aria-label="Primary Navigation"
+        >
+          <NavbarNavigation />
+        </nav> */}
 
         {/* Mobile Navigation */}
         <MobileNavigation />
