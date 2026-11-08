@@ -11,6 +11,8 @@ export interface Service {
   image: string;
   href: string;
   technologies: string[];
+  /** Descriptive anchor text for the card link. */
+  linkLabel?: string;
 }
 
 interface ServiceCardProps {
@@ -92,7 +94,7 @@ export default function ServiceCard({ service, index = 0 }: ServiceCardProps) {
             {service.title} 
           </h3>
 
-          <p className="mt-3 line-clamp-2 text-sm leading-7 text-muted-foreground">
+          <p className="mt-3 text-sm leading-7 text-muted-foreground">
             {service.description}
           </p>
 
@@ -103,7 +105,7 @@ export default function ServiceCard({ service, index = 0 }: ServiceCardProps) {
               className="inline-flex items-center gap-2 text-sm font-semibold text-foreground after:absolute after:inset-0 after:rounded-[28px] after:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
             >
               <span className="relative">
-                Learn More
+                {service.linkLabel ?? "Learn More"}
                 <span className="absolute -bottom-1 left-0 h-[2px] w-0 rounded-full bg-gradient-to-r from-[color:var(--ai-blue)] to-[color:var(--ai-violet)] transition-all duration-500 group-hover:w-full" />
               </span>
             </Link>

@@ -77,6 +77,7 @@ export default function TestimonialCard({
           xl:min-h-[440px]
         "
       >
+        {person.image ? (
         <Image
           src={person.image}
           alt={person.name}
@@ -94,6 +95,13 @@ export default function TestimonialCard({
             group-hover:scale-[1.04]
           "
         />
+        ) : (
+          <div className="flex size-full min-h-[inherit] items-center justify-center bg-gradient-to-br from-[color:var(--ai-blue)]/15 via-secondary/10 to-[color:var(--ai-violet)]/20 py-12 sm:absolute sm:inset-0">
+            <span className="text-5xl font-black tracking-tight text-secondary sm:text-6xl">
+              {person.name.split(" ").map((p) => p[0]).join("").slice(0, 2)}
+            </span>
+          </div>
+        )}
 
         {/* Image overlay */}
         <div
@@ -159,7 +167,7 @@ export default function TestimonialCard({
           "
         >
           {/* Company */}
-          <div
+          {person.company && (<div
             className="
               inline-flex
               min-w-0
@@ -193,7 +201,7 @@ export default function TestimonialCard({
             >
               {person.company}
             </span>
-          </div>
+          </div>)}
 
           {/* Country */}
           <div
@@ -228,7 +236,7 @@ export default function TestimonialCard({
                 sm:text-xs
               "
             >
-              {person.country}
+              {person.designation}, {person.country}
             </span>
           </div>
         </div>
@@ -238,6 +246,7 @@ export default function TestimonialCard({
         ================================================= */}
         <div className="mt-5 flex items-center gap-1 sm:mt-6">
           {renderStars(person.rating)}
+          <span className="sr-only">{person.rating} out of 5 stars</span>
         </div>
 
         {/* =================================================
@@ -341,18 +350,19 @@ export default function TestimonialCard({
                     sm:text-base
                   "
                 >
-                  <span>{person.designation}</span>
+                  <span>{person.designation}, {person.country}</span>
 
-                  <span className="text-primary/40">•</span>
-
-                  <span className="font-semibold text-secondary">
-                    {person.company}
-                  </span>
+                  {person.company && (
+                    <>
+                      <span className="text-primary/40">•</span>
+                      <span className="font-semibold text-secondary">{person.company}</span>
+                    </>
+                  )}
                 </p>
               </div>
 
               {/* CTA */}
-              <Link
+              {person.projectUrl !== "#" && (<Link
                 href={person.projectUrl}
                 className="
                   group/button
@@ -409,7 +419,7 @@ export default function TestimonialCard({
                 >
                   <ArrowUpRight className="size-3.5" />
                 </span>
-              </Link>
+              </Link>)}
             </div>
           </div>
         </div>

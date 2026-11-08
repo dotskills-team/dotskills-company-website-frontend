@@ -15,8 +15,8 @@ import {
 } from "lucide-react";
 
 import { Container } from "@/components/shared/container";
-import RotatingText from "@/components/animation/rotatingText";
 import { AiBackground, Eyebrow } from "@/components/shared/ai-ui";
+import { CONSULT_HREF, QUOTE_HREF, trustLine } from "./home.content";
 
 /* =============================================================
    STYLES
@@ -149,73 +149,53 @@ export default function HeroSection() {
 
           <div className="relative z-10 min-w-0 max-w-3xl">
             <div className="mb-6 sm:mb-8">
-              <Eyebrow dark>Software Development Company</Eyebrow>
+              <Eyebrow dark>Dhaka, Bangladesh</Eyebrow>
             </div>
 
-            <h1 className="ax-title break-words font-black leading-[0.95] tracking-[-0.05em] text-white">
-              We build
-              <span className="ai-accent-dark mt-1.5 block sm:mt-2">
-                <RotatingText />
+            <h1 className="break-words text-[2.1rem] font-black leading-[1.02] tracking-[-0.045em] text-white sm:text-5xl lg:text-[3.1rem] xl:text-6xl 2xl:text-[4.25rem]">
+              <span className="ai-accent-dark block">
+                Software Development Company in Bangladesh
               </span>
-
-              <span className="mt-1.5 block text-white/55 sm:mt-2">
-                for growing
-              </span>
-
-              <span className="mt-1.5 block sm:mt-2">
-                businesses.
+              <span className="mt-2 block text-white/80">
+                That Builds What Your Business Needs Next
               </span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-7 text-white/70 sm:mt-8 sm:text-lg sm:leading-8 lg:text-[1.05rem] lg:leading-8 xl:max-w-2xl xl:text-md 2xl:text- 2xl:leading-9">
-           We turn business ideas into reliable digital products — from modern websites and web applications to SaaS, ERP, APIs, and custom software.
+            <p className="mt-6 max-w-xl text-base leading-7 text-white/70 sm:mt-8 sm:text-lg sm:leading-8 lg:text-[1.05rem] lg:leading-8 xl:max-w-2xl">
+              DotSkills designs and develops custom software, websites, e-commerce stores and web
+              applications for startups, SMEs and growing brands, in Bangladesh and abroad.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 sm:mt-9 sm:gap-x-7">
               <Link
-                href="/contact"
+                href={QUOTE_HREF}
                 className="group inline-flex items-center gap-3 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-secondary-foreground shadow-[0_0_0_1px_rgba(255,255,255,0.12)_inset] transition-all duration-300 hover:-translate-y-0.5 hover:bg-secondary/90 hover:shadow-xl hover:shadow-secondary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-7 sm:py-4 sm:text-base"
               >
-                Start a Project
+                Get a Free Quote
 
                 <span className="flex size-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-1">
                   <ArrowRight className="size-4" />
                 </span>
               </Link>
 
-              <Link
-                href="/our-work"
+              <a
+                href={CONSULT_HREF}
                 className="group inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[color:var(--ai-cyan)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base"
               >
-                Explore our work
+                Book a Free Consultation
 
                 <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
-              </Link>
+              </a>
             </div>
 
-            <div className="ax-meta mt-10 hidden flex-wrap items-center gap-x-8 gap-y-4 border-t border-white/10 pt-6 sm:flex lg:mt-12">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">
-                  Expertise
-                </p>
-
-                <p className="mt-1.5 text-sm font-medium text-white">
-                  Web · SaaS · ERP · Custom Software
-                </p>
-              </div>
-
-              <div className="h-8 w-px bg-white/10" />
-
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">
-                  Approach
-                </p>
-
-                <p className="mt-1.5 text-sm font-medium text-white">
-                  Design smart. Build scalable.
-                </p>
-              </div>
-            </div>
+            <ul className="ax-meta mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-6 lg:mt-12">
+              {trustLine.map((item) => (
+                <li key={item} className="flex items-center gap-2 text-sm font-medium text-white/85">
+                  <Check className="size-4 text-[color:var(--ai-cyan)]" aria-hidden />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* ===================== RIGHT ===================== */}

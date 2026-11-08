@@ -1,31 +1,32 @@
 import { Container } from "@/components/shared/container";
 import { AiBackground, Eyebrow } from "@/components/shared/ai-ui";
+import { techLayers } from "./home.content";
 import {
-  SiReact,
-  SiNextdotjs,
-  SiTypescript,
-  SiNodedotjs,
-  SiExpress,
-  SiMongodb,
-  SiPostgresql,
-  SiDocker,
-  SiVercel,
-  SiGithub,
-  SiTailwindcss,
+  SiReact, SiNextdotjs, SiJavascript, SiHtml5, SiCss, SiNodedotjs, SiExpress, SiLaravel,
+  SiPhp, SiMongodb, SiMysql, SiWordpress, SiElementor, SiWoocommerce, SiFlutter,
+  SiGoogleanalytics, SiGoogletagmanager, SiMeta, SiGithub,
 } from "react-icons/si";
 
 const logos = [
   { name: "React", icon: SiReact, color: "text-cyan-500", bg: "bg-cyan-500/10", border: "border-cyan-500/20" },
   { name: "Next.js", icon: SiNextdotjs, color: "text-slate-900", bg: "bg-slate-900/5", border: "border-slate-900/10" },
-  { name: "TypeScript", icon: SiTypescript, color: "text-blue-600", bg: "bg-blue-600/10", border: "border-blue-600/20" },
+  { name: "JavaScript", icon: SiJavascript, color: "text-yellow-500", bg: "bg-yellow-500/10", border: "border-yellow-500/20" },
+  { name: "HTML5", icon: SiHtml5, color: "text-orange-600", bg: "bg-orange-600/10", border: "border-orange-600/20" },
+  { name: "CSS3", icon: SiCss, color: "text-blue-600", bg: "bg-blue-600/10", border: "border-blue-600/20" },
   { name: "Node.js", icon: SiNodedotjs, color: "text-green-600", bg: "bg-green-600/10", border: "border-green-600/20" },
-  { name: "Express.js", icon: SiExpress, color: "text-slate-700", bg: "bg-slate-700/5", border: "border-slate-700/10" },
+  { name: "Express", icon: SiExpress, color: "text-slate-700", bg: "bg-slate-700/5", border: "border-slate-700/10" },
+  { name: "Laravel", icon: SiLaravel, color: "text-red-500", bg: "bg-red-500/10", border: "border-red-500/20" },
+  { name: "PHP", icon: SiPhp, color: "text-indigo-500", bg: "bg-indigo-500/10", border: "border-indigo-500/20" },
   { name: "MongoDB", icon: SiMongodb, color: "text-green-500", bg: "bg-green-500/10", border: "border-green-500/20" },
-  { name: "PostgreSQL", icon: SiPostgresql, color: "text-blue-500", bg: "bg-blue-500/10", border: "border-blue-500/20" },
-  { name: "Docker", icon: SiDocker, color: "text-sky-500", bg: "bg-sky-500/10", border: "border-sky-500/20" },
-  { name: "Vercel", icon: SiVercel, color: "text-slate-900", bg: "bg-slate-900/5", border: "border-slate-900/10" },
+  { name: "MySQL", icon: SiMysql, color: "text-sky-600", bg: "bg-sky-600/10", border: "border-sky-600/20" },
+  { name: "WordPress", icon: SiWordpress, color: "text-blue-700", bg: "bg-blue-700/10", border: "border-blue-700/20" },
+  { name: "Elementor", icon: SiElementor, color: "text-pink-600", bg: "bg-pink-600/10", border: "border-pink-600/20" },
+  { name: "WooCommerce", icon: SiWoocommerce, color: "text-purple-600", bg: "bg-purple-600/10", border: "border-purple-600/20" },
+  { name: "Flutter", icon: SiFlutter, color: "text-sky-500", bg: "bg-sky-500/10", border: "border-sky-500/20" },
+  { name: "Google Analytics 4", icon: SiGoogleanalytics, color: "text-amber-500", bg: "bg-amber-500/10", border: "border-amber-500/20" },
+  { name: "Google Tag Manager", icon: SiGoogletagmanager, color: "text-blue-500", bg: "bg-blue-500/10", border: "border-blue-500/20" },
+  { name: "Meta Pixel", icon: SiMeta, color: "text-blue-600", bg: "bg-blue-600/10", border: "border-blue-600/20" },
   { name: "GitHub", icon: SiGithub, color: "text-slate-800", bg: "bg-slate-800/5", border: "border-slate-800/10" },
-  { name: "Tailwind CSS", icon: SiTailwindcss, color: "text-cyan-500", bg: "bg-cyan-500/10", border: "border-cyan-500/20" },
 ];
 
 type Logo = (typeof logos)[number];
@@ -76,13 +77,13 @@ export default function TrustedBySection() {
           <Eyebrow>Our Technology Stack</Eyebrow>
 
           <h2 className="mt-5 text-[2rem] font-black leading-[1.08] tracking-[-0.035em] text-foreground sm:text-4xl lg:text-5xl">
-            Built with{" "}
-            <span className="ai-text-gradient">powerful technologies</span>
+            Technologies and{" "}
+            <span className="ai-text-gradient">Tech Stack</span>
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-            We use modern, reliable technologies to build fast, scalable,
-            secure, and future-ready digital products.
+            We choose proven, well-supported technologies so your software
+            stays secure and easy to maintain.
           </p>
         </div>
 
@@ -90,6 +91,15 @@ export default function TrustedBySection() {
           <MarqueeRow items={logos} />
           <MarqueeRow items={[...logos].reverse()} reverse />
         </div>
+
+        <dl className="mx-auto mt-12 grid max-w-6xl gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+          {techLayers.map((t) => (
+            <div key={t.layer} className="bg-background p-5 sm:p-6">
+              <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-secondary">{t.layer}</dt>
+              <dd className="mt-2 text-sm font-medium leading-7 text-foreground sm:text-base">{t.items.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
 
         <div className="mx-auto mt-10 flex max-w-4xl items-center gap-4 sm:mt-12">
           <div className="ai-hairline flex-1" />

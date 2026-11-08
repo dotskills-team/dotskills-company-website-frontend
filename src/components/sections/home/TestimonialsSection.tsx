@@ -17,6 +17,7 @@ import { testimonials } from "../testimonials/testimonials.data";
 import TestimonialCard from "../testimonials/TestimonialCard";
 import { Container } from "@/components/shared/container";
 import { AiBackground, Eyebrow, useRise } from "@/components/shared/ai-ui";
+import { CtaStrip } from "./HomeCtas";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -71,7 +72,7 @@ export default function TestimonialsSection() {
           <Eyebrow>Client Stories</Eyebrow>
 
           <h2 className="mx-auto mt-5 max-w-[900px] text-[clamp(2rem,5vw,4rem)] font-black leading-[1.05] tracking-[-0.045em] text-foreground">
-            Trusted by <span className="ai-text-gradient">Clients Worldwide</span>
+            What Our <span className="ai-text-gradient">Clients Say</span>
           </h2>
 
           <div className="ai-hairline mx-auto mt-6 w-24 sm:w-32" />
@@ -129,6 +130,8 @@ export default function TestimonialsSection() {
             </div>
           </Carousel>
         </motion.div>
+
+        <CtaStrip text="Join the businesses growing with DotSkills." action="consult" />
 
         {/* BOTTOM META */}
         <motion.div

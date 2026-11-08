@@ -34,9 +34,7 @@ export default function AboutPage() {
       <AboutHero />
       <OurTeam />
       <WhatWeValue />
-      {/* =========================================================
-    VALUES
-========================================================= */}
+      {/* ========================================================= VALUES ========================================================= */}
       <section className="relative overflow-hidden bg-background py-14 sm:py-12 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
@@ -109,9 +107,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      {/* =========================================================
-    EXPERTISE
-========================================================= */}
+      {/* ========================================================= EXPERTISE ========================================================= */}
       <section className="relative overflow-hidden bg-muted/30 py-14 sm:py-22 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
@@ -199,9 +195,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      {/* =========================================================
-    PROCESS
-========================================================= */}
+      {/* ========================================================= PROCESS ========================================================= */}
       <section className="relative overflow-hidden bg-background py-14 sm:py-22 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
@@ -265,6 +259,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      {/* ========================================================= EXPERTISE ========================================================= */}
     </main>
   );
 }

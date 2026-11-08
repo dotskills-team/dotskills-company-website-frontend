@@ -6,6 +6,9 @@ import {
   Check,
   Clock3,
   Globe2,
+  Mail,
+  MapPin,
+  Phone,
   ShieldCheck,
   Video,
 } from "lucide-react";
@@ -13,6 +16,8 @@ import {
 import { Container } from "@/components/shared/container";
 import { AiBackground, Eyebrow, useRise } from "@/components/shared/ai-ui";
 import CalendlyBooking from "./../CalendlyBooking";
+import { CONTACT } from "../home.content";
+import { QuoteButton } from "../HomeCtas";
 
 export default function CallToAction() {
   const rise = useRise();
@@ -28,18 +33,34 @@ export default function CallToAction() {
         <div className="px-4 sm:px-6 lg:px-0">
           {/* ───────── HEADER ───────── */}
           <motion.div {...rise()} className="max-w-4xl">
-            <Eyebrow>Start a Conversation</Eyebrow>
+            <Eyebrow>Start Your Project</Eyebrow>
 
             <h2 className="mt-5 text-[2.7rem] font-black leading-[0.94] tracking-[-0.055em] text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
-              Let&apos;s talk about
-              <span className="ai-text-gradient block">what comes next.</span>
+              Let&apos;s Build Your Next
+              <span className="ai-text-gradient block">Software Project</span>
             </h2>
 
             <p className="mt-6 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base lg:text-lg lg:leading-8">
-              Tell us what you&apos;re building, what&apos;s challenging you, or
-              where you want to go next. Book a focused conversation and
-              let&apos;s explore the right path forward.
+              Tell us what you want to build. You will get a clear plan,
+              timeline and fixed quote, with no obligation.
             </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <QuoteButton />
+              <span className="text-sm text-muted-foreground">or book a free consultation below</span>
+            </div>
+
+            <address className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm not-italic text-muted-foreground sm:text-base">
+              <a href={"tel:" + CONTACT.phoneIntl} className="inline-flex items-center gap-2 hover:text-secondary">
+                <Phone className="size-4 text-secondary" aria-hidden /> Phone / WhatsApp: {CONTACT.phone}
+              </a>
+              <a href={"mailto:" + CONTACT.email} className="inline-flex items-center gap-2 hover:text-secondary">
+                <Mail className="size-4 text-secondary" aria-hidden /> {CONTACT.email}
+              </a>
+              <span className="inline-flex items-center gap-2">
+                <MapPin className="size-4 text-secondary" aria-hidden /> Office: {CONTACT.city}
+              </span>
+            </address>
           </motion.div>
 
           {/* ───────── BOOKING GRID ───────── */}

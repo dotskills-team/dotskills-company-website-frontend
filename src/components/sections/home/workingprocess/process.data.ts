@@ -1,38 +1,38 @@
 export const processSteps = [
   {
     id: 1,
-    title: "Requirement Analysis",
+    title: "Discover",
     description:
-      "We understand your business goals, target audience, and project requirements.",
+      "We learn your business, audience and goals, then document clear requirements.",
   },
   {
     id: 2,
-    title: "Strategy & Planning",
-   description:
-  "We define the project roadmap, select the right technologies, and establish a clear delivery timeline."
+    title: "Plan",
+    description:
+      "We define scope, features, tech stack, timeline and a fixed quote.",
   },
   {
     id: 3,
-    title: "UI/UX Design",
+    title: "Design",
     description:
-      "We create intuitive, visually appealing, and user-centered interface designs.",
+      "We create wireframes and UI/UX designs that you approve before coding starts.",
   },
   {
     id: 4,
-    title: "Development",
+    title: "Develop",
     description:
-      "Our team develops fast, scalable, secure, and high-performance digital solutions.",
+      "We build in milestones and share progress so you see the product take shape.",
   },
   {
     id: 5,
-    title: "Quality Assurance",
+    title: "Test",
     description:
-      "Every feature is thoroughly tested to ensure reliability, performance, and security.",
+      "We check functionality, speed, security and mobile responsiveness before launch.",
   },
   {
     id: 6,
-    title: "Launch & Support",
+    title: "Launch and Support",
     description:
-      "We deploy your project successfully and provide ongoing maintenance and support.",
+      "We deploy, set up tracking and stay on hand for updates and fixes.",
   },
 ];

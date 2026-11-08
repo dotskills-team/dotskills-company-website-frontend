@@ -28,127 +28,68 @@ export interface TestimonialGroup {
 export const testimonials: TestimonialGroup[] = [
   {
     id: 1,
-
     clients: [
       {
         id: 1,
-
-        name: "John Boman",
-
-        designation: "Product Manager",
-
-        company: "Lexplore",
-
-        companyLogo:
-          "/testimonials/logos/lexplore.svg",
-
-        country: "Sweden",
-
-        countryFlag:
-          "/images/testimonials/flags/sweden.svg",
-
-        image:
-          "/testimonials/Amber.png",
-
+        name: "Mohammad Fahim",
+        designation: "Dhaka",
+        company: "",
+        companyLogo: "",
+        country: "Bangladesh",
+        countryFlag: "",
+        image: "",
         rating: 5,
-
         projectUrl: "#",
-
         review:
-          "The dotSkills team delivered an outstanding product with exceptional attention to detail.",
+          "They understood my requirements perfectly, communicated professionally, and delivered the work on time with great attention to detail.",
       },
-
       {
         id: 2,
-
-        name: "Tamas Pataky",
-
-        designation: "Head of Product",
-
-        company: "Stormcore",
-
-        companyLogo:
-          "/images/testimonials/logos/stromcore.svg",
-
-        country: "Canada",
-
-        countryFlag:
-          "/images/testimonials/flags/canada.svg",
-
-        image:
-          "/testimonials/jack.png",
-
+        name: "Parvez Islam",
+        designation: "Dhaka",
+        company: "",
+        companyLogo: "",
+        country: "Bangladesh",
+        countryFlag: "",
+        image: "",
         rating: 5,
-
         projectUrl: "#",
-
         review:
-          "Working with dotSkills was an excellent experience. Their development process was organized,highly collaborative.",
+          "They communicated clearly, delivered exactly what I needed, and maintained a high level of professionalism throughout the entire process.",
       },
     ],
   },
-
   {
     id: 2,
-
     clients: [
       {
         id: 3,
-
-        name: "Sarah Johnson",
-
-        designation: "Founder",
-
-        company: "Nova Digital",
-
-        companyLogo:
-          "/images/testimonials/logos/nova.svg",
-
-        country: "United Kingdom",
-
-        countryFlag:
-          "/images/testimonials/flags/uk.svg",
-
-        image:
-          "/testimonials/Reed.png",
-
+        name: "Nazmul Islam",
+        designation: "Chittagong",
+        company: "",
+        companyLogo: "",
+        country: "Bangladesh",
+        countryFlag: "",
+        image: "",
         rating: 5,
-
         projectUrl: "#",
-
         review:
-          "From UI/UX design to deployment every step was handled professionally. The team transformed our vision.",
+          "They were responsive, detail-oriented, and ensured everything was completed exactly as promised.",
       },
-
       {
         id: 4,
-
-        name: "Michael Brown",
-
-        designation: "CEO",
-
-        company: "CloudStack",
-
-        companyLogo:
-          "/images/testimonials/logos/cloudstack.svg",
-
-        country: "United States",
-
-        countryFlag:
-          "/images/testimonials/flags/usa.svg",
-
-        image:
-          "/testimonials/Sophia.png",
-
+        name: "Abir Hassan",
+        designation: "Chittagong",
+        company: "",
+        companyLogo: "",
+        country: "Bangladesh",
+        countryFlag: "",
+        image: "",
         rating: 5,
-
         projectUrl: "#",
-
         review:
-          "Performance, scalability and user experience were first-class. The project exceeded every expectation we had.",
+          "Their team was attentive, professional, and made sure every detail was handled just right.",
       },
     ],
   },
-
-  
 ];

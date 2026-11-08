@@ -59,14 +59,14 @@ export default function ProcessTimeline() {
           <div>
             <Eyebrow dark>How We Work</Eyebrow>
             <h2 className="mt-5 max-w-4xl text-[2.5rem] font-black leading-[0.98] tracking-[-0.05em] sm:text-5xl lg:text-6xl xl:text-7xl">
-              How We
-              <span className="ai-text-gradient-dark block">Build Your Project</span>
+              Our Software
+              <span className="ai-text-gradient-dark block">Development Process</span>
             </h2>
           </div>
 
           <p className="max-w-md text-base leading-7 text-white/65 lg:ml-auto lg:text-lg">
-            A clear, collaborative process that transforms an idea into a
-            reliable, scalable, and meaningful digital product.
+            A simple, six-step workflow that keeps your project on time and on
+            budget.
           </p>
         </motion.div>
 

@@ -18,6 +18,7 @@ import { services } from "../services/services.data";
 import ServiceCard from "../services/ServiceCard";
 import { Container } from "@/components/shared/container";
 import { AiBackground, Eyebrow, useRise } from "@/components/shared/ai-ui";
+import { CtaStrip } from "./HomeCtas";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -75,20 +76,19 @@ export default function ServicesSection() {
           className="mb-10 grid gap-6 sm:mb-12 lg:mb-14 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-14"
         >
           <div>
-            <Eyebrow>What We Do</Eyebrow>
+            <Eyebrow>Our Services</Eyebrow>
             <h2
               id="services-heading"
               className="mt-5 text-[2rem] font-black leading-[1.05] tracking-[-0.035em] text-foreground sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-6xl"
             >
-              Everything you need to{" "}
-              <span className="ai-text-gradient">grow digitally.</span>
+              Custom Software and Web Development{" "}
+              <span className="ai-text-gradient">Services in Bangladesh</span>
             </h2>
           </div>
 
           <p className="max-w-xl text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8 lg:pb-1.5">
-            From strategy and design to development and growth, we create
-            digital experiences that help businesses move forward with
-            confidence.
+            One team for planning, design, development and growth. Pick the
+            service you need, or let us combine them.
           </p>
         </motion.div>
 
@@ -132,8 +132,20 @@ export default function ServicesSection() {
           </div>
         </Carousel>
 
-        {/* CTA */}
-       
+        <div className="mt-8 flex justify-end">
+          <Link
+            href="/services"
+            className="group inline-flex items-center gap-2 border-b border-foreground pb-1 text-sm font-semibold text-foreground transition-colors hover:border-secondary hover:text-secondary sm:text-base"
+          >
+            See all services
+            <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+        </div>
+
+        <CtaStrip
+          text="Not sure which solution fits? Tell us your goal and we will recommend the right approach in a free 30-minute call."
+          action="consult"
+        />
       </Container>
     </section>
   );
