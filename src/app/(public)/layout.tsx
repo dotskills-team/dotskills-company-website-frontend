@@ -17,5 +17,10 @@ export default function PublicLayout({
       <main>{children}</main>
       <PublicFooter />
     </>
+    // <>
+    //   <PublicNavbar />
+    //   <main>{children}</main>
+    //   <PublicFooter />
+    // </>
   );
 }
