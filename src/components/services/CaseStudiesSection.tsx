@@ -29,7 +29,7 @@ export function CaseStudiesSection() {
         );
 
   return (
-    <section className="relative overflow-hidden bg-background py-24 sm:py-32 lg:py-40">
+    <section className="relative overflow-hidden bg-background py-24 sm:py-32 lg:py-20 lap:py-28 desk:py-40">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* =====================================================
             HEADER
@@ -44,7 +44,7 @@ export function CaseStudiesSection() {
               </p>
             </div>
 
-            <h2 className="mt-6 text-4xl font-bold leading-[0.95] tracking-[-0.05em] sm:text-5xl lg:text-7xl">
+            <h2 className="mt-6 text-4xl font-bold leading-[0.95] tracking-[-0.05em] sm:text-5xl lg:text-5xl lap:text-6xl desk:text-7xl">
               Products built
               <span className="block text-muted-foreground">
                 around real problems.
@@ -112,7 +112,7 @@ export function CaseStudiesSection() {
             return (
               <article
                 key={project.slug}
-                className="group relative border-b border-border py-12 first:border-t sm:py-16 lg:py-20"
+                className="group relative border-b border-border py-12 first:border-t sm:py-16 lg:py-14 lap:py-16 desk:py-20"
               >
                 {/* =================================================
                     PROJECT NUMBER
@@ -163,7 +163,7 @@ export function CaseStudiesSection() {
                           {project.industry} · {project.client}
                         </p>
 
-                        <h3 className="mt-3 max-w-3xl text-3xl font-bold leading-tight tracking-[-0.04em] transition-colors duration-300 group-hover:text-secondary sm:text-4xl lg:text-5xl">
+                        <h3 className="mt-3 max-w-3xl text-3xl font-bold leading-tight tracking-[-0.04em] transition-colors duration-300 group-hover:text-secondary sm:text-4xl lg:text-[2.25rem] lap:text-[2.6rem] desk:text-5xl">
                           {project.title}
                         </h3>
                       </div>

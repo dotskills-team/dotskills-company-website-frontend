@@ -35,7 +35,8 @@ const HERO_CSS = `
 /* Heading: width AND height aware */
 .ax-title { font-size: clamp(2.25rem, 10.5vw, 3.5rem); }
 @media (min-width: 640px)  { .ax-title { font-size: clamp(3rem, 8vw, 4.5rem); } }
-@media (min-width: 1024px) { .ax-title { font-size: clamp(3rem, min(4vw, 9svh), 5rem); } }
+@media (min-width: 1024px) { .ax-title { font-size: clamp(2.4rem, min(3.1vw, 7svh), 3.4rem); } }
+@media (min-width: 1680px) { .ax-title { font-size: clamp(3rem, min(4vw, 9svh), 5rem); } }
 @media (min-width: 1024px) and (max-height: 760px) { .ax-meta { display: none !important; } }
 
 /* Visual box (measured area) */
@@ -44,12 +45,18 @@ const HERO_CSS = `
 @media (min-width: 1024px) { .ax-box { width: 100%; aspect-ratio: auto; height: min(40rem, calc(100svh - 7rem)); } }
 @media (min-width: 1024px) and (max-width: 1179px) { .ax-box { height: min(32rem, calc(100svh - 14rem)); } }
 
+/* Visible immediately (no waiting for JS): a CSS fallback scale per screen size
+   is used until the script measures the box and fine-tunes --hs. */
 .ax-stage {
+  --hs-fallback: .56;
   position: absolute; left: 50%; top: 50%; width: 640px; height: 640px;
-  transform: translate(-50%, -50%) scale(var(--hs, .5));
-  opacity: 0; transition: opacity .6s ease;
+  transform: translate(-50%, -50%) scale(var(--hs, var(--hs-fallback)));
+  transition: transform .4s ease;
 }
-.ax-ready .ax-stage { opacity: 1; }
+@media (min-width: 640px)  { .ax-stage { --hs-fallback: .78; } }
+@media (min-width: 1024px) { .ax-stage { --hs-fallback: .88; } }
+@media (min-width: 1440px) { .ax-stage { --hs-fallback: .97; } }
+@media (min-width: 1680px) { .ax-stage { --hs-fallback: 1; } }
 
 /* 3D */
 .ax-persp { perspective: 1600px; position: absolute; inset: 0; }
@@ -143,7 +150,7 @@ export default function HeroSection() {
       <div className="pointer-events-none absolute -right-32 top-1/2 -z-10 size-[26rem] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,oklch(0.6_0.19_290/0.22),transparent)] ax-drift sm:size-[34rem] lg:-right-40 lg:size-[42rem]" />
 
       <Container className="relative flex min-h-[inherit] items-center">
-        <div className="grid w-full items-center gap-10 py-10 sm:gap-12 sm:py-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8 lg:py-10 xl:gap-14">
+        <div className="grid w-full items-center gap-10 py-10 sm:gap-12 sm:py-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8 lg:py-10 xl:gap-9 lap:gap-11 desk:gap-14">
 
           {/* ===================== LEFT ===================== */}
 
@@ -152,7 +159,7 @@ export default function HeroSection() {
               <Eyebrow dark>Dhaka, Bangladesh</Eyebrow>
             </div>
 
-            <h1 className="break-words text-[2.1rem] font-black leading-[1.02] tracking-[-0.045em] text-white sm:text-5xl lg:text-[3.1rem] xl:text-6xl 2xl:text-[4.25rem]">
+            <h1 className="break-words text-[2.1rem] font-black leading-[1.02] tracking-[-0.045em] text-white sm:text-5xl lg:text-[2.4rem] xl:text-[2.6rem] lap:text-[3.1rem] desk:text-6xl lap:text-[3.5rem] desk:text-[4.25rem]">
               <span className="ai-accent-dark block">
                 Software Development Company in Bangladesh
               </span>
@@ -166,21 +173,21 @@ export default function HeroSection() {
               applications for startups, SMEs and growing brands, in Bangladesh and abroad.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 sm:mt-9 sm:gap-x-7">
+            <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8 lg:mt-7 desk:mt-9">
               <Link
                 href={QUOTE_HREF}
-                className="group inline-flex items-center gap-3 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-secondary-foreground shadow-[0_0_0_1px_rgba(255,255,255,0.12)_inset] transition-all duration-300 hover:-translate-y-0.5 hover:bg-secondary/90 hover:shadow-xl hover:shadow-secondary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-7 sm:py-4 sm:text-base"
+                className="group inline-flex h-12 items-center gap-3 rounded-full bg-secondary pl-6 pr-1.5 text-sm font-semibold lg:h-11 lg:pl-5 desk:h-12 desk:pl-6 text-secondary-foreground shadow-[0_0_0_1px_rgba(255,255,255,0.12)_inset] transition-all duration-300 hover:-translate-y-0.5 hover:bg-secondary/90 hover:shadow-xl hover:shadow-secondary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-7 sm:py-4 sm:text-base"
               >
                 Get a Free Quote
 
-                <span className="flex size-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-1">
+                <span className="flex size-9 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-0.5 lg:size-8 desk:size-9">
                   <ArrowRight className="size-4" />
                 </span>
               </Link>
 
               <a
                 href={CONSULT_HREF}
-                className="group inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[color:var(--ai-cyan)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base"
+                className="group inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 text-sm font-semibold text-white transition-colors hover:border-white/30 hover:bg-white/[0.08] hover:text-[color:var(--ai-cyan)] lg:h-11 lg:px-5 desk:h-12 desk:px-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base"
               >
                 Book a Free Consultation
 
@@ -188,7 +195,7 @@ export default function HeroSection() {
               </a>
             </div>
 
-            <ul className="ax-meta mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-6 lg:mt-12">
+            <ul className="ax-meta mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-6 lg:mt-8 lap:mt-10 desk:mt-12">
               {trustLine.map((item) => (
                 <li key={item} className="flex items-center gap-2 text-sm font-medium text-white/85">
                   <Check className="size-4 text-[color:var(--ai-cyan)]" aria-hidden />

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { usePathname } from "next/navigation";
 import type { MouseEventHandler } from "react";
 
@@ -12,11 +13,14 @@ import ServicesMenu from "./ServicesMenu";
 interface NavbarNavigationProps {
   className?: string;
   onNavigate?: () => void;
+  /** "all" (mobile drawer), "links" (desktop centre), "cta" (desktop right) */
+  part?: "all" | "links" | "cta";
 }
 
 export default function NavbarNavigation({
   className,
   onNavigate,
+  part = "all",
 }: NavbarNavigationProps) {
   const pathname = usePathname();
 
@@ -48,6 +52,19 @@ export default function NavbarNavigation({
       onNavigate?.();
     }
   };
+
+  const cta = (
+    <Link
+      href="/#contact"
+      onClick={handleScheduleClick}
+      className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-secondary px-5.5 text-sm font-semibold text-secondary-foreground shadow-[0_8px_24px_-8px] shadow-secondary/45 transition-all duration-300 hover:-translate-y-0.5 hover:bg-secondary/90 hover:shadow-[0_12px_28px_-8px] hover:shadow-secondary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/30 focus-visible:ring-offset-2 lg:h-10 lg:px-5 desk:h-11 desk:px-6"
+    >
+      <span className="text-[15px] lg:text-sm desk:text-[15px]">Schedule a Call</span>
+      <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
+    </Link>
+  );
+
+  if (part === "cta") return cta;
 
   return (
     <nav
@@ -119,41 +136,8 @@ export default function NavbarNavigation({
           );
         })}
 
-        {/* Schedule a Call */}
-        <li className="mt-3 lg:ml-2 lg:mt-0">
-          <Link
-            href="/#contact"
-            onClick={handleScheduleClick}
-            className="
-              group
-              inline-flex h-11
-              items-center justify-center
-              gap-2
-              rounded-xl
-              bg-secondary
-              px-5.5
-              text-sm
-              font-semibold
-              text-secondary-foreground
-              shadow-[0_8px_24px_-8px]
-              shadow-secondary/45
-              transition-all
-              duration-300
-              hover:-translate-y-0.5
-              hover:bg-secondary/90
-              hover:shadow-[0_12px_28px_-8px]
-              hover:shadow-secondary/50
-              focus-visible:outline-none
-              focus-visible:ring-2
-              focus-visible:ring-secondary/30
-              focus-visible:ring-offset-2
-            "
-          >
-            <span className="text-[17px]">
-              Schedule a Call
-            </span>
-          </Link>
-        </li>
+        {/* Schedule a Call — only in the mobile drawer; desktop shows it on the right */}
+        {part === "all" && <li className="mt-3">{cta}</li>}
       </ul>
     </nav>
   );

@@ -27,7 +27,7 @@ export default async function RelatedPosts({
   return (
     <section
       aria-labelledby="related-posts-heading"
-      className="mt-20 border-t bg-muted/30 py-16 lg:mt-28 lg:py-20"
+      className="mt-20 border-t bg-muted/30 py-16 lg:mt-16 lap:mt-20 desk:mt-28 lg:py-14 lap:py-16 desk:py-20"
     >
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-4">

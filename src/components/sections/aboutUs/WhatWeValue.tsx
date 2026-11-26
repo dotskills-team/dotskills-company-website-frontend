@@ -33,9 +33,9 @@ export default function WhatWeValue() {
   const [activeIndex, setActiveIndex] = useState(2)
 
   return (
-    <section className="w-full bg-[#f1f2f7] py-20 md:py-24 lg:py-28">
+    <section className="w-full bg-[#f1f2f7] py-20 md:py-24 lg:py-16 lap:py-20 desk:py-28">
       <div className="mx-auto max-w-[1180px] px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_550px] lg:gap-16">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_550px] lg:gap-10 lap:gap-12 desk:gap-16">
           
           {/* LEFT CONTENT */}
           <div>

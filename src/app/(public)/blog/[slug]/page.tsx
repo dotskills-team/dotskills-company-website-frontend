@@ -49,7 +49,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       <ReadingProgress />
 
       {/* ───────── Full-width banner ───────── */}
-      <header className="relative isolate flex min-h-[460px] items-end overflow-hidden bg-primary lg:min-h-[640px]">
+      <header className="relative isolate flex min-h-[460px] items-end overflow-hidden bg-primary lg:min-h-[480px] lap:min-h-[560px] desk:min-h-[640px]">
         {post.coverImage?.url && (
           <Image
             src={post.coverImage.url}
@@ -72,7 +72,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         />
 
         {/* Back to blog — pinned to the top of the banner */}
-        <div className="absolute inset-x-0 top-0 z-10 pt-24 lg:pt-28">
+        <div className="absolute inset-x-0 top-0 z-10 pt-24 lg:pt-16 lap:pt-20 desk:pt-28">
           <Container>
             <Link
               href="/blog"
@@ -84,17 +84,17 @@ export default async function BlogPostPage({ params }: PageProps) {
           </Container>
         </div>
 
-        <Container className="w-full pb-14 pt-44 lg:pb-20">
+        <Container className="w-full pb-14 pt-44 lg:pb-12 lap:pb-16 desk:pb-20">
           <div className="max-w-4xl">
             <Badge variant="secondary" className="h-7 w-fit px-4 text-[13px]">
               {post.category}
             </Badge>
 
-            <h1 className="mt-5 text-3xl font-bold leading-[1.1] tracking-tight text-primary-foreground sm:text-4xl lg:text-6xl">
+            <h1 className="mt-5 text-3xl font-bold leading-[1.1] tracking-tight text-primary-foreground sm:text-4xl lg:text-[2.6rem] lap:text-[3.1rem] desk:text-6xl">
               {post.title}
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-primary-foreground/75 lg:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-primary-foreground/75 lg:text-[15px] lap:text-base desk:text-lg">
               {post.excerpt}
             </p>
           </div>
@@ -133,8 +133,8 @@ export default async function BlogPostPage({ params }: PageProps) {
         <div
           className={
             hasToc
-              ? "mt-10 grid gap-8 lg:mt-16 lg:grid-cols-[240px_minmax(0,1fr)_56px] lg:gap-12"
-              : "mt-10 grid gap-8 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_56px] lg:gap-12"
+              ? "mt-10 grid gap-8 lg:mt-10 lap:mt-12 desk:mt-16 lg:grid-cols-[240px_minmax(0,1fr)_56px] lg:gap-12"
+              : "mt-10 grid gap-8 lg:mt-10 lap:mt-12 desk:mt-16 lg:grid-cols-[minmax(0,1fr)_56px] lg:gap-12"
           }
         >
           {/* Left: sticky contents */}

@@ -2,7 +2,7 @@ import { Container } from "@/components/shared/container";
 
 export default function BlogNewsletterCTA() {
   return (
-    <section className="relative overflow-hidden py-20 lg:py-24">
+    <section className="relative overflow-hidden py-20 lg:py-14 lap:py-18 desk:py-24">
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute left-1/2 top-0 h-105 w-105 -translate-x-1/2 rounded-full bg-secondary/5 blur-[120px]" />
       </div>

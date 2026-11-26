@@ -10,7 +10,7 @@ export function ProcessSection({
   items = processes,
 }: ProcessSectionProps) {
   return (
-    <section className="relative max-w-7xl mx-auto overflow-hidden bg-background py-20 sm:py-24 lg:py-28">
+    <section className="relative max-w-7xl mx-auto overflow-hidden bg-background py-20 sm:py-24 lg:py-16 lap:py-20 desk:py-28">
       {/* Background Accent */}
       <div
         className="
@@ -42,7 +42,7 @@ export function ProcessSection({
               mt-3
               text-3xl font-bold tracking-tight
               text-foreground
-              sm:text-4xl lg:text-5xl
+              sm:text-4xl lg:text-[2.25rem] lap:text-[2.6rem] desk:text-5xl
             "
           >
             A clear path from idea to production

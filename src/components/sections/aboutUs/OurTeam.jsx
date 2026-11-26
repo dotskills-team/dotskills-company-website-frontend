@@ -94,19 +94,19 @@ const teamMembers = [
 
 export function OurTeam() {
   return (
-    <section className="w-full bg-background py-16 sm:py-20 lg:py-20 xl:py-28">
+    <section className="w-full bg-background py-16 sm:py-20 lg:py-14 xl:py-16 lap:py-20 desk:py-28">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-14 lg:mb-14 xl:mb-20">
+        <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-14 lg:mb-9 xl:mb-12 lap:mb-16 desk:mb-20">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary sm:text-sm lg:text-xs xl:mb-4 xl:text-sm">
             Our Team
           </p>
 
-          <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-3xl xl:text-5xl">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-3xl xl:text-[2.25rem] lap:text-[2.6rem] desk:text-5xl">
             Meet the people behind our product
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7 lg:mt-4 lg:text-sm lg:leading-6 xl:mt-5 xl:text-lg xl:leading-7">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7 lg:mt-4 lg:text-sm lg:leading-6 xl:mt-5 xl:text-[15px] lap:text-base desk:text-lg xl:leading-7">
             A dedicated team working together to build simple, reliable,
             and powerful solutions for modern businesses.
           </p>

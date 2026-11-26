@@ -39,7 +39,7 @@ export function CtaStrip({
   action: "quote" | "consult";
 }) {
   return (
-    <div className="mt-12 flex flex-col gap-5 rounded-3xl border border-secondary/20 bg-secondary/[0.05] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8 lg:mt-16">
+    <div className="mt-12 flex flex-col gap-5 rounded-3xl border border-secondary/20 bg-secondary/[0.05] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8 lg:mt-10 lap:mt-12 desk:mt-16">
       <p className="max-w-2xl text-base font-medium leading-7 text-foreground sm:text-lg">{text}</p>
       <div className="shrink-0">
         {action === "quote" ? <QuoteButton /> : <ConsultButton primary />}

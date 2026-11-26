@@ -51,7 +51,7 @@ export function FeaturesSection({
   items = fallback,
 }: FeaturesSectionProps) {
   return (
-    <section className="relative overflow-hidden bg-background py-20 sm:py-24 lg:py-28">
+    <section className="relative overflow-hidden bg-background py-20 sm:py-24 lg:py-16 lap:py-20 desk:py-28">
       {/* Subtle Brand Glow */}
       <div
         className="
@@ -71,7 +71,7 @@ export function FeaturesSection({
             Our Expertise
           </p>
 
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.25rem] lap:text-[2.6rem] desk:text-5xl">
             {title}
           </h2>
 
@@ -82,7 +82,7 @@ export function FeaturesSection({
         </div>
 
         {/* Features Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-9 lap:mt-11 desk:mt-14 lg:grid-cols-3">
           {items.map((item) => (
             <article
               key={item.title}

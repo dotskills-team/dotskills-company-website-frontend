@@ -143,7 +143,7 @@ export default function ContactPage() {
           <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]" />
         </div>
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-44 pt-20 sm:px-6 sm:pb-48 sm:pt-28 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6 lg:px-8 lg:pb-56 lg:pt-32">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-44 pt-20 sm:px-6 sm:pb-48 sm:pt-28 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6 lg:px-8 lg:pb-36 lap:pb-44 desk:pb-56 lg:pt-20 lap:pt-24 desk:pt-32">
           {/* Text */}
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-medium text-white/80">
@@ -154,7 +154,7 @@ export default function ContactPage() {
               Now booking new projects
             </p>
 
-            <h1 className="mt-7 text-4xl font-bold leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-7xl">
+            <h1 className="mt-7 text-4xl font-bold leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-5xl lap:text-6xl desk:text-7xl">
               Tell us what you want to build.
               <span className="ct-shine mt-1 block bg-gradient-to-r from-secondary via-primary to-secondary bg-clip-text pb-1 text-transparent">
                 We&apos;ll take it from there.
@@ -288,9 +288,9 @@ export default function ContactPage() {
       {/* =========================================================
           FORM + INFO
       ========================================================== */}
-      <section className="relative z-10 -mt-32 pb-20 sm:-mt-36 sm:pb-28 lg:-mt-44">
+      <section className="relative z-10 -mt-32 pb-20 sm:-mt-36 sm:pb-28 lg:-mt-24 lap:-mt-32 desk:-mt-44">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-[1.45fr_0.75fr] lg:items-start lg:gap-8 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-3 shadow-2xl shadow-secondary/10 sm:p-10">
+          <div className="relative overflow-hidden rounded-3xl border border-border bg-card shadow-2xl shadow-secondary/10">
             <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-secondary via-primary to-secondary" />
             <div className="pointer-events-none absolute -right-20 -top-20 size-56 rounded-full bg-secondary/10 blur-3xl" />
 
@@ -331,8 +331,8 @@ export default function ContactPage() {
               <h2 className="text-xl font-bold tracking-tight">Reach us directly</h2>
 
               <div className="mt-5 divide-y divide-white/10">
-                <InfoRow hue={250} icon={<Mail className="size-4" />} label="Email" value="hello@dotskills.com" href="mailto:hello@dotskills.com" />
-                <InfoRow hue={165} icon={<Phone className="size-4" />} label="Phone" value="+880 1XXX-XXXXXX" href="tel:+8801000000000" />
+                <InfoRow hue={250} icon={<Mail className="size-4" />} label="Email" value="dotskills.suport@gmail.com" href="mailto:dotskills.suport@gmail.com" />
+                <InfoRow hue={165} icon={<Phone className="size-4" />} label="Phone" value="+880 1577-697124" href="tel:+8801577697124" />
                 <InfoRow hue={350} icon={<MapPin className="size-4" />} label="Office" value="Dhaka, Bangladesh" />
                 <InfoRow hue={60} icon={<Clock className="size-4" />} label="Working hours" value="Sat – Thu, 9:00 AM – 6:00 PM" />
               </div>
@@ -366,7 +366,7 @@ export default function ContactPage() {
           FAQ
       ========================================================== */}
       <section className="border-t border-border bg-muted/30 py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.7fr_1.3fr] lg:gap-10 lap:gap-12 desk:gap-16 lg:px-8">
           <div>
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Common questions</h2>
             <p className="mt-4 max-w-sm text-base leading-7 text-muted-foreground">
@@ -402,7 +402,7 @@ export default function ContactPage() {
 
             <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <h2 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+                <h2 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-[2.25rem] lap:text-[2.6rem] desk:text-5xl">
                   Prefer to talk it through?
                 </h2>
                 <p className="mt-3 max-w-xl text-base text-white/80 sm:text-lg">
@@ -411,10 +411,10 @@ export default function ContactPage() {
               </div>
 
               <a
-                href="mailto:hello@dotskills.com"
+                href="mailto:dotskills.suport@gmail.com"
                 className="group inline-flex h-13 shrink-0 items-center justify-center gap-2.5 self-start rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-neutral-900 shadow-xl transition-all hover:-translate-y-0.5 lg:self-auto"
               >
-                hello@dotskills.com
+                dotskills.suport@gmail.com
                 <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
             </div>

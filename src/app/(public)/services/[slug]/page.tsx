@@ -55,7 +55,7 @@ export default async function ServiceDetailsPage({ params }: Props) {
       /> */}
 
       {/* Benefits */}
-      <section className="bg-muted/50 py-16 sm:py-20 lg:py-24">
+      <section className="bg-muted/50 py-16 sm:py-20 lg:py-14 lap:py-18 desk:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="mx-auto max-w-3xl text-center">
@@ -63,7 +63,7 @@ export default async function ServiceDetailsPage({ params }: Props) {
               Benefits
             </p>
 
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.25rem] lap:text-[2.6rem] desk:text-5xl">
               Business Benefits
             </h2>
 
@@ -74,7 +74,7 @@ export default async function ServiceDetailsPage({ params }: Props) {
           </div>
 
           {/* Benefits */}
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-9 lap:mt-11 desk:mt-14">
             {service.benefits.map((benefit) => (
               <article
                 key={benefit.title}

@@ -4,7 +4,7 @@ import { ServiceCard } from "./ServiceCard";
 
 export function ServicesGrid() {
   return (
-    <section id="services" className="relative overflow-hidden bg-background py-20 sm:py-24 lg:py-28">
+    <section id="services" className="relative overflow-hidden bg-background py-20 sm:py-24 lg:py-16 lap:py-20 desk:py-28">
       {/* Subtle Brand Glow */}
       <div className="pointer-events-none absolute left-1/2 top-0 size-96 -translate-x-1/2 rounded-full bg-primary/5 blur-3xl" />
 
@@ -15,7 +15,7 @@ export function ServicesGrid() {
             Our Capabilities
           </p>
 
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.25rem] lap:text-[2.6rem] desk:text-5xl">
             Technology services built
             <span className="block text-primary">around your goals</span>
           </h2>

@@ -76,7 +76,7 @@ export default function OurWorkPage() {
       </div>
 
       <div className="relative mx-auto flex min-h-[calc(100vh-4rem)] max-w-7xl items-center px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid w-full items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+        <div className="grid w-full items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10 lap:gap-12 desk:gap-16">
           {/* =====================================================
               LEFT CONTENT
           ===================================================== */}
@@ -86,7 +86,7 @@ export default function OurWorkPage() {
               Our Work
             </div>
 
-            <h1 className="mt-7 text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
+            <h1 className="mt-7 text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[2.6rem] xl:text-5xl lap:text-6xl desk:text-7xl">
               Digital products
               <br />
               built for <span className="text-secondary">real business.</span>
@@ -127,11 +127,11 @@ export default function OurWorkPage() {
               RIGHT — 3D PRODUCT STACK
           ===================================================== */}
           <div
-            className="relative mx-auto h-[340px] w-full max-w-[560px] sm:h-[440px] lg:h-[540px]"
+            className="relative mx-auto h-[340px] w-full max-w-[560px] sm:h-[440px] lg:h-[440px] lap:h-[480px] desk:h-[540px]"
             aria-hidden="true"
           >
             {/* Scene (scaled per breakpoint so it never overflows) */}
-            <div className="ow-scene absolute left-1/2 top-1/2 size-[420px] -translate-x-1/2 -translate-y-1/2 scale-[0.62] sm:scale-[0.85] lg:scale-100">
+            <div className="ow-scene absolute left-1/2 top-[56%] size-[420px] -translate-x-1/2 -translate-y-1/2 scale-[0.62] sm:scale-[0.85] lg:scale-[0.78] lap:scale-[0.88] desk:top-1/2 desk:scale-100">
               <div className="ow-stack relative size-full">
                 {/* Ground shadow */}
                 <div className="ow-shadow absolute inset-6 rounded-3xl bg-black/40 blur-2xl" />
@@ -346,7 +346,7 @@ export default function OurWorkPage() {
             <Sparkles className="size-5" />
           </div>
 
-          <h2 className="mx-auto mt-6 max-w-3xl text-3xl font-bold tracking-tight text-primary-foreground sm:text-4xl lg:text-5xl">
+          <h2 className="mx-auto mt-6 max-w-3xl text-3xl font-bold tracking-tight text-primary-foreground sm:text-4xl lg:text-[2.25rem] lap:text-[2.6rem] desk:text-5xl">
             Have a project in mind?
           </h2>
 

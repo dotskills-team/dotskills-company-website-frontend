@@ -70,7 +70,7 @@ function BlogListSkeleton() {
     <div
       role="status"
       aria-label="Loading articles"
-      className="mt-8 grid gap-10 sm:mt-10 lg:mt-9 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-x-8 xl:mt-12 xl:gap-x-14"
+      className="mt-8 grid gap-10 sm:mt-10 lg:mt-9 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-x-8 xl:mt-8 lap:mt-10 desk:mt-12 xl:gap-x-14"
     >
       {/* lead */}
       <div className="min-w-0 animate-pulse">
@@ -164,7 +164,7 @@ export default function BlogSection() {
   return (
     <section
       aria-label="Latest articles"
-      className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-14 xl:py-20"
+      className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-14 xl:py-14 lap:py-16 desk:py-20"
     >
       <AiBackground />
 
@@ -181,7 +181,7 @@ export default function BlogSection() {
               retrying={isFetching}
             />
           ) : lead ? (
-            <div className="mt-8 grid gap-10 sm:mt-10 lg:mt-9 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-x-8 xl:mt-12 xl:gap-x-14">
+            <div className="mt-8 grid gap-10 sm:mt-10 lg:mt-9 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-x-8 xl:mt-8 lap:mt-10 desk:mt-12 xl:gap-x-14">
               {/* LEAD ARTICLE */}
               <motion.article
                 {...rise(0, 20)}

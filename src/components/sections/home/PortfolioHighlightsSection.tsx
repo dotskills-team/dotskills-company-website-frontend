@@ -10,7 +10,7 @@ export default function PortfolioHighlightsSection() {
     <section
       id="featured-projects"
       aria-labelledby="portfolio-heading"
-      className="relative border-y border-border bg-muted/30 py-16 sm:py-20 lg:py-24"
+      className="relative border-y border-border bg-muted/30 py-16 sm:py-20 lg:py-14 lap:py-18 desk:py-24"
     >
       <Container>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -18,7 +18,7 @@ export default function PortfolioHighlightsSection() {
             <Eyebrow>Selected Work</Eyebrow>
             <h2
               id="portfolio-heading"
-              className="mt-5 text-[2rem] font-black leading-[1.08] tracking-[-0.035em] text-foreground sm:text-4xl lg:text-5xl"
+              className="mt-5 text-[2rem] font-black leading-[1.08] tracking-[-0.035em] text-foreground sm:text-4xl lg:text-[2.25rem] lap:text-[2.6rem] desk:text-5xl"
             >
               Recent Projects <span className="ai-text-gradient">and Results</span>
             </h2>
@@ -35,7 +35,7 @@ export default function PortfolioHighlightsSection() {
           </Link>
         </div>
 
-        <div className="mt-10 overflow-hidden rounded-3xl border border-border bg-background lg:mt-14">
+        <div className="mt-10 overflow-hidden rounded-3xl border border-border bg-background lg:mt-9 lap:mt-11 desk:mt-14">
           <div className="hidden grid-cols-[1.1fr_1fr_1.2fr] gap-6 border-b border-border px-8 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground md:grid">
             <span>Project</span>
             <span>Industry and location</span>

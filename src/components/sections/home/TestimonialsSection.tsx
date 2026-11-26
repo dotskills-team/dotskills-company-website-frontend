@@ -1,142 +1,182 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import Autoplay from "embla-carousel-autoplay";
+import { MapPin, Quote, Star } from "lucide-react";
 
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-  type CarouselApi,
-} from "@/components/ui/carousel";
-
-import { testimonials } from "../testimonials/testimonials.data";
-import TestimonialCard from "../testimonials/TestimonialCard";
+import { testimonials, type TestimonialClient } from "../testimonials/testimonials.data";
 import { Container } from "@/components/shared/container";
 import { AiBackground, Eyebrow, useRise } from "@/components/shared/ai-ui";
 import { CtaStrip } from "./HomeCtas";
 
-const pad = (n: number) => String(n).padStart(2, "0");
+const reviews: TestimonialClient[] = testimonials.flatMap((g) => g.clients);
+const average = reviews.length
+  ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
+  : "5.0";
 
-const NAV_BTN =
-  "static m-0 size-9 translate-y-0 rounded-full border-border bg-background text-foreground shadow-sm transition-all duration-300 hover:border-secondary hover:bg-secondary hover:text-secondary-foreground hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary sm:size-10 lg:size-11";
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((p) => p[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+function Stars({ rating, className = "size-4" }: { rating: number; className?: string }) {
+  return (
+    <div className="flex items-center gap-0.5" aria-label={`${rating} out of 5 stars`}>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <Star
+          key={i}
+          aria-hidden
+          className={`${className} ${i < rating ? "fill-amber-400 text-amber-400" : "text-border"}`}
+        />
+      ))}
+    </div>
+  );
+}
+
+function Author({ r, dark = false }: { r: TestimonialClient; dark?: boolean }) {
+  const place = [r.designation, r.country].filter(Boolean).join(", ");
+  return (
+    <figcaption className="flex items-center gap-3">
+      <span
+        className={`flex size-11 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+          dark
+            ? "bg-white/10 text-white ring-1 ring-white/20"
+            : "bg-gradient-to-br from-[color:var(--ai-blue)]/15 to-[color:var(--ai-violet)]/20 text-secondary ring-1 ring-secondary/15"
+        }`}
+      >
+        {initials(r.name)}
+      </span>
+      <span className="min-w-0">
+        <span className={`block truncate text-sm font-semibold ${dark ? "text-white" : "text-foreground"}`}>
+          {r.name}
+        </span>
+        {place && (
+          <span
+            className={`mt-0.5 flex items-center gap-1 text-xs ${dark ? "text-white/60" : "text-muted-foreground"}`}
+          >
+            <MapPin className="size-3" aria-hidden /> {place}
+          </span>
+        )}
+      </span>
+    </figcaption>
+  );
+}
 
 export default function TestimonialsSection() {
   const rise = useRise();
-
-  const plugin = useRef<ReturnType<typeof Autoplay> | null>(null);
-  if (!plugin.current) {
-    plugin.current = Autoplay({
-      delay: 5500,
-      stopOnInteraction: false,
-      stopOnMouseEnter: true,
-      playOnInit:
-        typeof window === "undefined"
-          ? true
-          : !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    });
-  }
-
-  const [api, setApi] = useState<CarouselApi>();
-  const [selected, setSelected] = useState(0);
-  const [count, setCount] = useState(testimonials.length);
-
-  useEffect(() => {
-    if (!api) return;
-    const sync = () => {
-      setCount(api.scrollSnapList().length);
-      setSelected(api.selectedScrollSnap());
-    };
-    sync();
-    api.on("select", sync);
-    api.on("reInit", sync);
-    return () => {
-      api.off("select", sync);
-      api.off("reInit", sync);
-    };
-  }, [api]);
+  const [featured, ...rest] = reviews;
 
   return (
-    <section className="relative isolate overflow-hidden py-16 sm:py-20 md:py-24 lg:py-28">
+    <section className="relative isolate overflow-hidden py-16 sm:py-20 md:py-24 lg:py-16 lap:py-20 desk:py-28">
       <AiBackground />
 
       <Container>
         {/* HEADER */}
-        <motion.div
-          {...rise()}
-          className="mx-auto mb-10 w-full max-w-3xl text-center sm:mb-12 lg:mb-14"
-        >
+        <motion.div {...rise()} className="mx-auto mb-12 w-full max-w-3xl text-center lg:mb-10 lap:mb-12 desk:mb-16">
           <Eyebrow>Client Stories</Eyebrow>
-
           <h2 className="mx-auto mt-5 max-w-[900px] text-[clamp(2rem,5vw,4rem)] font-black leading-[1.05] tracking-[-0.045em] text-foreground">
             What Our <span className="ai-text-gradient">Clients Say</span>
           </h2>
-
           <div className="ai-hairline mx-auto mt-6 w-24 sm:w-32" />
         </motion.div>
 
-        {/* CAROUSEL */}
-        <motion.div {...rise(0.1, 22)} className="w-full min-w-0">
-          <Carousel
-            setApi={setApi}
-            plugins={[plugin.current]}
-            opts={{ loop: true, align: "start" }}
-            className="w-full min-w-0"
+        {/* BENTO GRID */}
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-3">
+          {/* Featured review */}
+          {featured && (
+            <motion.figure
+              {...rise(0.05, 24)}
+              className="group relative overflow-hidden rounded-[1.75rem] p-7 text-white shadow-[0_40px_90px_-40px] shadow-secondary/50 sm:p-10 lg:col-span-2"
+              style={{ backgroundColor: "oklch(0.21 0.03 275)" }}
+            >
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-[color:var(--ai-blue)]/25 blur-3xl transition-transform duration-700 group-hover:scale-110"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -bottom-28 -left-20 size-72 rounded-full bg-[color:var(--ai-violet)]/20 blur-3xl"
+              />
+              <Quote aria-hidden className="relative size-12 text-white/15" />
+              <div className="relative mt-4">
+                <Stars rating={featured.rating} className="size-5" />
+                <blockquote className="mt-5 text-xl font-medium leading-relaxed tracking-[-0.01em] sm:text-2xl lg:text-[1.4rem] lap:text-[1.55rem] desk:text-[1.75rem] lg:leading-[1.45]">
+                  “{featured.review}”
+                </blockquote>
+                <div className="mt-8 border-t border-white/10 pt-6">
+                  <Author r={featured} dark />
+                </div>
+              </div>
+            </motion.figure>
+          )}
+
+          {/* Rating summary */}
+          <motion.div
+            {...rise(0.1, 24)}
+            className="relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] border border-border bg-background p-7 sm:p-8"
           >
-            <CarouselContent className="-ml-3 py-4 min-[375px]:-ml-4 sm:-ml-5 lg:-ml-6">
-              {testimonials.map((testimonial) => (
-                <CarouselItem
-                  key={testimonial.id}
-                  className="min-w-0 basis-full pl-3 min-[375px]:pl-4 sm:pl-5 lg:pl-6"
-                >
-                  <div className="h-full min-w-0">
-                    <TestimonialCard testimonial={testimonial} />
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-
-            {/* controls: counter · dots · arrows */}
-            <div className="mt-4 flex items-center justify-between gap-4 sm:mt-6">
-              <p className="shrink-0 font-mono text-sm tabular-nums" aria-live="polite">
-                <span className="font-bold text-foreground">{pad(selected + 1)}</span>
-                <span className="text-muted-foreground"> / {pad(count)}</span>
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-gradient-to-br from-[color:var(--ai-blue)]/15 to-[color:var(--ai-violet)]/15 blur-2xl"
+            />
+            <div className="relative">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                Average client rating
               </p>
-
-              <div className="flex min-w-0 flex-wrap items-center justify-center gap-2">
-                {Array.from({ length: count }).map((_, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    aria-label={`Go to testimonial ${i + 1}`}
-                    aria-current={i === selected}
-                    onClick={() => api?.scrollTo(i)}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      i === selected
-                        ? "w-8 bg-gradient-to-r from-[color:var(--ai-blue)] to-[color:var(--ai-violet)]"
-                        : "w-1.5 bg-border hover:bg-secondary/50"
-                    }`}
-                  />
+              <p className="ai-text-gradient mt-3 text-7xl font-black tracking-tight">{average}</p>
+              <Stars rating={Math.round(Number(average))} className="mt-3 size-5" />
+            </div>
+            <div className="relative mt-8">
+              <div className="flex -space-x-2.5">
+                {reviews.map((r) => (
+                  <span
+                    key={r.id}
+                    className="flex size-10 items-center justify-center rounded-full border-2 border-background bg-gradient-to-br from-[color:var(--ai-blue)]/20 to-[color:var(--ai-violet)]/25 text-xs font-bold text-secondary"
+                    title={r.name}
+                  >
+                    {initials(r.name)}
+                  </span>
                 ))}
               </div>
-
-              <div className="flex shrink-0 items-center gap-2.5">
-                <CarouselPrevious className={NAV_BTN} />
-                <CarouselNext className={NAV_BTN} />
-              </div>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Based on {reviews.length} client reviews
+              </p>
             </div>
-          </Carousel>
-        </motion.div>
+          </motion.div>
+
+          {/* Other reviews */}
+          {rest.map((r, i) => (
+            <motion.figure
+              key={r.id}
+              {...rise(0.12 + i * 0.06, 24)}
+              className="group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-border bg-background/80 p-7 backdrop-blur transition-all duration-500 hover:-translate-y-1 hover:border-secondary/30 hover:shadow-[0_30px_70px_-40px] hover:shadow-secondary/40"
+            >
+              <span
+                aria-hidden
+                className="absolute inset-x-7 top-0 h-px bg-gradient-to-r from-transparent via-secondary/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              />
+              <div className="flex items-center justify-between">
+                <Stars rating={r.rating} />
+                <Quote aria-hidden className="size-7 text-secondary/15" />
+              </div>
+              <blockquote className="mt-5 flex-1 text-[15px] leading-7 text-foreground/85">
+                “{r.review}”
+              </blockquote>
+              <div className="mt-6 border-t border-border pt-5">
+                <Author r={r} />
+              </div>
+            </motion.figure>
+          ))}
+        </div>
 
         <CtaStrip text="Join the businesses growing with DotSkills." action="consult" />
 
         {/* BOTTOM META */}
         <motion.div
           {...rise(0.15, 10)}
-          className="mt-8 flex w-full flex-col items-center justify-between gap-3 border-t border-border pt-5 sm:mt-10 sm:flex-row sm:gap-5 sm:pt-6 lg:mt-12"
+          className="mt-8 flex w-full flex-col items-center justify-between gap-3 border-t border-border pt-5 sm:mt-10 sm:flex-row sm:gap-5 sm:pt-6 lg:mt-8 lap:mt-10 desk:mt-12"
         >
           <div className="flex items-center gap-2">
             <span className="size-1.5 rounded-full bg-[color:var(--ai-blue)]" />

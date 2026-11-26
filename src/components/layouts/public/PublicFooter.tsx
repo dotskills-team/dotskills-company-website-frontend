@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import {
   FaFacebookF,
-  FaGithub,
   FaInstagram,
   FaLinkedinIn,
 } from "react-icons/fa6";
@@ -14,23 +13,18 @@ import FooterNavigation from "./FooterNavigation";
 const socialLinks = [
   {
     label: "Facebook",
-    href: "https://facebook.com",
+    href: "https://www.facebook.com/dotskills/",
     icon: FaFacebookF,
   },
   {
     label: "LinkedIn",
-    href: "https://linkedin.com",
+    href: "https://www.linkedin.com/company/dotskills",
     icon: FaLinkedinIn,
   },
   {
     label: "Instagram",
-    href: "https://instagram.com",
+    href: "https://www.instagram.com/dotskillsit",
     icon: FaInstagram,
-  },
-  {
-    label: "GitHub",
-    href: "https://github.com",
-    icon: FaGithub,
   },
 ];
 
@@ -65,10 +59,10 @@ export default function PublicFooter() {
               <div className="flex items-center gap-3">
                 <Mail className="size-5 text-secondary" />
                 <a
-                  href="mailto:hello@dotskills.com"
+                  href="mailto:dotskills.suport@gmail.com"
                   className="transition-colors hover:text-secondary"
                 >
-                  dotskills.official@gmail.com
+                  dotskills.suport@gmail.com
 
                 </a>
               </div>
@@ -76,10 +70,10 @@ export default function PublicFooter() {
               <div className="flex items-center gap-3">
                 <Phone className="size-5 text-secondary" />
                 <a
-                  href="tel:+8801700000000"
+                  href="tel:+8801577697124"
                   className="transition-colors hover:text-secondary"
                 >
-                  +880 1700-000000
+                  +880 1577-697124
                 </a>
               </div>
             </div>

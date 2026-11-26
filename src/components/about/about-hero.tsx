@@ -69,7 +69,7 @@ export default function AboutHero() {
         <div className="absolute -bottom-40 -left-32 size-[26rem] rounded-full bg-primary/10 blur-3xl" />
       </div>
 
-      <div className="relative mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 sm:py-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16 lg:px-8 lg:py-12">
+      <div className="relative mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 sm:py-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-10 lap:gap-12 desk:gap-16 lg:px-8 lg:py-12 desk:py-14">
         {/* =====================================================
             CONTENT
         ===================================================== */}
@@ -81,7 +81,7 @@ export default function AboutHero() {
             </p>
           </div>
 
-          <h1 className="mt-7 max-w-4xl text-5xl font-bold leading-[0.95] tracking-[-0.05em] text-white sm:text-3xl lg:text-4xl xl:text-5xl">
+          <h1 className="mt-7 max-w-4xl text-5xl font-bold leading-[0.95] tracking-[-0.05em] text-white sm:text-3xl lg:text-[1.9rem] xl:text-[2.25rem] lap:text-[2.6rem] desk:text-5xl">
             We build
             <span className="block text-white/45">digital products</span>
             <span className="block">
@@ -128,7 +128,7 @@ export default function AboutHero() {
         {/* =====================================================
             3D VISUAL — ROTATING CUBE + ORBITS
         ===================================================== */}
-        <div className="mx-auto w-full max-w-md sm:max-w-lg lg:max-w-xl">
+        <div className="mx-auto w-full max-w-md sm:max-w-lg lg:max-w-[22rem] lap:max-w-[26rem] desk:max-w-xl">
           <div className="ab-scene relative aspect-square w-full" aria-hidden="true">
             <div className="ab-tilt absolute inset-0 flex items-center justify-center">
               {/* Orbit ring 1 */}

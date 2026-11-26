@@ -38,7 +38,7 @@ export function ServicesHero() {
   ];
 
   return (
-    <section className="relative isolate overflow-hidden bg-primary py-16 text-primary-foreground sm:py-20 lg:py-28">
+    <section className="relative isolate overflow-hidden bg-primary py-16 text-primary-foreground sm:py-20 lg:py-16 lap:py-20 desk:py-28">
       {/* =========================================================
           AMBIENT BACKGROUND
       ========================================================= */}
@@ -87,7 +87,7 @@ export function ServicesHero() {
           MAIN CONTAINER
       ========================================================= */}
 
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16 lg:px-8">
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10 lap:gap-12 desk:gap-16 lg:px-8">
         {/* =======================================================
             LEFT CONTENT
         ======================================================= */}
@@ -108,7 +108,7 @@ export function ServicesHero() {
           </div>
 
           {/* Heading */}
-          <h1 className="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:text-6xl xl:text-7xl">
+          <h1 className="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:text-[2.6rem] xl:text-5xl lap:text-6xl desk:text-7xl">
             Digital Solutions{" "}
             <span className="bg-gradient-to-r from-white via-white to-white/55 bg-clip-text text-transparent">
               Built for
@@ -117,7 +117,7 @@ export function ServicesHero() {
           </h1>
 
           {/* Description */}
-          <p className="mt-6 max-w-2xl text-sm leading-6 text-white/60 sm:text-base sm:leading-7 lg:text-lg">
+          <p className="mt-6 max-w-2xl text-sm leading-6 text-white/60 sm:text-base sm:leading-7 lg:text-[15px] lap:text-base desk:text-lg">
             From custom software to AI-powered solutions, we help businesses
             build scalable, secure and high-performance digital products.
           </p>
@@ -164,7 +164,7 @@ export function ServicesHero() {
             RIGHT 3D AI INTERFACE
         ======================================================= */}
 
-        <div className="relative z-10 mx-auto flex w-full max-w-xl items-center justify-center py-8 sm:py-10 lg:min-h-[560px] lg:py-0">
+        <div className="relative z-10 mx-auto flex w-full max-w-xl items-center justify-center py-8 sm:py-10 lg:min-h-[440px] lap:min-h-[500px] desk:min-h-[560px] lg:py-0">
           {/* Main ambient glow */}
           <div className="pointer-events-none absolute left-1/2 top-1/2 size-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary/10 blur-[90px] sm:size-[380px]" />
 

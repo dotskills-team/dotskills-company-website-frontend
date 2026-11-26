@@ -35,7 +35,7 @@ export default function AboutPage() {
       <OurTeam />
       <WhatWeValue />
       {/* ========================================================= VALUES ========================================================= */}
-      <section className="relative overflow-hidden bg-background py-14 sm:py-12 lg:py-20">
+      <section className="relative overflow-hidden bg-background py-14 sm:py-12 lg:py-7 lap:py-10 desk:py-14 lap:py-16 desk:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
@@ -44,7 +44,7 @@ export default function AboutPage() {
                 What We Believe
               </p>
 
-              <h2 className="mt-5 max-w-xl text-4xl font-bold leading-[0.95] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
+              <h2 className="mt-5 max-w-xl text-4xl font-bold leading-[0.95] tracking-[-0.045em] sm:text-5xl lg:text-[2.6rem] lap:text-[3.1rem] desk:text-6xl">
                 Principles that
                 <span className="block text-muted-foreground">
                   shape everything.
@@ -52,7 +52,7 @@ export default function AboutPage() {
               </h2>
             </div>
 
-            <p className="max-w-xl text-base leading-7 text-muted-foreground lg:ml-auto lg:text-lg">
+            <p className="max-w-xl text-base leading-7 text-muted-foreground lg:ml-auto lg:text-[15px] lap:text-base desk:text-lg">
               Great products are not only defined by what they do. They are defined
               by the thinking, discipline, and values behind every decision.
             </p>
@@ -68,7 +68,7 @@ export default function AboutPage() {
                   key={value.title}
                   className="group relative border-b border-border"
                 >
-                  <div className="grid min-h-[190px] items-center gap-8 py-10 transition-all duration-500 lg:grid-cols-[120px_1fr_auto] lg:py-12">
+                  <div className="grid min-h-[190px] lg:min-h-[140px] desk:min-h-[190px] items-center gap-8 py-10 transition-all duration-500 lg:grid-cols-[120px_1fr_auto] lg:py-7 lap:py-9 desk:py-12">
                     {/* Number */}
                     <div className="relative">
                       <span className="text-6xl font-bold tracking-[-0.06em] text-muted-foreground/20 transition-all duration-500 group-hover:text-secondary/20 sm:text-7xl">
@@ -83,7 +83,7 @@ export default function AboutPage() {
                       </div>
 
                       <div>
-                        <h3 className="text-2xl font-semibold tracking-[-0.025em] transition-transform duration-500 group-hover:translate-x-2 sm:text-3xl lg:text-4xl">
+                        <h3 className="text-2xl font-semibold tracking-[-0.025em] transition-transform duration-500 group-hover:translate-x-2 sm:text-3xl lg:text-[1.9rem] lap:text-[2.1rem] desk:text-4xl">
                           {value.title}
                         </h3>
 
@@ -108,7 +108,7 @@ export default function AboutPage() {
         </div>
       </section>
       {/* ========================================================= EXPERTISE ========================================================= */}
-      <section className="relative overflow-hidden bg-muted/30 py-14 sm:py-22 lg:py-20">
+      <section className="relative overflow-hidden bg-muted/30 py-14 sm:py-22 lg:py-7 lap:py-10 desk:py-14 lap:py-16 desk:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
@@ -117,7 +117,7 @@ export default function AboutPage() {
                 Our Expertise
               </p>
 
-              <h2 className="mt-5 text-4xl font-bold leading-[0.95] tracking-[-0.05em] sm:text-5xl lg:text-7xl">
+              <h2 className="mt-5 text-4xl font-bold leading-[0.95] tracking-[-0.05em] sm:text-5xl lg:text-[2.25rem] lap:text-[2.6rem] desk:text-5xl lap:text-6xl desk:text-7xl">
                 We turn complex ideas
                 <span className="block text-muted-foreground">
                   into simple products.
@@ -152,10 +152,10 @@ export default function AboutPage() {
               hover:shadow-2xl hover:shadow-secondary/5
               sm:p-9
               ${isLarge
-                      ? "min-h-[380px] lg:col-span-7"
+                      ? "min-h-[380px] lg:min-h-[300px] desk:min-h-[380px] lg:col-span-7"
                       : isWide
-                        ? "min-h-[280px] lg:col-span-7"
-                        : "min-h-[280px] lg:col-span-5"
+                        ? "min-h-[280px] lg:min-h-[230px] desk:min-h-[280px] lg:col-span-7"
+                        : "min-h-[280px] lg:min-h-[230px] desk:min-h-[280px] lg:col-span-5"
                     }
             `}
                 >
@@ -196,7 +196,7 @@ export default function AboutPage() {
         </div>
       </section>
       {/* ========================================================= PROCESS ========================================================= */}
-      <section className="relative overflow-hidden bg-background py-14 sm:py-22 lg:py-20">
+      <section className="relative overflow-hidden bg-background py-14 sm:py-22 lg:py-7 lap:py-10 desk:py-14 lap:py-16 desk:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-end">
@@ -205,7 +205,7 @@ export default function AboutPage() {
                 How We Work
               </p>
 
-              <h2 className="mt-5 max-w-3xl text-4xl font-bold leading-[0.95] tracking-[-0.05em] sm:text-5xl lg:text-7xl">
+              <h2 className="mt-5 max-w-3xl text-4xl font-bold leading-[0.95] tracking-[-0.05em] sm:text-5xl lg:text-[2.25rem] lap:text-[2.6rem] desk:text-5xl lap:text-6xl desk:text-7xl">
                 A better process
                 <span className="block text-muted-foreground">
                   creates better products.
@@ -213,7 +213,7 @@ export default function AboutPage() {
               </h2>
             </div>
 
-            <p className="max-w-md text-base leading-7 text-muted-foreground lg:ml-auto lg:text-lg">
+            <p className="max-w-md text-base leading-7 text-muted-foreground lg:ml-auto lg:text-[15px] lap:text-base desk:text-lg">
               From the first conversation to the final launch, we keep the process
               focused, transparent, and intentional.
             </p>
@@ -228,7 +228,7 @@ export default function AboutPage() {
               {aboutProcess.map((item, index) => (
                 <div
                   key={item.step}
-                  className="group relative border-b border-border py-10 lg:py-14"
+                  className="group relative border-b border-border py-10 lg:py-7 lap:py-10 desk:py-14"
                 >
                   <div className="grid gap-8 lg:grid-cols-[86px_280px_1fr_auto] lg:items-center">
                     {/* Step */}

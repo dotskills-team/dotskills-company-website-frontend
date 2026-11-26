@@ -65,7 +65,7 @@ export default function ServicesSection() {
   return (
     <section
       aria-labelledby="services-heading"
-      className="relative isolate overflow-hidden py-16 sm:py-20 lg:py-24"
+      className="relative isolate overflow-hidden py-16 sm:py-20 lg:py-14 lap:py-18 desk:py-24"
     >
       <AiBackground />
 
@@ -73,13 +73,13 @@ export default function ServicesSection() {
         {/* HEADER */}
         <motion.div
           {...rise()}
-          className="mb-10 grid gap-6 sm:mb-12 lg:mb-14 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-14"
+          className="mb-10 grid gap-6 sm:mb-12 lg:mb-9 lap:mb-11 desk:mb-14 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-9 lap:gap-11 desk:gap-14"
         >
           <div>
             <Eyebrow>Our Services</Eyebrow>
             <h2
               id="services-heading"
-              className="mt-5 text-[2rem] font-black leading-[1.05] tracking-[-0.035em] text-foreground sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-6xl"
+              className="mt-5 text-[2rem] font-black leading-[1.05] tracking-[-0.035em] text-foreground sm:text-4xl md:text-5xl lg:text-[2.4rem] xl:text-[2.6rem] lap:text-[3.1rem] desk:text-6xl"
             >
               Custom Software and Web Development{" "}
               <span className="ai-text-gradient">Services in Bangladesh</span>

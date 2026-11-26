@@ -16,10 +16,10 @@ import {
 import { useSubmitContact } from "@/lib/queries/contact.queries";
 import { getErrorMessage } from "@/lib/utils/error";
 
-import { BUDGETS, PROJECT_TYPES, tone } from "./contact.shared";
+import { BUDGETS, PROJECT_TYPES } from "./contact.shared";
 
 const inputClass =
-  "w-full rounded-xl border border-border bg-background pl-11 pr-4 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/60 hover:border-secondary/40 focus:border-secondary focus:ring-4 focus:ring-secondary/15";
+  "w-full rounded-xl border border-border bg-muted/30 pl-11 pr-4 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/60 hover:border-secondary/40 focus:border-secondary focus:bg-background focus:ring-4 focus:ring-secondary/15 disabled:opacity-60";
 
 export default function ContactFormCard() {
   const [submitted, setSubmitted] = useState(false);
@@ -78,22 +78,19 @@ export default function ContactFormCard() {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-card p-6 shadow-2xl shadow-secondary/10 sm:p-10">
-      {/* <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-secondary via-primary to-secondary" /> */}
-      <div className="pointer-events-none absolute -right-20 -top-20 size-56 rounded-full bg-secondary/10 blur-3xl" />
+    <div className="relative h-full p-6 sm:p-9 lg:p-8 desk:p-10">
+      <div className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-secondary/10 blur-3xl" />
 
       {submitted ? (
-        <div className="relative py-10 text-center sm:py-16" role="status">
-          <div className="mx-auto flex size-20 items-center justify-center rounded-full bg-gradient-to-br from-secondary to-primary text-white shadow-xl shadow-secondary/30">
-            <CheckCircle2 className="size-10" strokeWidth={1.8} />
+        <div className="relative flex h-full flex-col items-center justify-center py-12 text-center" role="status">
+          <div className="relative flex size-20 items-center justify-center rounded-full bg-secondary text-secondary-foreground shadow-xl shadow-secondary/30">
+            <span className="absolute inset-0 animate-ping rounded-full bg-secondary/30" />
+            <CheckCircle2 className="relative size-10" strokeWidth={1.8} />
           </div>
-
           <h2 className="mt-8 text-3xl font-bold tracking-tight">Brief received. Thank you!</h2>
-
           <p className="mx-auto mt-4 max-w-md text-base leading-7 text-muted-foreground">
             We&apos;ve got your message and will reply within one business day to schedule a short intro call.
           </p>
-
           <button
             type="button"
             onClick={reset}
@@ -103,10 +100,10 @@ export default function ContactFormCard() {
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="relative space-y-9">
+        <form onSubmit={handleSubmit} className="relative space-y-8 lg:space-y-7 desk:space-y-8">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Start your project</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-[1.6rem] desk:text-3xl">Start your project</h2>
+            <p className="mt-1.5 text-sm text-muted-foreground">
               It takes about two minutes. Fields marked * are required.
             </p>
           </div>
@@ -118,11 +115,10 @@ export default function ContactFormCard() {
             <input id="hp_field" name="hp_field" type="text" tabIndex={-1} autoComplete="off" />
           </div>
 
-          {/* Project type */}
+          {/* 01 Project type */}
           <fieldset disabled={isPending}>
-            <legend className="text-sm font-semibold">What do you need? *</legend>
-
-            <div className="mt-3 flex flex-wrap gap-2.5">
+            <StepLegend n="01">What do you need? *</StepLegend>
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {PROJECT_TYPES.map((t) => {
                 const active = types.includes(t.label);
                 return (
@@ -131,37 +127,33 @@ export default function ContactFormCard() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => toggleType(t.label)}
-                    className="inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary/20"
-                    style={
+                    className={`flex min-h-11 items-center gap-2.5 rounded-xl border px-3.5 py-2 text-left text-sm font-medium leading-tight transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary/20 ${
                       active
-                        ? {
-                            borderColor: tone(t.hue, 0.65, 0.16),
-                            backgroundColor: tone(t.hue, 0.72, 0.16, 0.14),
-                          }
-                        : undefined
-                    }
+                        ? "border-secondary bg-secondary/[0.07] text-foreground shadow-[0_8px_24px_-14px] shadow-secondary/60"
+                        : "border-border bg-muted/30 text-muted-foreground hover:border-secondary/40 hover:text-foreground"
+                    }`}
                   >
                     <span
-                      className="flex size-4 items-center justify-center rounded-full"
-                      style={{ backgroundColor: tone(t.hue, 0.7, 0.16) }}
+                      className={`flex size-4 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                        active ? "border-secondary bg-secondary text-secondary-foreground" : "border-border bg-background"
+                      }`}
                     >
-                      {active && <Check className="size-2.5 text-white" strokeWidth={4} />}
+                      {active && <Check className="size-3" strokeWidth={3.5} />}
                     </span>
-                    <span className={active ? "text-foreground" : "text-muted-foreground"}>{t.label}</span>
+                    <span>{t.label}</span>
                   </button>
                 );
               })}
             </div>
           </fieldset>
 
-          {/* Budget */}
+          {/* 02 Budget — segmented control */}
           <fieldset disabled={isPending}>
-            <legend className="text-sm font-semibold">Estimated budget</legend>
-
+            <StepLegend n="02">Estimated budget</StepLegend>
             <div
               role="radiogroup"
               aria-label="Estimated budget"
-              className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5"
+              className="mt-3 flex flex-wrap gap-1 rounded-2xl border border-border bg-muted/40 p-1"
             >
               {BUDGETS.map((b) => {
                 const active = budget === b;
@@ -172,10 +164,10 @@ export default function ContactFormCard() {
                     role="radio"
                     aria-checked={active}
                     onClick={() => setBudget(active ? "" : b)}
-                    className={`h-11 rounded-xl border px-2 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary/20 ${
+                    className={`h-10 flex-1 basis-[30%] whitespace-nowrap rounded-xl px-3 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary/20 sm:basis-0 ${
                       active
-                        ? "border-transparent bg-gradient-to-r from-secondary to-primary text-white shadow-lg shadow-secondary/25"
-                        : "border-border text-muted-foreground hover:-translate-y-0.5 hover:border-secondary/50 hover:text-foreground"
+                        ? "bg-background text-secondary shadow-sm ring-1 ring-secondary/30"
+                        : "text-muted-foreground hover:bg-background/60 hover:text-foreground"
                     }`}
                   >
                     {b}
@@ -185,67 +177,71 @@ export default function ContactFormCard() {
             </div>
           </fieldset>
 
-          {/* Details */}
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Field id="name" label="Full name *" icon={<User className="size-4" />}>
-              <input id="name" name="name" type="text" required minLength={2} maxLength={100} autoComplete="name" placeholder="John Doe" disabled={isPending} className={`h-12 ${inputClass}`} />
-            </Field>
+          {/* 03 Details */}
+          <fieldset disabled={isPending}>
+            <StepLegend n="03">Your details</StepLegend>
+            <div className="mt-3 grid gap-4 sm:grid-cols-2">
+              <Field id="name" label="Full name *" icon={<User className="size-4" />}>
+                <input id="name" name="name" type="text" required minLength={2} maxLength={100} autoComplete="name" placeholder="John Doe" className={`h-12 ${inputClass}`} />
+              </Field>
+              <Field id="email" label="Email address *" icon={<Mail className="size-4" />}>
+                <input id="email" name="email" type="email" required maxLength={150} autoComplete="email" placeholder="john@company.com" className={`h-12 ${inputClass}`} />
+              </Field>
+              <Field id="phone" label="Phone number" icon={<Phone className="size-4" />}>
+                <input id="phone" name="phone" type="tel" maxLength={30} autoComplete="tel" placeholder="+880 1XXX-XXXXXX" className={`h-12 ${inputClass}`} />
+              </Field>
+              <Field id="company" label="Company" icon={<Building2 className="size-4" />}>
+                <input id="company" name="company" type="text" maxLength={120} autoComplete="organization" placeholder="Your company" className={`h-12 ${inputClass}`} />
+              </Field>
+            </div>
+          </fieldset>
 
-            <Field id="email" label="Email address *" icon={<Mail className="size-4" />}>
-              <input id="email" name="email" type="email" required maxLength={150} autoComplete="email" placeholder="john@company.com" disabled={isPending} className={`h-12 ${inputClass}`} />
-            </Field>
-
-            <Field id="phone" label="Phone number" icon={<Phone className="size-4" />}>
-              <input id="phone" name="phone" type="tel" maxLength={30} autoComplete="tel" placeholder="+880 1XXX-XXXXXX" disabled={isPending} className={`h-12 ${inputClass}`} />
-            </Field>
-
-            <Field id="company" label="Company" icon={<Building2 className="size-4" />}>
-              <input id="company" name="company" type="text" maxLength={120} autoComplete="organization" placeholder="Your company" disabled={isPending} className={`h-12 ${inputClass}`} />
-            </Field>
-          </div>
-
-          <Field id="message" label="Tell us about your project *" icon={<MessageSquare className="size-4" />} top>
-            <textarea
-              id="message"
-              name="message"
-              rows={6}
-              required
-              minLength={10}
-              maxLength={5000}
-              disabled={isPending}
-              placeholder="What are you building? What problem should it solve? Any deadline or links we should see?"
-              className={`resize-y py-3 ${inputClass}`}
-            />
-          </Field>
+          {/* 04 Message */}
+          <fieldset disabled={isPending}>
+            <StepLegend n="04">Your project</StepLegend>
+            <div className="mt-3">
+              <Field id="message" label="Tell us about your project *" icon={<MessageSquare className="size-4" />} top>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={5}
+                  required
+                  minLength={10}
+                  maxLength={5000}
+                  placeholder="What are you building? What problem should it solve? Any deadline or links we should see?"
+                  className={`resize-y py-3 ${inputClass}`}
+                />
+              </Field>
+            </div>
+          </fieldset>
 
           {error && (
-            <p
-              className="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
-              role="alert"
-            >
+            <p className="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive" role="alert">
               {error}
             </p>
           )}
 
-          <div className="flex flex-col gap-5 border-t border-border pt-7 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-xs text-xs leading-5 text-muted-foreground">
               By sending this, you agree to be contacted about your inquiry. We never share your details.
             </p>
-
             <button
               type="submit"
               disabled={isPending}
-              className="group inline-flex h-12 w-full shrink-0 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-secondary to-primary px-8 text-sm font-semibold text-white shadow-lg shadow-secondary/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary/30 disabled:pointer-events-none disabled:opacity-70 sm:w-auto"
+              className="group inline-flex h-12 w-full shrink-0 items-center justify-center gap-2.5 rounded-full bg-secondary pl-7 pr-2 text-sm font-semibold text-secondary-foreground shadow-lg shadow-secondary/30 transition-all hover:-translate-y-0.5 hover:bg-secondary/90 hover:shadow-xl hover:shadow-secondary/40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary/30 disabled:pointer-events-none disabled:opacity-70 sm:w-auto"
             >
               {isPending ? (
                 <>
                   <Loader2 className="size-4 animate-spin" />
                   Sending…
+                  <span className="w-3" />
                 </>
               ) : (
                 <>
                   Send project brief
-                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  <span className="flex size-8 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-0.5">
+                    <ArrowRight className="size-4" />
+                  </span>
                 </>
               )}
             </button>
@@ -253,6 +249,17 @@ export default function ContactFormCard() {
         </form>
       )}
     </div>
+  );
+}
+
+function StepLegend({ n, children }: { n: string; children: React.ReactNode }) {
+  return (
+    <legend className="flex items-center gap-2.5 text-sm font-semibold text-foreground">
+      <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-secondary/10 px-1.5 font-mono text-[11px] font-bold text-secondary">
+        {n}
+      </span>
+      {children}
+    </legend>
   );
 }
 
@@ -271,7 +278,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block text-sm font-semibold">
+      <label htmlFor={id} className="mb-1.5 block text-xs font-semibold text-foreground/80">
         {label}
       </label>
       <div className="relative">

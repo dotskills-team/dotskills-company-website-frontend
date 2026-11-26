@@ -19,37 +19,47 @@ type Client = {
   /** Card background behind the logo. "dark" (default) suits white/light
    *  logos, "light" suits dark/colored logos. */
   bg?: "dark" | "light";
+  /** "mask" (default): transparent logo drawn as one-colour silhouette.
+   *  "image": logo with its own background, shown as-is (blended). */
+  mode?: "mask" | "image";
 };
 const clients: Client[] = [
   {
-    name: "Client One",
+    name: "ARA",
     industry: "E-commerce",
     country: "Bangladesh",
     logo: "/clients/1.png",
   },
   {
-    name: "Client Two",
+    name: "Fujitsu",
     industry: "Fintech",
     country: "UAE",
     logo: "/clients/2.webp",
   },
   {
-    name: "Client Three",
+    name: "Three Dot",
     industry: "Healthcare",
     country: "UK",
     logo: "/clients/3.png",
   },
   {
-    name: "Client Four",
+    name: "galad",
     industry: "Education",
     country: "Bangladesh",
     logo: "/clients/4.png",
   },
   {
-    name: "Client Five",
+    name: "Grace Beauty",
     industry: "Logistics",
     country: "Singapore",
     logo: "/clients/5.png",
+  },
+  {
+    name: "ACFE Bangladesh Chapter",
+    industry: "Professional association",
+    country: "Bangladesh",
+    logo: "/clients/6.png",
+    mode: "image",
   },
 ];
 
@@ -61,10 +71,11 @@ const stats = [
 ];
 
 const testimonial = {
+  // Real client review (from testimonials data)
   quote:
-    "They understood our product from day one and shipped a fast, stable platform without the usual back and forth. Communication was clear at every step.",
-  name: "Full Name",
-  role: "CEO, Company Name",
+    "They understood my requirements perfectly, communicated professionally, and delivered the work on time with great attention to detail.",
+  name: "Mohammad Fahim",
+  role: "Client, Dhaka",
   rating: 5,
 };
 
@@ -79,59 +90,52 @@ function initials(name: string) {
     .toUpperCase();
 }
 
-/**
- * Logo-only card.
- * - Fixed card size so every logo sits in the same visual "slot".
- * - Logo fills the slot with object-contain, so wide and square logos both
- *   keep their proportions and never get cropped or stretched.
- * - Solid background (dark brand color by default) so the logo is always
- *   clearly visible. Set `bg: "light"` on a client for dark logos.
- */
-const cardTheme = {
-  dark: "border-white/10 bg-[oklch(25.7%_0.09_281.288)] hover:border-white/30 hover:shadow-lg hover:shadow-black/20",
-  light:
-    "border-border/70 bg-white hover:border-secondary/40 hover:shadow-lg hover:shadow-secondary/10",
-} as const;
-
 function ClientCard({ client }: { client: Client }) {
-  const theme = client.bg ?? "dark";
-  const isDark = theme === "dark";
+  const mode = client.mode ?? "mask";
 
   return (
     <div
-      className={`group/client flex h-24 w-52 shrink-0 items-center justify-center rounded-2xl border px-7 py-5 shadow-sm transition-all duration-300 hover:-translate-y-1 sm:h-28 sm:w-64 sm:px-9 sm:py-6 ${cardTheme[theme]}`}
+      className="group/client relative flex h-24 w-52 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border/70 bg-background/90 px-8 py-5 shadow-[0_1px_2px_rgb(0_0_0/0.04)] backdrop-blur transition-all duration-500 hover:-translate-y-1 hover:border-secondary/30 hover:shadow-[0_24px_50px_-28px] hover:shadow-secondary/40 sm:h-28 sm:w-60 sm:px-10"
       title={client.name}
     >
+      {/* hover sheen */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[color:var(--ai-blue)]/[0.06] via-transparent to-[color:var(--ai-violet)]/[0.08] opacity-0 transition-opacity duration-500 group-hover/client:opacity-100"
+      />
       {client.logo ? (
-        <div className="relative h-full w-full">
-          <Image
-            src={client.logo}
-            alt={`${client.name} logo`}
-            fill
-            sizes="(min-width: 640px) 200px, 160px"
-            unoptimized={client.logo.endsWith(".svg")}
-            className="object-contain transition-transform duration-300 group-hover/client:scale-105"
+        mode === "mask" ? (
+          /* one-colour silhouette: slate by default, brand gradient on hover */
+          <span
+            role="img"
+            aria-label={`${client.name} logo`}
+            className="relative block h-full w-full bg-foreground/55 transition-all duration-500 group-hover/client:scale-105 group-hover/client:bg-gradient-to-r group-hover/client:from-[color:var(--ai-blue)] group-hover/client:to-[color:var(--ai-violet)]"
+            style={{
+              WebkitMaskImage: `url(${client.logo})`,
+              maskImage: `url(${client.logo})`,
+              WebkitMaskRepeat: "no-repeat",
+              maskRepeat: "no-repeat",
+              WebkitMaskPosition: "center",
+              maskPosition: "center",
+              WebkitMaskSize: "contain",
+              maskSize: "contain",
+            }}
           />
-        </div>
+        ) : (
+          <div className="relative h-full w-full">
+            <Image
+              src={client.logo}
+              alt={`${client.name} logo`}
+              fill
+              sizes="(min-width: 640px) 200px, 160px"
+              className="object-contain opacity-60 mix-blend-multiply grayscale transition-all duration-500 group-hover/client:scale-105 group-hover/client:opacity-100 group-hover/client:grayscale-0"
+            />
+          </div>
+        )
       ) : (
-        <div className="flex items-center gap-3">
-          <span
-            className={`flex size-11 items-center justify-center rounded-xl border text-sm font-black tracking-tight ${
-              isDark
-                ? "border-white/15 bg-white/10 text-white"
-                : "border-border/70 bg-muted/60 text-foreground/70"
-            }`}
-          >
-            {initials(client.name)}
-          </span>
-          <span
-            className={`truncate text-base font-bold tracking-tight ${
-              isDark ? "text-white" : "text-foreground/80"
-            }`}
-          >
-            {client.name}
-          </span>
-        </div>
+        <span className="relative truncate text-base font-bold tracking-tight text-foreground/70">
+          {initials(client.name)} · {client.name}
+        </span>
       )}
     </div>
   );
@@ -139,7 +143,7 @@ function ClientCard({ client }: { client: Client }) {
 
 function MarqueeRow({ items, reverse = false }: { items: Client[]; reverse?: boolean }) {
   return (
-    <div className="ai-marquee-wrap relative overflow-hidden py-3 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+    <div className="ai-marquee-wrap relative overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
       <div className={`ai-marquee ${reverse ? "ai-marquee-rev" : ""}`}>
         {[0, 1].map((g) => (
           <div
@@ -161,7 +165,7 @@ export default function OurClientsSection() {
   return (
     <section
       aria-labelledby="clients-heading"
-      className="relative isolate overflow-hidden py-16 sm:py-20 lg:py-24"
+      className="relative isolate overflow-hidden py-16 sm:py-20 lg:py-14 lap:py-18 desk:py-24"
     >
       <AiBackground />
 
@@ -172,7 +176,7 @@ export default function OurClientsSection() {
 
           <h2
             id="clients-heading"
-            className="mt-5 text-[2rem] font-black leading-[1.08] tracking-[-0.035em] text-foreground sm:text-4xl lg:text-5xl"
+            className="mt-5 text-[2rem] font-black leading-[1.08] tracking-[-0.035em] text-foreground sm:text-4xl lg:text-[2.25rem] lap:text-[2.6rem] desk:text-5xl"
           >
             Trusted by teams that{" "}
             <span className="ai-text-gradient">build to last</span>

@@ -6,7 +6,7 @@ import { caseStudies } from "@/data/case-studies";
 
 export function CaseStudies() {
   return (
-    <section className="bg-background py-20 sm:py-24 lg:py-28">
+    <section className="bg-background py-20 sm:py-24 lg:py-16 lap:py-20 desk:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
@@ -15,7 +15,7 @@ export function CaseStudies() {
               Selected Work
             </p>
 
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.25rem] lap:text-[2.6rem] desk:text-5xl">
               Featured Case Studies
             </h2>
 
@@ -27,7 +27,7 @@ export function CaseStudies() {
         </div>
 
         {/* Case Studies */}
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-8 lap:mt-10 desk:mt-12 lg:grid-cols-3">
           {caseStudies.map((item) => {
             const Icon = item.icon;
 

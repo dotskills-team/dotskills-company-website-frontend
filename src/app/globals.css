@@ -8,6 +8,12 @@ html{
   scroll-behavior: smooth;
 }
 
+@theme {
+  /* laptop breakpoints: lg 1024 = small laptop · lap 1440 = big laptop · desk 1680 = desktop */
+  --breakpoint-lap: 90rem;
+  --breakpoint-desk: 105rem;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

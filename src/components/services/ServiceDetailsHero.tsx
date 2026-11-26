@@ -16,7 +16,7 @@ export function ServiceDetailsHero({ service }: { service: Service }) {
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr]">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-secondary">{service.category}</p>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">{service.title}</h1>
+            <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[2.6rem] lap:text-[3.1rem] desk:text-6xl">{service.title}</h1>
             <p className="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg">{service.description}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-xl bg-secondary px-5 py-3 font-medium text-secondary-foreground">Start a Project <ArrowRight className="h-4 w-4" /></Link>

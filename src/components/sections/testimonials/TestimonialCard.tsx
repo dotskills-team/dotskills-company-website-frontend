@@ -96,25 +96,30 @@ export default function TestimonialCard({
           "
         />
         ) : (
-          <div className="flex size-full min-h-[inherit] items-center justify-center bg-gradient-to-br from-[color:var(--ai-blue)]/15 via-secondary/10 to-[color:var(--ai-violet)]/20 py-12 sm:absolute sm:inset-0">
-            <span className="text-5xl font-black tracking-tight text-secondary sm:text-6xl">
+          <div className="relative flex size-full min-h-[inherit] items-center justify-center overflow-hidden bg-gradient-to-br from-[color:var(--ai-blue)]/10 via-background to-[color:var(--ai-violet)]/12 py-12 sm:absolute sm:inset-0">
+            {/* Concentric rings */}
+            <span aria-hidden className="absolute size-56 rounded-full border border-secondary/10" />
+            <span aria-hidden className="absolute size-40 rounded-full border border-secondary/15" />
+            <span className="relative flex size-24 items-center justify-center rounded-full bg-background text-3xl font-bold tracking-tight text-secondary shadow-[0_20px_50px_-20px] shadow-secondary/40 ring-1 ring-secondary/15 sm:size-28 sm:text-4xl">
               {person.name.split(" ").map((p) => p[0]).join("").slice(0, 2)}
             </span>
           </div>
         )}
 
-        {/* Image overlay */}
-        <div
-          className="
-            pointer-events-none
-            absolute
-            inset-0
-            bg-gradient-to-t
-            from-black/35
-            via-black/5
-            to-transparent
-          "
-        />
+        {/* Image overlay (photos only) */}
+        {person.image && (
+          <div
+            className="
+              pointer-events-none
+              absolute
+              inset-0
+              bg-gradient-to-t
+              from-black/35
+              via-black/5
+              to-transparent
+            "
+          />
+        )}
 
         {/* Hover overlay */}
         <div

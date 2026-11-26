@@ -69,14 +69,14 @@ function MarqueeRow({ items, reverse = false }: { items: Logo[]; reverse?: boole
 
 export default function TrustedBySection() {
   return (
-    <section className="relative isolate overflow-hidden py-16 sm:py-20 lg:py-24">
+    <section className="relative isolate overflow-hidden py-16 sm:py-20 lg:py-14 lap:py-18 desk:py-24">
       <AiBackground />
 
       <Container>
         <div className="mx-auto max-w-3xl px-4 text-center">
           <Eyebrow>Our Technology Stack</Eyebrow>
 
-          <h2 className="mt-5 text-[2rem] font-black leading-[1.08] tracking-[-0.035em] text-foreground sm:text-4xl lg:text-5xl">
+          <h2 className="mt-5 text-[2rem] font-black leading-[1.08] tracking-[-0.035em] text-foreground sm:text-4xl lg:text-[2.25rem] lap:text-[2.6rem] desk:text-5xl">
             Technologies and{" "}
             <span className="ai-text-gradient">Tech Stack</span>
           </h2>
@@ -92,9 +92,15 @@ export default function TrustedBySection() {
           <MarqueeRow items={[...logos].reverse()} reverse />
         </div>
 
-        <dl className="mx-auto mt-12 grid max-w-6xl gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
-          {techLayers.map((t) => (
-            <div key={t.layer} className="bg-background p-5 sm:p-6">
+        <dl className="mx-auto mt-12 grid max-w-6xl gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:mt-10 lap:mt-12 desk:mt-16 lg:grid-cols-3">
+          {techLayers.map((t, i) => (
+            <div
+              key={t.layer}
+              className={`bg-background p-5 transition-colors hover:bg-secondary/[0.03] sm:p-6 ${
+                // last item fills the leftover cells so the grid never shows an empty gap
+                i === techLayers.length - 1 && techLayers.length % 3 === 1 ? "lg:col-span-3" : ""
+              } ${i === techLayers.length - 1 && techLayers.length % 2 === 1 ? "sm:col-span-2" : ""}`}
+            >
               <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-secondary">{t.layer}</dt>
               <dd className="mt-2 text-sm font-medium leading-7 text-foreground sm:text-base">{t.items.join(", ")}</dd>
             </div>

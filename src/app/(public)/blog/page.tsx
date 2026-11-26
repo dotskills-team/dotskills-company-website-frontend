@@ -27,7 +27,7 @@ export default async function BlogPage() {
     <>
       <BlogPageHero postCount={posts.length} />
 
-      <Container className="pb-20 lg:pb-28">
+      <Container className="pb-20 lg:pb-16 lap:pb-20 desk:pb-28">
         {featured && (
           <div className="mb-16">
             <FeaturedPostCard post={featured} />

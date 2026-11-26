@@ -10,7 +10,7 @@ export function FAQSection({
   items = defaultFaqs,
 }: FAQSectionProps) {
   return (
-    <section className="bg-background py-16 sm:py-20 lg:py-24">
+    <section className="bg-background py-16 sm:py-20 lg:py-14 lap:py-18 desk:py-24">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
@@ -24,7 +24,7 @@ export function FAQSection({
               text-3xl font-bold tracking-tight
               text-foreground
               sm:text-4xl
-              lg:text-5xl
+              lg:text-[2.25rem] lap:text-[2.6rem] desk:text-5xl
           "
           >
             Frequently Asked Questions
