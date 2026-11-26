@@ -11,8 +11,8 @@ export const FOOTER_NAVIGATION = [
     title: "Services",
     links: [
       {
-        label: "Custom Software Development",
-        href: "/services/custom-software-development",
+        label: "Software Development",
+        href: "/services/software-development",
       },
       {
         label: "Web Development",
@@ -23,16 +23,16 @@ export const FOOTER_NAVIGATION = [
         href: "/services/mobile-app-development",
       },
       {
-        label: "UI/UX Design",
-        href: "/services/ui-ux-design",
+        label: "E-commerce Development",
+        href: "/services/ecommerce-development",
       },
       {
-        label: "Cloud Solutions",
-        href: "/services/cloud-solutions",
+        label: "SEO Services",
+        href: "/services/seo-services",
       },
       {
-        label: "AI & Automation",
-        href: "/services/ai-automation",
+        label: "Digital Marketing",
+        href: "/services/digital-marketing",
       },
     ],
   },

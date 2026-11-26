@@ -20,18 +20,17 @@ const commonFaqs = [
 ];
 
 const serviceSeed = [
-  ["web-development", "Web Development", "Development", "Globe", "High-performance websites and web applications built for modern businesses."],
-  ["mobile-app-development", "Mobile App Development", "Development", "Smartphone", "Cross-platform and native mobile experiences focused on reliability and usability."],
-  ["software-development", "Software Development", "Development", "Code2", "Custom software engineered around business workflows, users and measurable outcomes."],
-  ["ui-ux-design", "UI/UX Design", "Design", "PenTool", "Research-driven interfaces that make complex digital products simple to use."],
-  ["saas-development", "SaaS Development", "Product Engineering", "Layers3", "Multi-tenant SaaS platforms with scalable architecture, billing and administration."],
-  ["ecommerce-development", "E-commerce Development", "Commerce", "ShoppingCart", "Conversion-focused commerce platforms with catalog, checkout and integrations."],
-  ["ai-machine-learning", "AI & Machine Learning", "AI", "BrainCircuit", "Practical AI capabilities integrated into products, workflows and customer experiences."],
-  ["cloud-solutions", "Cloud Solutions", "Infrastructure", "Cloud", "Cloud architecture and deployment foundations designed for resilience and scale."],
-  ["devops", "DevOps", "Infrastructure", "GitBranch", "Automation, CI/CD and operational practices that make releases safer and faster."],
-  ["cybersecurity", "Cybersecurity", "Security", "ShieldCheck", "Security-focused engineering across application, identity, infrastructure and delivery."],
-  ["api-backend-development", "API & Backend Development", "Development", "Server", "Robust APIs and backend services designed for integration and growth."],
-  ["qa-testing", "QA & Testing", "Quality", "TestTube2", "Systematic testing that protects product quality across releases and devices."],
+  ["software-development", "Software Development", "Development", "Code2", "Custom software, web apps, MVPs, AI integration and support — built around how your business works."],
+  ["web-development", "Web Development", "Development", "Globe", "Fast, mobile-ready WordPress, e-commerce and custom websites that bring you customers."],
+  ["mobile-app-development", "Mobile App Development", "Development", "Smartphone", "Flutter apps for Android and iOS from one codebase — published to both stores for you."],
+  ["saas-development", "SaaS Development", "Product Engineering", "Layers3", "Custom multi-tenant SaaS and ready-made products with bKash subscription billing."],
+  ["ecommerce-development", "E-commerce Development", "Commerce", "ShoppingCart", "WooCommerce, Shopify and custom stores with bKash, Nagad and courier integration."],
+  ["ui-ux-design", "UI/UX Design", "Design", "PenTool", "Website, app and dashboard design in Figma — and we build what we design."],
+  ["cloud-devops", "Cloud & DevOps", "Infrastructure", "Cloud", "Cloud migration, managed hosting and DevOps, billed in BDT."],
+  ["qa-testing", "QA & Testing", "Quality", "TestTube2", "Website, WooCommerce and Flutter app testing with named tools and clear reports."],
+  ["seo-services", "SEO Services", "Marketing", "Search", "Local, technical and semantic SEO that grows traffic and Google Maps leads."],
+  ["digital-marketing", "Digital Marketing", "Marketing", "Megaphone", "Facebook & Google ads, social media and content that bring leads, not just likes."],
+  ["ppc-management", "PPC & Google Ads", "Marketing", "MousePointerClick", "Google Ads and paid campaigns with transparent BDT fees — every taka tracked."],
 ] as const;
 
 const defaultFeatures = [

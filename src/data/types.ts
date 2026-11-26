@@ -10,7 +10,10 @@ export type IconName =
   | "GitBranch"
   | "ShieldCheck"
   | "Server"
-  | "TestTube2";
+  | "TestTube2"
+  | "Search"
+  | "Megaphone"
+  | "MousePointerClick";
 
 export interface FeatureItem {
   title: string;
