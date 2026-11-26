@@ -1,0 +1,42 @@
+// import type { NextFunction, Response } from '@/server/http/express';
+// import type { AuthenticatedRequest } from "./auth.middleware";
+
+// export const requireAdmin = (
+//   req: AuthenticatedRequest,
+//   res: Response,
+//   next: NextFunction,
+// ): void => {
+//   if (!req.user) {
+//     res.status(401).json({
+//       success: false,
+//       message: "Authentication required",
+//     });
+//     return;
+//   }
+
+//   if (req.user.role !== "admin") {
+//     res.status(403).json({
+//       success: false,
+//       message: "Admin access required",
+//     });
+//     return;
+//   }
+
+//   next();
+// };
+import type { RequestHandler } from '@/server/http/express';
+
+import { ApiError } from '../utils/ApiError';
+
+/** Must be used AFTER requireAuth. */
+export const requireAdmin: RequestHandler = (req, _res, next) => {
+  if (!req.user) {
+    return next(ApiError.unauthorized('Authentication required'));
+  }
+
+  if (req.user.role !== 'admin') {
+    return next(ApiError.forbidden('Admin access required'));
+  }
+
+  return next();
+};

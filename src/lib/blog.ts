@@ -188,8 +188,9 @@
 import type { BlogPost } from "@/types/blog";
 import type { Blog } from "@/components/sections/home/blog/blog.data";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
+import { unstable_cache } from "next/cache";
+
+import { getPostBySlugInternal, listPosts } from "@/server/internal";
 
 /** Admin mutation-er por ei tag expire hoy, tai public page instant update hoy. */
 export const BLOG_TAG = "blogs";
@@ -201,12 +202,6 @@ interface ApiListResponse<T> {
   success: boolean;
   message: string;
   data: T[];
-  meta?: {
-    page: number;
-    limit: number;
-    total: number;
-    totalPages: number;
-  };
 }
 
 interface ApiSingleResponse<T> {
@@ -215,28 +210,44 @@ interface ApiSingleResponse<T> {
   data: T;
 }
 
-// const fetchOptions = {
-//   next: { tags: [BLOG_TAG], revalidate: REVALIDATE_SECONDS },
-// } as const;
-const fetchOptions: RequestInit = {
-  next: { tags: [BLOG_TAG], revalidate: REVALIDATE_SECONDS },
-};
-/* ──────────────────────────── QUERIES ──────────────────────────── */
+const cacheOpts = { tags: [BLOG_TAG], revalidate: REVALIDATE_SECONDS };
 
-export async function getAllPosts(): Promise<BlogPost[]> {
-  try {
-    const res = await fetch(`${API_URL}/posts?limit=100`, fetchOptions);
-
+/* Data comes straight from the in-app API (no HTTP call, no separate server). */
+const fetchPostList = unstable_cache(
+  async (query: Record<string, string>): Promise<BlogPost[]> => {
+    const res = await listPosts<ApiListResponse<BlogPost>>(query);
     if (!res.ok) {
       console.error("Failed to fetch posts:", res.status);
       return [];
     }
+    return res.json?.data ?? [];
+  },
+  ["blog-post-list"],
+  cacheOpts,
+);
 
-    const json = (await res.json()) as ApiListResponse<BlogPost>;
+const fetchPostBySlug = unstable_cache(
+  async (slug: string): Promise<BlogPost | null> => {
+    const res = await getPostBySlugInternal<ApiSingleResponse<BlogPost>>(slug);
+    if (!res.ok) {
+      if (res.status !== 404) console.error("Failed to fetch post:", res.status);
+      return null;
+    }
+    return res.json?.data ?? null;
+  },
+  ["blog-post-by-slug"],
+  cacheOpts,
+);
+
+/* ──────────────────────────── QUERIES ──────────────────────────── */
+
+export async function getAllPosts(): Promise<BlogPost[]> {
+  try {
+    const posts = await fetchPostList({ limit: "100" });
     const now = Date.now();
 
     // Scheduled (future) post public page e dekhabe na, newest first
-    return (json.data ?? [])
+    return posts
       .filter((post) => new Date(post.publishedAt).getTime() <= now)
       .sort(
         (a, b) =>
@@ -265,15 +276,7 @@ export async function getPostBySlug(
   slug: string,
 ): Promise<BlogPost | undefined> {
   try {
-    const res = await fetch(`${API_URL}/posts/slug/${slug}`, fetchOptions);
-
-    if (!res.ok) {
-      if (res.status !== 404) console.error("Failed to fetch post:", res.status);
-      return undefined;
-    }
-
-    const json = (await res.json()) as ApiSingleResponse<BlogPost>;
-    return json.data;
+    return (await fetchPostBySlug(slug)) ?? undefined;
   } catch (err) {
     console.error("Error fetching blog post:", err);
     return undefined;
@@ -291,17 +294,10 @@ export async function getRelatedPosts(
   limit = 3,
 ): Promise<BlogPost[]> {
   try {
-    const res = await fetch(
-      `${API_URL}/posts?category=${encodeURIComponent(post.category)}&limit=${limit + 1}`,
-      fetchOptions,
-    );
-
-    if (!res.ok) return [];
-
-    const json = (await res.json()) as ApiListResponse<BlogPost>;
+    const posts = await fetchPostList({ category: post.category, limit: String(limit + 1) });
     const now = Date.now();
 
-    return (json.data ?? [])
+    return posts
       .filter(
         (item) =>
           item.id !== post.id && new Date(item.publishedAt).getTime() <= now,
