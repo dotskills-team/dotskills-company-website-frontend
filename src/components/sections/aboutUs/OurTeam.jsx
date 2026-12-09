@@ -27,8 +27,22 @@ const teamMembers = [
     github: "#",
     bio: "Developing scalable, secure, and high-performance software solutions with a focus on quality, reliability, and user experience.",
   },
-
-
+{
+    name: "Sayef Ahmed Patowary",
+    role: "Google Ads Manager",
+    image: "/team/img/Team18.png",
+    linkedin: "#",
+    github: "#",
+    bio: "Running Google Ads campaigns backed by accurate conversion tracking, so businesses know exactly which clicks turn into real customers.",
+  },
+{
+    name: "Rafi Fayez",
+    role: "Software Engineer",
+    image: "/team/img/Team7.png",
+    linkedin: "#",
+    github: "#",
+    bio: "Transforming ideas into practical software products through clean code, modern technologies, and thoughtful problem-solving.",
+  },
 {
     name: "Ripa Rani",
     role: "WordPress & CMS Developer",
@@ -46,14 +60,7 @@ const teamMembers = [
     github: "#",
     bio: "Creating user-friendly websites and flexible CMS solutions that combine modern design with maintainable functionality.",
   },
-  {
-    name: "Rafi Fayez",
-    role: "Software Engineer",
-    image: "/team/img/Team7.png",
-    linkedin: "#",
-    github: "#",
-    bio: "Transforming ideas into practical software products through clean code, modern technologies, and thoughtful problem-solving.",
-  },
+  
   
    {
     name: "Sonia",
@@ -87,6 +94,7 @@ const teamMembers = [
     github: "#",
     bio: "Turning creative concepts into compelling visual stories through professional editing, engaging content, and polished storytelling.",
   },
+  
  
 
 ];
