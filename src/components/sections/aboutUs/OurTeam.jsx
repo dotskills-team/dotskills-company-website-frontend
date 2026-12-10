@@ -63,7 +63,7 @@ const teamMembers = [
   
   
    {
-    name: "Sonia",
+    name: "Sonia Khatun",
     role: "Marketing Executive",
     image: "/team/img/Team3.png",
     linkedin: "#",
@@ -79,7 +79,7 @@ const teamMembers = [
     bio: "Building professional, responsive, and easy-to-manage digital experiences using modern WordPress and CMS technologies.",
   },
   {
-    name: "Shiuil Saren",
+    name: "Shiuli Saren",
     role: "Marketing Executive",
     image: "/team/img/Team5.png",
     linkedin: "#",
