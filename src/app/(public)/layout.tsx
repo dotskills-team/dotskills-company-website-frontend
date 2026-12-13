@@ -1,3 +1,4 @@
+import MobileBottomBar from "@/components/layouts/public/MobileBottomBar";
 import PublicFooter from "@/components/layouts/public/PublicFooter";
 import PublicNavbar from "@/components/layouts/public/PublicNavbar";
 import type { ReactNode } from "react";
@@ -16,6 +17,7 @@ export default function PublicLayout({
       <PublicNavbar />
       <main>{children}</main>
       <PublicFooter />
+      <MobileBottomBar />
     </>
     // <>
     //   <PublicNavbar />

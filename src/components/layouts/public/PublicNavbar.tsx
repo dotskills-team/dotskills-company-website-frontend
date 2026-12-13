@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-import MobileNavigation from "./MobileNavigation";
 import NavbarBrand from "./NavbarBrand";
 import NavbarNavigation from "./NavbarNavigation";
 
@@ -41,11 +40,6 @@ export default function PublicNavbar() {
         {/* Schedule a Call (right) */}
         <div className="hidden justify-self-end lg:block">
           <NavbarNavigation part="cta" />
-        </div>
-
-        {/* Mobile Navigation */}
-        <div className="justify-self-end lg:hidden">
-          <MobileNavigation />
         </div>
       </Container>
 
