@@ -2,7 +2,7 @@ import Image from "next/image"
 import { FaGithub, FaLinkedin } from "react-icons/fa6"
 
 
-const teamMembers = [
+export const teamMembers = [
   {
     name: "Akash Debnath",
     role: "Founder & Chief Executive Officer",

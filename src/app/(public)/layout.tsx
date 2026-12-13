@@ -1,3 +1,4 @@
+import ChatWidget from "@/components/chat/ChatWidget";
 import MobileBottomBar from "@/components/layouts/public/MobileBottomBar";
 import PublicFooter from "@/components/layouts/public/PublicFooter";
 import PublicNavbar from "@/components/layouts/public/PublicNavbar";
@@ -18,6 +19,7 @@ export default function PublicLayout({
       <main>{children}</main>
       <PublicFooter />
       <MobileBottomBar />
+      <ChatWidget />
     </>
     // <>
     //   <PublicNavbar />

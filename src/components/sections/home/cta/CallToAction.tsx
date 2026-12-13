@@ -114,7 +114,7 @@ export default function CallToAction() {
           </motion.div>
 
           {/* ───────── RIGHT: calendar ───────── */}
-          <motion.div {...rise(0.1, 24)} className="min-w-0">
+          <motion.div {...rise(0.1, 24)} id="schedule" className="min-w-0 scroll-mt-26">
             <CalendlyBooking className="" />
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

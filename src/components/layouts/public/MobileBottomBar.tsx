@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { House, Menu, Phone } from "lucide-react";
+import { CalendarDays, Menu, Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
+import type { MouseEvent } from "react";
 import { FaWhatsapp } from "react-icons/fa6";
 
 import { CONTACT } from "@/components/sections/home/home.content";
-import { cn } from "@/lib/utils";
 
 import MobileNavigation from "./MobileNavigation";
 
@@ -23,7 +23,15 @@ const iconClass =
 /** Floating bottom menu for phones and tablets (hidden from lg up). */
 export default function MobileBottomBar() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+
+  // Already on the homepage: scroll to the calendar, even on repeat taps
+  const handleMeetingClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    const calendar =
+      pathname === "/" ? document.getElementById("schedule") : null;
+    if (!calendar) return;
+    event.preventDefault();
+    calendar.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <>
@@ -68,16 +76,13 @@ export default function MobileBottomBar() {
         <div className="pointer-events-auto relative flex">
           <div className="flex min-w-0 flex-1 pl-1">
             <Link
-              href="/"
-              aria-current={isHome ? "page" : undefined}
-              className={cn(
-                itemClass,
-                isHome &&
-                  "text-white after:absolute after:top-0 after:h-0.5 after:w-6 after:rounded-full after:bg-[var(--ai-blue)] after:shadow-[0_0_10px_1px_var(--ai-blue)]",
-              )}
+              href="/#schedule"
+              onClick={handleMeetingClick}
+              aria-label="Meeting, schedule a call"
+              className={itemClass}
             >
-              <House className={iconClass} strokeWidth={1.75} aria-hidden="true" />
-              Home
+              <CalendarDays className={iconClass} strokeWidth={1.75} aria-hidden="true" />
+              Meeting
             </Link>
             <a href={CALL_HREF} className={itemClass}>
               <Phone className={iconClass} strokeWidth={1.75} aria-hidden="true" />
