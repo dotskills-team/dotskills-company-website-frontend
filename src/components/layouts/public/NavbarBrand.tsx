@@ -7,6 +7,8 @@ interface NavbarBrandProps {
   name?: string;
   href?: string;
   showTagline?: boolean;
+  /** Smaller logo and name below lg (mobile top bar) */
+  compact?: boolean;
   className?: string;
 }
 
@@ -14,6 +16,7 @@ export default function NavbarBrand({
   name = "dotSkills",
   href = "/",
   showTagline = true,
+  compact = false,
   className,
 }: NavbarBrandProps) {
   return (
@@ -27,16 +30,10 @@ export default function NavbarBrand({
     >
       {/* Logo */}
       <div
-        className="
-          relative
-          h-15
-          w-15
-          shrink-0
-          overflow-hidden
-          transition-transform
-          duration-300
-          group-hover:-translate-y-0.5
-        "
+        className={cn(
+          "relative h-15 w-15 shrink-0 overflow-hidden transition-transform duration-300 group-hover:-translate-y-0.5",
+          compact && "max-lg:mr-2 max-lg:h-9 max-lg:w-6.5",
+        )}
       >
         <Image
           src="/logo.png"
@@ -50,15 +47,10 @@ export default function NavbarBrand({
 
       <div className="flex flex-col justify-center leading-none">
         <span
-          className="
-            text-[25px]
-            font-bold
-            tracking-[-0.04em]
-            text-foreground
-            transition-colors
-            duration-300
-        
-          "
+          className={cn(
+            "text-[25px] font-bold tracking-[-0.04em] text-foreground transition-colors duration-300",
+            compact && "max-lg:text-[21px]",
+          )}
         >
           DotSkills
         </span>

@@ -115,6 +115,9 @@ export default function NavbarNavigation({
                   "focus-visible:outline-none",
                   "focus-visible:ring-2",
                   "focus-visible:ring-secondary/25",
+                  // Drawer: full-width rows, the current page gets a soft fill
+                  part === "all" && "flex justify-start",
+                  part === "all" && active && "bg-secondary/10",
                 )}
               >
                 {item.label}
@@ -126,6 +129,7 @@ export default function NavbarNavigation({
                     "h-[2px] -translate-x-1/2",
                     "rounded-full bg-secondary",
                     "transition-all duration-300",
+                    part === "all" && "hidden",
                     active
                       ? "w-7 opacity-100"
                       : "w-0 opacity-0 group-hover:w-5 group-hover:opacity-100",
@@ -137,7 +141,7 @@ export default function NavbarNavigation({
         })}
 
         {/* Schedule a Call — only in the mobile drawer; desktop shows it on the right */}
-        {part === "all" && <li className="mt-3">{cta}</li>}
+        {part === "all" && <li className="mt-4 *:w-full">{cta}</li>}
       </ul>
     </nav>
   );

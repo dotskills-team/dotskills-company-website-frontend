@@ -2,12 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, Menu, Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
-import type { MouseEvent } from "react";
+import { useEffect, type MouseEvent } from "react";
+import { BotMessageSquare, House, Menu, Phone } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 
+import { openChat } from "@/components/chat/open-chat";
 import { CONTACT } from "@/components/sections/home/home.content";
+import { cn } from "@/lib/utils";
 
 import MobileNavigation from "./MobileNavigation";
 
@@ -20,18 +22,27 @@ const itemClass =
 const iconClass =
   "size-[1.3rem] transition-transform duration-200 group-active:scale-90";
 
+/** The logo is the "lamp": it gets a quick rub, then the chat comes out of it. */
+const handleLampClick = (event: MouseEvent<HTMLButtonElement>) => {
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    event.currentTarget.firstElementChild?.animate(
+      { rotate: ["0deg", "-14deg", "12deg", "-7deg", "0deg"], scale: ["1", "1.08", "1.08", "1.04", "1"] },
+      { duration: 420, easing: "ease-in-out" },
+    );
+  }
+  openChat();
+};
+
 /** Floating bottom menu for phones and tablets (hidden from lg up). */
 export default function MobileBottomBar() {
-  const pathname = usePathname();
+  const isHome = usePathname() === "/";
 
-  // Already on the homepage: scroll to the calendar, even on repeat taps
-  const handleMeetingClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    const calendar =
-      pathname === "/" ? document.getElementById("schedule") : null;
-    if (!calendar) return;
-    event.preventDefault();
-    calendar.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  // Very weak phones get the short animations (html[data-lite] in globals.css).
+  // Only Chrome reports memory, in GB.
+  useEffect(() => {
+    const { deviceMemory = 8 } = navigator as Navigator & { deviceMemory?: number };
+    if (deviceMemory <= 2) document.documentElement.dataset.lite = "";
+  }, []);
 
   return (
     <>
@@ -76,13 +87,16 @@ export default function MobileBottomBar() {
         <div className="pointer-events-auto relative flex">
           <div className="flex min-w-0 flex-1 pl-1">
             <Link
-              href="/#schedule"
-              onClick={handleMeetingClick}
-              aria-label="Meeting, schedule a call"
-              className={itemClass}
+              href="/"
+              aria-current={isHome ? "page" : undefined}
+              className={cn(
+                itemClass,
+                isHome &&
+                  "text-white after:absolute after:top-0 after:h-0.5 after:w-6 after:rounded-full after:bg-[var(--ai-blue)] after:shadow-[0_0_10px_1px_var(--ai-blue)]",
+              )}
             >
-              <CalendarDays className={iconClass} strokeWidth={1.75} aria-hidden="true" />
-              Meeting
+              <House className={iconClass} strokeWidth={1.75} aria-hidden="true" />
+              Home
             </Link>
             <a href={CALL_HREF} className={itemClass}>
               <Phone className={iconClass} strokeWidth={1.75} aria-hidden="true" />
@@ -91,10 +105,12 @@ export default function MobileBottomBar() {
           </div>
 
           <div className="relative w-26 shrink-0">
-            <Link
-              href="/services"
-              aria-label="Our services"
-              className="absolute left-1/2 top-[-1.5rem] size-14 -translate-x-1/2 rounded-full bg-linear-to-br from-[var(--ai-cyan)] via-[var(--ai-blue)] to-secondary p-[2.5px] shadow-[0_8px_22px_-4px] shadow-secondary/60 transition-transform duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ai-blue)]"
+            <button
+              type="button"
+              onClick={handleLampClick}
+              aria-haspopup="dialog"
+              aria-label="Chat with the DotSkills assistant"
+              className="absolute left-1/2 top-[-1.5rem] logo-orbit size-14 -translate-x-1/2 rounded-full p-[3px] transition-transform duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ai-blue)]"
             >
               <span className="relative block size-full overflow-hidden rounded-full bg-white">
                 <Image
@@ -105,7 +121,14 @@ export default function MobileBottomBar() {
                   className="object-contain p-2"
                 />
               </span>
-            </Link>
+              {/* Shows that the logo opens the chat */}
+              <span
+                aria-hidden="true"
+                className="absolute -right-1 -bottom-0.5 flex size-5 items-center justify-center rounded-full bg-secondary text-white ring-2 ring-[#151a44]"
+              >
+                <BotMessageSquare className="size-3" strokeWidth={2.25} />
+              </span>
+            </button>
           </div>
 
           <div className="flex min-w-0 flex-1 pr-1">

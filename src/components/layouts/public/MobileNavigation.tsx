@@ -38,8 +38,11 @@ export default function MobileNavigation({
 
       {/* Drawer */}
       <SheetContent
-        side="right"
+        side="left"
+        keepMounted
         className="
+          grow-from-dot
+          menu-from-dot
           w-[min(320px,85vw)]
           p-0
           [&>button]:right-4
@@ -65,7 +68,7 @@ export default function MobileNavigation({
         </SheetHeader>
 
         {/* Navigation */}
-        <div className="px-4 py-6">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-6">
           <NavbarNavigation
             className="block"
             onNavigate={() => setOpen(false)}

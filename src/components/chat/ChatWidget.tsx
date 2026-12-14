@@ -9,6 +9,8 @@ import { CONTACT } from "@/components/sections/home/home.content";
 import { cn } from "@/lib/utils";
 
 import ChatMessageText from "./ChatMessageText";
+import GenieSmoke from "./GenieSmoke";
+import { OPEN_CHAT_EVENT } from "./open-chat";
 
 type Message = { role: "user" | "assistant"; text: string; failed?: boolean };
 
@@ -28,32 +30,72 @@ const ERRORS = {
 
 const HISTORY = 8;
 
+// Matches the closing animation of .genie in globals.css
+const CLOSE_MS = 600;
+
+const WINDOW_BOX =
+  "fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 mx-auto h-[min(36rem,calc(100dvh-5.5rem))] max-w-sm lg:right-6 lg:bottom-6 lg:left-auto lg:w-[24rem]";
+
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
+  // Stays true a moment after closing, so the panel can shrink back. The window
+  // is always in the page (invisible but already laid out), so it opens fast.
+  const [visible, setVisible] = useState(false);
+  const [light, setLight] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+
+  const show = () => {
+    clearTimeout(closeTimer.current);
+    // Only Chrome reports memory (in GB); other browsers get the full effect
+    const { deviceMemory = 8 } = navigator as Navigator & { deviceMemory?: number };
+    setLight(deviceMemory <= 4);
+    setVisible(true);
+    setOpen(true);
+  };
+  const hide = () => {
+    setOpen(false);
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setVisible(false), CLOSE_MS);
+  };
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
+
+  // The mobile bottom bar has its own chat button, which sends this event
+  useEffect(() => {
+    const onOpen = () => {
+      openerRef.current = document.activeElement as HTMLElement | null;
+      show();
+    };
+    window.addEventListener(OPEN_CHAT_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, onOpen);
+  }, []);
 
   useEffect(() => {
-    listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
-  }, [messages, loading, open]);
+    if (messages.length > 0) listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
+  }, [messages, loading]);
 
   // Focus the input on open, but not on touch screens (it opens the keyboard)
   useEffect(() => {
-    if (open && window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus();
+    if (open && window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus({ preventScroll: true });
   }, [open]);
 
   const close = () => {
-    setOpen(false);
-    requestAnimationFrame(() => launcherRef.current?.focus({ preventScroll: true }));
+    hide();
+    requestAnimationFrame(() => {
+      (openerRef.current ?? launcherRef.current)?.focus({ preventScroll: true });
+      openerRef.current = null;
+    });
   };
 
   // On phones the panel covers the page, so close it when a link is followed
   const handleNavigate = () => {
-    if (window.matchMedia("(max-width: 639px)").matches) setOpen(false);
+    if (window.matchMedia("(max-width: 639px)").matches) hide();
   };
 
   const send = async (raw: string) => {
@@ -98,28 +140,50 @@ export default function ChatWidget() {
 
   return (
     <>
-      {!open && (
+      {!visible && (
         <button
           ref={launcherRef}
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={show}
           aria-label="Open chat with the DotSkills assistant"
-          className="fixed right-4 bottom-[calc(6.25rem+env(safe-area-inset-bottom))] z-40 flex size-13 items-center justify-center rounded-full bg-linear-to-br from-[var(--ai-blue)] to-secondary text-white shadow-[0_12px_28px_-8px] shadow-secondary/60 transition-transform duration-200 hover:-translate-y-0.5 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary lg:right-6 lg:bottom-6 lg:size-14"
+          className="fixed right-6 bottom-6 z-40 hidden size-14 items-center justify-center rounded-full bg-linear-to-br from-[var(--ai-blue)] to-secondary text-white shadow-[0_12px_28px_-8px] shadow-secondary/60 transition-transform duration-200 hover:-translate-y-0.5 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary lg:flex"
         >
           <MessageCircle className="size-6" strokeWidth={1.9} aria-hidden="true" />
         </button>
       )}
 
-      {open && (
+      <div className={visible ? "contents" : "invisible contents"}>
+        <div
+          aria-hidden="true"
+          onClick={close}
+          data-open={open ? "" : undefined}
+          className={cn("chat-tint fixed inset-0 z-50 lg:hidden", !open && "pointer-events-none")}
+        />
+
+        <div
+          aria-hidden="true"
+          data-open={open ? "" : undefined}
+          data-closed={visible && !open ? "" : undefined}
+          className={cn(WINDOW_BOX, "genie pointer-events-none")}
+        >
+          <GenieSmoke light={light} />
+        </div>
+
         <section
           role="dialog"
           aria-label="DotSkills assistant"
+          data-open={open ? "" : undefined}
+          data-closed={visible && !open ? "" : undefined}
+          inert={!open}
           onKeyDown={(event) => {
             if (event.key === "Escape") close();
           }}
-          className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex h-[min(36rem,calc(100dvh-5.5rem))] flex-col overflow-hidden rounded-3xl border border-border bg-background text-sm shadow-[0_30px_80px_-20px_rgb(8_10_35/0.45)] animate-in fade-in slide-in-from-bottom-4 duration-200 motion-reduce:animate-none sm:left-auto sm:right-6 sm:w-[24rem] lg:bottom-6"
+          className={cn(
+            WINDOW_BOX,
+            "genie genie-window flex flex-col rounded-3xl text-sm lg:border lg:border-border lg:shadow-[0_30px_80px_-20px_rgb(8_10_35/0.45)]",
+          )}
         >
-          <header className="flex items-center gap-3 bg-linear-to-b from-[#20265a] to-[#0c0f2b] px-4 py-3 text-white">
+          <header className="genie-item flex items-center gap-3 bg-linear-to-b from-[#20265a] to-[#0c0f2b] px-4 py-3 text-white">
             <span className="relative size-9 shrink-0 overflow-hidden rounded-full bg-white">
               <Image src="/logo.png" alt="" fill sizes="36px" className="object-contain p-1" />
             </span>
@@ -150,7 +214,7 @@ export default function ChatWidget() {
             ref={listRef}
             role="log"
             aria-live="polite"
-            className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-muted/50 p-4 leading-6"
+            className="genie-item flex-1 space-y-3 overflow-y-auto overscroll-contain [--i:2] bg-muted/50 p-4 leading-6"
           >
             <div className={botBubble}>{WELCOME}</div>
 
@@ -210,7 +274,7 @@ export default function ChatWidget() {
             )}
           </div>
 
-          <form onSubmit={handleSubmit} className="border-t border-border bg-background p-3 pb-2">
+          <form onSubmit={handleSubmit} className="genie-item border-t border-border bg-background p-3 pb-2 [--i:4]">
             <div className="flex items-center gap-2 rounded-full border border-border bg-muted/40 py-1 pr-1 pl-4 focus-within:border-secondary/50">
               <input
                 ref={inputRef}
@@ -237,7 +301,7 @@ export default function ChatWidget() {
             </p>
           </form>
         </section>
-      )}
+      </div>
     </>
   );
 }

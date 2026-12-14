@@ -1,4 +1,5 @@
 import ChatWidget from "@/components/chat/ChatWidget";
+import AnchorScrollFix from "@/components/layouts/public/AnchorScrollFix";
 import MobileBottomBar from "@/components/layouts/public/MobileBottomBar";
 import PublicFooter from "@/components/layouts/public/PublicFooter";
 import PublicNavbar from "@/components/layouts/public/PublicNavbar";
@@ -20,6 +21,7 @@ export default function PublicLayout({
       <PublicFooter />
       <MobileBottomBar />
       <ChatWidget />
+      <AnchorScrollFix />
     </>
     // <>
     //   <PublicNavbar />

@@ -44,9 +44,10 @@ export default function PublicFooter() {
               </Link>
 
               <p className="mt-4 max-w-md text-sm leading-7 text-primary-foreground/80">
-                DotSkills is a modern Learning Management System designed
-                to help students, instructors and organizations build
-                future-ready skills through quality education.
+                DotSkills is a software development and digital marketing
+                company based in Dhaka, Bangladesh. We build custom software,
+                websites and mobile apps, and help businesses grow through SEO
+                and digital marketing.
               </p>
             </div>
 

@@ -15,13 +15,30 @@ const inter = Inter({
   display: "swap",
 });
 
+const GTM_ID = "GTM-NLWTRKZH";
+
 export const metadata: Metadata = {
   title: "DotSkills",
   description: "DotSkills company website",
   verification: {
-    google: "vkPH-3F0xvPxSigPHFJ54SPgj0pKzAP06scrLU6gPKA",
+    // One code per Search Console owner; removing one can unverify that owner
+    google: [
+      "ahLNL0NPboI3QKLnu7kdSZYZZnVS5NPRvZMseFtOTYw",
+      "vkPH-3F0xvPxSigPHFJ54SPgj0pKzAP06scrLU6gPKA",
+    ],
   },
 };
+
+// Development only: some browser extensions add this attribute to every <div>
+// before React starts, which shows up as a false hydration error.
+const STRIP_EXTENSION_ATTRIBUTES = `(() => {
+  const name = "bis_skin_checked";
+  const clean = () => document.querySelectorAll("[" + name + "]").forEach((el) => el.removeAttribute(name));
+  const observer = new MutationObserver(clean);
+  observer.observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: [name] });
+  clean();
+  addEventListener("load", () => setTimeout(() => observer.disconnect(), 5000));
+})();`;
 
 export default function RootLayout({
   children,
@@ -29,9 +46,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <GoogleTagManager gtmId="GTM-58VVVPTP" />
-      <body className={inter.className}>
+    <html lang="en" data-scroll-behavior="smooth">
+      {process.env.NODE_ENV === "development" && (
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: STRIP_EXTENSION_ATTRIBUTES }} />
+        </head>
+      )}
+      <GoogleTagManager gtmId={GTM_ID} />
+      {/* Extensions also add attributes to <body>; this only covers that one tag */}
+      <body className={inter.className} suppressHydrationWarning>
         <QueryProvider>
           <AuthProvider>{children}</AuthProvider>
         </QueryProvider>
